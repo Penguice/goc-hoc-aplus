@@ -59,3 +59,31 @@ window.playEN = async (p) => {
   await col(); f.remove(); return { n, errs, left: [...left] };
 };
 window.playAll = async (pages, k = 4) => { const out = {}, q = pages.slice(); await Promise.all(Array.from({ length: k }, async () => { while (q.length) { const p = q.shift(); try { out[p] = await playEN(p); } catch (e) { out[p] = { n: {}, errs: ["HARNESS " + e.message], left: [] }; } } })); return out; };
+// live pictures (demo.js): what every tile shows. "3d" real hardware, "demo" + its key, "photo", "none" (= still to be written)
+window.demosOf = async (pages, lang, n = 5) => {
+  localStorage.setItem("aplus:ui", lang); const out = {}, q = pages.slice();
+  const run = async () => { while (q.length) { const p = q.shift(), f = document.createElement("iframe"); f.style.cssText = "position:fixed;left:0;top:0;width:1200px;height:900px;border:0;z-index:9"; document.body.append(f); f.src = "/" + p + "?m=" + Math.random(); await new Promise((r) => { f.onload = r; }); await new Promise((r) => setTimeout(r, 400));
+    const W = f.contentWindow, d = W.document, L = []; for (const b of [...d.querySelectorAll(".track button")]) { b.click(); await new Promise((r) => setTimeout(r, 60)); }
+    const keys = new Map(Object.entries(W.Demo.defs).map(([k, v]) => [v, k])); d.querySelectorAll(".ex").forEach((e) => e.explorer && L.push(e.explorer.items.map((x) => [x.vi || x.name, x.pic, x.pic === "demo" ? keys.get(x.demo) : x.id]))); out[p] = L; f.remove(); } };
+  await Promise.all(Array.from({ length: n }, run)); return out;
+};
+// draws every live picture once in a stage of the given page width, plays it without waiting, reports errors and anything cut off
+window.drawDemos = async (w, lang, filter = () => true) => {
+  localStorage.setItem("aplus:ui", lang); const f = document.createElement("iframe"); f.style.cssText = `position:fixed;left:0;top:0;width:${w}px;height:900px;border:0;z-index:9;background:#fff`; document.body.append(f);
+  f.src = "/lessons/0013-cong-cu-windows-dong-lenh.html?d=" + Math.random(); await new Promise((r) => { f.onload = r; }); await new Promise((r) => setTimeout(r, 600));
+  const W = f.contentWindow, d = W.document, bad = [], errs = []; W.addEventListener("error", (e) => errs.push(e.message)); W.addEventListener("unhandledrejection", (e) => errs.push(String(e.reason))); const mm = W.matchMedia.bind(W); W.matchMedia = (q) => (/reduced-motion/.test(q) ? { matches: true } : mm(q)); const st0 = W.setTimeout.bind(W); W.setTimeout = (fn, ms, ...x) => (ms ? st0(fn, ms, ...x) : (queueMicrotask(fn), 0));
+  for (const b of d.querySelectorAll(".track button")) { if (d.querySelector(".ex .ex-stage") && [...d.querySelectorAll(".ex-stage")].some((e) => e.offsetParent)) break; b.click(); await new Promise((r) => setTimeout(r, 80)); }
+  const stage = [...d.querySelectorAll(".ex-stage")].find((e) => e.offsetParent), dm = stage.querySelector(".dm"); [...stage.children].forEach((c) => { c.hidden = c !== dm; });
+  let n = 0; const tall = [];
+  const measure = (k, when) => { const R = dm.getBoundingClientRect(); if (dm.scrollWidth > dm.clientWidth + 1) bad.push([k, when, "wide", dm.scrollWidth - dm.clientWidth]);
+    dm.querySelectorAll("*").forEach((e) => { if (e.closest("svg")) return; const r = e.getBoundingClientRect(); if (!r.width) return; if (r.right > R.right + 1 || r.left < R.left - 1) bad.push([k, when, "out", e.className || e.tagName, e.textContent.slice(0, 40)]); else if (e.scrollWidth > e.clientWidth + 2 && e.clientWidth && W.getComputedStyle(e).display !== "inline" && !e.matches(".dm-scr")) bad.push([k, when, "cut", e.className || e.tagName, e.textContent.slice(0, 40)]); }); };
+  for (const [k, def] of Object.entries(W.Demo.defs)) { if (!filter(k, def)) continue; n++;
+    try { let end; const done = new Promise((r) => { end = r; }), x = W.Demo.mount(dm, def, () => end(1)); if (!x) { bad.push([k, "unknown kind"]); continue; } measure(k, "start"); x.replay(); const ok = await Promise.race([done, new Promise((r) => setTimeout(() => r(0), 4000))]); if (!ok) bad.push([k, "did not finish"]); measure(k, "end"); if (dm.offsetHeight > (w < 700 ? 620 : 640)) tall.push([k, dm.offsetHeight]); if (/undefined|NaN|\bnull\b/.test(dm.textContent)) bad.push([k, "undefined"]); } catch (e) { bad.push([k, String(e)]); } }
+  f.remove(); return { n, bad, errs, tall };
+};
+// a sheet of live pictures side by side, to look at them: sheet(["ntfs", "raid 5"], 3) on any lesson page
+window.sheet = (keys, cols = 3, w = 640, s = 1200 / cols / 640) => {
+  const o = document.createElement("div"); o.style.cssText = "position:fixed;inset:0;z-index:99;background:var(--card);overflow:auto"; o.id = "sheet"; (document.getElementById("sheet") || o).remove();
+  o.innerHTML = `<div style="display:grid;grid-template-columns:repeat(${cols},${w}px);gap:14px;zoom:${s};width:max-content">${keys.map(() => '<div style="background:var(--stage);border:1px solid var(--rule);display:flex"><div class="dm"></div></div>').join("")}</div>`; document.body.append(o);
+  [...o.querySelectorAll(".dm")].forEach((d, i) => { const x = Demo.mount(d, Demo.find(keys[i], "", "") || Demo.defs[keys[i]]); x.replay(); });
+};

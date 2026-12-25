@@ -303,5 +303,5 @@ window.Scene = (function () {
     els.forEach(mount);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
-  return { mount, kinds: Object.keys(K) };
+  return { mount, kinds: Object.keys(K), icon: (k, o) => (K[k] ? K[k](o || {}) : "") };   // icon: used by demo.js
 })();

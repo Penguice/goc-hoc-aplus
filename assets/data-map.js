@@ -4,6 +4,15 @@
 window.MODEL_MAP = (function () {
   const m = {}, add = (s) => s.trim().split("\n").forEach((l) => { const i = l.indexOf("="); const id = l.slice(0, i).trim(); l.slice(i + 1).split(";").forEach((t) => { m[t.trim().toLowerCase()] = id; }); });
   add(`
+usbc = 0005:Punchdown · DB9
+mb = 0007:Header · eSATA
+liquid = 0007:Liquid · passive
+psumod = 0008:Loại
+laptop = 0009:Linh kiện
+dock = 0009:Dock
+fingerprint = 0009:Bảo mật
+projector = 0011:Projector shutdown
+lift = 0021:Cơ thể
 handsh = Kết nối; Third-party vendor
 shield = Độ tin cậy; UTM; ECC; Secure Boot; 0009:Security; Defender Antivirus; Antivirus · anti-malware; Antivirus; Endpoint security software
 speed = Điều khiển luồng; Hiệu suất; Low IOPS; Slow network speeds; Fast startup; Degraded browser performance
@@ -496,3 +505,5 @@ window.PHOTO_MODEL = { "rack-switch-patch-panel": "rack", "access-point": "ap", 
   "post-card": "postcard", "dusty-heatsink": "dusty", "capacitor-swelling": "cap", "bsod-win10": "bsod", "kernel-panic-mac": "kpanic", "cmos-battery": "cmos", "hdd-head-crash": "hddcrash", "burn-in-airport": "burnin", "projector-lamp": "projlamp", "swollen-battery": "swollen", "lci-indicator": "lci", "cracked-screen": "cracked", "imaging-drum": "drum" };
 // drawings of figures.js whose model has another name
 window.FIG_MODEL = { cpustack: "cooler" };
+// models of real, physical things: only these are shown in 3D. Other rows get a live picture from demo-c1.js / demo-c2.js.
+window.HW_MODELS = new Set("dimm sodimm hdd hddsize sata nas m2 slots ssd m2keys msata usbflash disc sdcard formfactors mb atx24 tpm lga cpu pga soundcard gpu capture nic fan cooler paste liquid outlet psurails psumod psu laptop keyb wificard lcdlid fingerprint battery usbc lightning dock trackpoint tablet webcam sim postcard dusty grind cap cmos kpanic bsod hddcrash ledbad monitor hdmi projlamp dark projector fuzzy deadpix burnin flash wrongcolor speaker swollen cracked phone lci printdefects jam laser inkjet thermal impact mfd tonercart printhead tractor drum tray rotate router switch ap rack modem ont rj11 poe cam dish fibersm fibermm coax tower stripper crimper punchdown tester toner loopback tap tn ips va oled lcd utp stp plenum t568b usba db9 vga dvi displayport rj45 ftype st sc lc molex bollard vestibule badge alarm lock guard lamp metal fob smartcard key drill shred magnet fire esd lift goggles recycle ups temp spark".split(" ")).add("chain").add("server#Hai bộ nguồn (sau)");

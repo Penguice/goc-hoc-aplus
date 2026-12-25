@@ -1,9 +1,10 @@
-// Turns the lesson's tables, photos and drawings into "explorers": a row of 3D tiles, a stage that can be rotated, and the
-// content of ONE item at a time. The original table stays in the page (button "Bảng", and when printing).
-// Needs m3d.js + models-*.js + data-map.js. app.js calls Explore.section(el) for every lesson section.
+// Turns the lesson's tables, photos and drawings into "explorers": a row of tiles, a stage, and the content of ONE item at a time.
+// Real hardware (HW_MODELS in data-map.js) gets a 3D model that can be rotated; everything else gets a live picture from demo.js. The original table stays in the page (button "Bảng", and when printing).
+// Needs m3d.js + models-*.js + data-map.js + scene.js (icons) + demo.js + demo-c1/c2.js. app.js calls Explore.section(el) for every lesson section.
 window.Explore = (function () {
   const norm = (s) => s.replace(/\s+/g, " ").trim().toLowerCase();
-  const lesson = (location.pathname.match(/(\d{4})-[^/]*\.html$/) || [])[1];
+  const from = document.querySelector('main a[href*="lessons/00"]');      // a reference page summarises the lesson it links to
+  const lesson = (location.pathname.match(/(\d{4})-[^/]*\.html$/) || (from && /reference/.test(location.pathname) && from.getAttribute("href").match(/(\d{4})-/)) || [])[1];
   const CMD = /^(cd|ipconfig|ping|tracert|pathping|netstat|nslookup|net |chkdsk|format|diskpart|md\b|robocopy|hostname|winver|gpupdate|sfc|ls|pwd|mv|cp|rm|chmod|chown|grep|find|fsck|mount|sudo|su|apt|dnf|ip|curl|dig|traceroute|man|cat|top|ps|df|du|nano|copy|dir|shutdown|xcopy|whoami|gpresult)\b/i;
   const FILES = { "hide extensions": ".docx", "log-in script": ".bat", "altered system or personal files": ".locked" };
   const TONES = ["sand", "sky", "mint", "yel", "pink", "lil"];
@@ -20,6 +21,10 @@ window.Explore = (function () {
     // "A · B" or "A / B": try the halves before falling back to a block with the row's own words
     for (const h of n.split(/\s*[·/,]\s*|\s+vs\s+/)) if (h && h !== n && M[h] && M3D.has(M[h].split("#")[0])) return M[h];
     return "tag:" + name.replace(/\s*\(.*\)$/, "").replace(/\|/g, "/") + "|" + TONES[i % TONES.length];
+  }
+  // what the stage shows for an item: "3d" real hardware, "demo" live picture, "photo", or "none"
+  function look(it, name) {
+    const hw = HW_MODELS.has(it.id) || HW_MODELS.has(it.id.split("#")[0]); it.demo = Demo.find(name, lesson, it.id, hw); it.pic = it.demo ? "demo" : hw ? "3d" : it.photo ? "photo" : "none"; return it;
   }
   const el = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstElementChild; };
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -42,44 +47,44 @@ window.Explore = (function () {
     return [...table.querySelectorAll("tbody tr")].filter((r) => r.cells.length > 1).map((r, i) => {
       const c = [...r.cells], name = plain(c[0]), vi = c[0].dataset.vi || name, id = modelFor(vi, i);
       const sub = c.length > 2 && short ? plain(c[1]).slice(0, 26) : "";
-      return { name, vi, sub, id, ghi: r.classList.contains("ghi"), cells: c.slice(1).map((td, k) => ({ head: heads[k + 1] || "", li: lines(td) })), text: plain(c[c.length - 1]).length >= 25 ? plain(c[c.length - 1]) : c.slice(1).map((td, k) => (heads[k + 1] ? heads[k + 1] + ": " : "") + plain(td)).filter((t) => !/: ?$/.test(t)).join(" · ") };
+      return look({ name, vi, sub, id, ghi: r.classList.contains("ghi"), cells: c.slice(1).map((td, k) => ({ head: heads[k + 1] || "", li: lines(td) })), text: plain(c[c.length - 1]).length >= 25 ? plain(c[c.length - 1]) : c.slice(1).map((td, k) => (heads[k + 1] ? heads[k + 1] + ": " : "") + plain(td)).filter((t) => !/: ?$/.test(t)).join(" · ") }, vi);
     });
   }
   function photoOf(fig) {
     const img = fig.querySelector("img"), cap = fig.querySelector("figcaption"); if (!img) return null;
     const file = img.getAttribute("src").split("/").pop().replace(/\.\w+$/, ""), strong = cap && cap.querySelector("strong"), credit = cap && cap.querySelector(".credit");
     const note = cap ? cap.cloneNode(true) : document.createElement("div"); note.querySelectorAll("strong,.credit").forEach((x, i) => { if (i === 0 || x.className === "credit") x.remove(); });
-    return { name: strong ? plain(strong) : img.alt.split(" — ")[0], id: PHOTO_MODEL[file], note, photo: { src: img.getAttribute("src"), alt: img.alt, credit: credit ? credit.innerHTML : "" } };
+    return look({ name: strong ? plain(strong) : img.alt.split(" — ")[0], id: PHOTO_MODEL[file] || "tag:", note, photo: { src: img.getAttribute("src"), alt: img.alt, credit: credit ? credit.innerHTML : "" } }, "");
   }
 
   // ---------- the explorer ----------
   function build(items, title, original) {
     const box = el(`<div class="ex wide"><div class="ex-head"><h3></h3><div class="ex-tools"></div></div>
       <div class="ex-tiles" role="group" aria-label="Chọn một mục"></div>
-      <div class="ex-main"><div class="ex-stage"><div class="ex-view"></div><div class="ex-photo" hidden></div><div class="ex-bar"></div></div><div class="ex-info" aria-live="polite"></div></div></div>`);
-    const $ = (q) => box.querySelector(q), tools = $(".ex-tools"), tiles = $(".ex-tiles"), info = $(".ex-info"), bar = $(".ex-bar"), photo = $(".ex-photo");
-    $("h3").innerHTML = title || (items.length > 1 ? "Bấm từng hình để xem" : ""); if (!title) $(".ex-head").classList.add("bare");
-    const seen = new Set(); let cur = 0, part = -1, model = null, apart = false, quiz = null;
-    const icons = [];
+      <div class="ex-main"><div class="ex-stage"><div class="ex-view"></div><div class="dm" hidden></div><div class="ex-photo" hidden></div><div class="ex-bar"></div></div><div class="ex-info" aria-live="polite"></div></div></div>`);
+    const $ = (q) => box.querySelector(q), tools = $(".ex-tools"), tiles = $(".ex-tiles"), info = $(".ex-info"), bar = $(".ex-bar"), photo = $(".ex-photo"), dm = $(".dm");
+    $("h3").innerHTML = title || (items.length > 1 ? (items.some((x) => x.pic === "3d") ? "Bấm từng hình để xem" : "Bấm từng mục để xem") : ""); if (!title) $(".ex-head").classList.add("bare");
+    const seen = new Set(); let cur = 0, part = -1, model = null, apart = false, quiz = null, live = null, onScreen = false, view3 = null;
+    const view = new Proxy({}, { get: (_, k) => { if (!view3) view3 = M3D.view($(".ex-view"), { onPick: (i) => pickPart(i) }); return typeof view3[k] === "function" ? view3[k].bind(view3) : view3[k]; } });   // WebGL only when an item needs it
     items.forEach((it, i) => {
-      const b = el(`<button type="button" class="tile${it.ghi ? " ghi" : ""}" data-i="${i}"><canvas width="10" height="10"></canvas><b></b><small></small></button>`);
+      const b = el(`<button type="button" class="tile${it.ghi ? " ghi" : ""}${it.pic === "3d" ? "" : " txt"}" data-i="${i}">${it.pic === "3d" ? '<canvas width="10" height="10"></canvas>' : ""}<b></b><small></small></button>`);
       b.querySelector("b").textContent = it.name; b.querySelector("small").textContent = it.sub || ""; if (!it.sub) b.querySelector("small").remove();
       b.dataset.tip = (it.cells ? it.text : it.note ? plain(it.note) : "").slice(0, 150);
-      b.dataset.m = it.id; tiles.appendChild(b);
+      b.dataset.m = it.id; b.dataset.pic = it.pic; tiles.appendChild(b);
+      if (it.pic !== "3d") return;
       const [id, p] = it.id.split("#"), ic = M3D.icon(b.querySelector("canvas"), id);
       if (p) { const k = M3D.get(id).parts.findIndex((x) => ((x[3] && x[3].vi) || x[0]) === p); if (k >= 0) ic.sel = k; }
-      icons.push(ic);
       b.addEventListener("pointerenter", () => ic.setHover(true)); b.addEventListener("pointerleave", () => ic.setHover(false));
     });
     if (items.length < 2) tiles.hidden = true;
-    tiles.classList.toggle("few", items.length <= 6);
-    const view = M3D.view($(".ex-view"), { onPick: (i) => pickPart(i) });
+    tiles.classList.toggle("few", items.length <= 6); tiles.classList.toggle("words", !items.some((x) => x.pic === "3d"));
     const btn = (cls, label, title, fn) => { const b = el(`<button type="button" class="${cls}" title="${title}">${label}</button>`); b.addEventListener("click", fn); return b; };
     const bApart = btn("chip", "⧉ Tháo rời", "Tách các bộ phận ra", () => { apart = !apart; view.explode(apart); bApart.textContent = apart ? "⧉ Lắp lại" : "⧉ Tháo rời"; bApart.setAttribute("aria-pressed", apart); });
     const bQuiz = btn("chip", "🎯 Đố bộ phận", "Bấm đúng bộ phận theo mô tả", () => partQuiz());
     const bPhoto = btn("chip", "📷 Ảnh thật", "So với ảnh chụp", () => { photo.hidden = !photo.hidden; bPhoto.textContent = photo.hidden ? "📷 Ảnh thật" : "🧊 Mô hình 3D"; });
+    const bPlay = btn("chip", "▶ Xem lại", "Chạy lại từ đầu", () => live && live.replay());
     const bIn = btn("chip sq", "+", "Phóng to", () => view.zoom(1.25)), bOut = btn("chip sq", "−", "Thu nhỏ", () => view.zoom(.8)), bReset = btn("chip sq", "↻", "Về góc nhìn đầu", () => { view.reset(); pickPart(-1); });
-    bar.append(bApart, bQuiz, bPhoto, bIn, bOut, bReset);
+    bar.append(bPlay, bApart, bQuiz, bPhoto, bIn, bOut, bReset);
     if (items.length >= 3 && items.filter((x) => x.cells).length >= 3) tools.append(btn("chip", "🎯 Đố tôi", "Đọc mô tả, chọn đúng hình", () => tileQuiz()));
     if (original) { original.classList.add("ex-orig"); const bT = btn("chip", "☰ Bảng", "Xem dạng bảng chữ", () => { const on = box.classList.toggle("as-table"); bT.textContent = on ? "🧊 Hình" : "☰ Bảng"; }); tools.append(bT); box.append(original); }
 
@@ -90,9 +95,12 @@ window.Explore = (function () {
     function show(i, scroll) {
       quiz = null; box.classList.remove("quizzing"); cur = i; part = -1; seen.add(i);
       const it = items[i], [id, p] = it.id.split("#"); photo.hidden = true; bPhoto.textContent = "📷 Ảnh thật";
-      model = view.load(id); apart = !!(M3D.get(id) || {}).open; if (apart) view.explode(true);
-      bApart.hidden = !model.apart; bApart.textContent = apart ? "⧉ Lắp lại" : "⧉ Tháo rời"; bQuiz.hidden = model.parts.length < 3; bPhoto.hidden = !it.photo;
-      if (it.photo) photo.innerHTML = `<img src="${it.photo.src}" alt="${esc(it.photo.alt)}"><span class="credit">${it.photo.credit}</span>`;
+      const is3 = it.pic === "3d"; if (live) live.stop(); live = null; box.classList.toggle("no-pic", it.pic === "none"); $(".ex-view").hidden = !is3; dm.hidden = it.pic !== "demo";
+      [bIn, bOut, bReset].forEach((b) => { b.hidden = !is3; }); bPlay.hidden = !it.demo;
+      if (is3) { model = view.load(id); apart = !!(M3D.get(id) || {}).open; if (apart) view.explode(true); } else { model = { parts: [] }; apart = false; }
+      if (it.demo) { live = Demo.mount(dm, it.demo); if (onScreen) live.replay(); }
+      bApart.hidden = !model.apart; bApart.textContent = apart ? "⧉ Lắp lại" : "⧉ Tháo rời"; bQuiz.hidden = model.parts.length < 3; bPhoto.hidden = !it.photo || it.pic === "photo"; bar.hidden = [...bar.children].every((b) => b.hidden);
+      if (it.photo) photo.innerHTML = `<img src="${it.photo.src}" alt="${esc(it.photo.alt)}"><span class="credit">${it.photo.credit}</span>`; if (it.pic === "photo") photo.hidden = false;
       tiles.querySelectorAll(".tile").forEach((b, k) => { b.setAttribute("aria-pressed", k === i); b.classList.toggle("seen", seen.has(k)); b.classList.remove("yes", "no", "out"); });
       if (scroll) { const b = tiles.children[i]; if (b && tiles.scrollWidth > tiles.clientWidth) tiles.scrollTo({ left: b.offsetLeft - tiles.clientWidth / 2 + b.offsetWidth / 2, behavior: "smooth" }); }
       info.innerHTML = "";
@@ -106,7 +114,7 @@ window.Explore = (function () {
         info.append(list);
       }
       if (items.length > 1) info.append(el(`<div class="ex-step"><button type="button" class="chip" data-go="-1" ${i ? "" : "disabled"} aria-label="Mục trước">←</button><span>${seen.size}/${items.length} đã xem</span><button type="button" class="chip" data-go="1" ${i < items.length - 1 ? "" : "disabled"}>${i < items.length - 1 ? esc(items[i + 1].name) + " →" : "Hết"}</button></div>`));
-      if (p) { const pi = M3D.get(id).parts.findIndex((x) => ((x[3] && x[3].vi) || x[0]) === p), q = model.parts.find((x) => x.i === pi); if (q) { part = q.i; view.select(part); info.querySelectorAll(".pchip").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.p === part)); } }
+      if (p && is3) { const pi = M3D.get(id).parts.findIndex((x) => ((x[3] && x[3].vi) || x[0]) === p), q = model.parts.find((x) => x.i === pi); if (q) { part = q.i; view.select(part); info.querySelectorAll(".pchip").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.p === part)); } }
     }
     function pickPart(i) {
       if (quiz && quiz.kind === "part") return partAnswer(i);
@@ -162,7 +170,8 @@ window.Explore = (function () {
       if (b.dataset.q === "skip") { const q = quiz; if (!q.miss) { q.miss = true; q.wrong.push(q.kind === "part" ? [q.pool[q.n].i, q.pool[q.n].name] : [q.pool[q.n].i, q.pool[q.n].it.name]); } if (q.kind === "part") partAnswer(q.pool[q.n].i); else tileAnswer(q.pool[q.n].i); }
     });
     show(0);
-    box.explorer = { show, items, find: (n) => items.findIndex((x) => norm(x.name) === norm(n) || (x.vi && norm(x.vi) === norm(n))), partQuiz, tileQuiz, view };
+    new IntersectionObserver((l, ob) => { if (l.some((x) => x.isIntersecting)) { ob.disconnect(); onScreen = true; if (live) live.replay(); } }, { threshold: .15 }).observe($(".ex-main"));
+    box.explorer = { show, items, find: (n) => items.findIndex((x) => norm(x.name) === norm(n) || (x.vi && norm(x.vi) === norm(n))), partQuiz, tileQuiz, view, get live() { return live; } };
     return box;
   }
 
@@ -187,9 +196,9 @@ window.Explore = (function () {
     const extra = [];
     kids.filter((n) => n.matches(".gallery, .fig-row, figure.photo")).forEach((g) => {
       const list = [];
-      g.querySelectorAll("figure.photo").forEach((f) => { const p = photoOf(f); if (p) { if (!p.id) p.id = "tag:" + p.name; list.push(p); } });
+      g.querySelectorAll("figure.photo").forEach((f) => { const p = photoOf(f); if (p) list.push(p); });
       if (g.matches("figure.photo")) { const p = photoOf(g); if (p) list.push(p); }
-      g.querySelectorAll(".fig[data-fig]").forEach((f) => { const id = FIG_MODEL[f.dataset.fig] || f.dataset.fig; if (M3D.has(id)) { const n = document.createElement("div"); n.textContent = f.dataset.caption || ""; list.push({ name: M3D.get(id).t, id, note: n }); } });
+      g.querySelectorAll(".fig[data-fig]").forEach((f) => { const id = FIG_MODEL[f.dataset.fig] || f.dataset.fig; if (M3D.has(id)) { const n = document.createElement("div"); n.textContent = f.dataset.caption || ""; list.push(look({ name: M3D.get(id).t, id, note: n }, "")); } });
       const rest = list.filter((x) => {     // same object already in a table of this section: attach the photo there
         for (const b of made) { const r = b.items.find((q) => base(q.id) === base(x.id) && !q.photo); if (r) { if (x.photo) r.photo = x.photo; if (x.note && plain(x.note) && x.photo) r.note = x.note; return false; } }
         return true;

@@ -15,7 +15,7 @@
     "Bài tiếp theo": "Next lesson", "🔗 Nguồn chính nên xem": "🔗 Main sources worth watching", "Các chặng của bài": "Stops in this lesson", "Trước": "Back", "📖 Cách học bài này": "📖 How to study this lesson",
     "Làm đề thi thử Core 2": "Take the Core 2 mock exam",
     // picture explorers and 3D
-    "Chọn một mục": "Choose an item", "Bấm từng hình để xem": "Click each picture", "⧉ Tháo rời": "⧉ Take apart", "Tách các bộ phận ra": "Pull the parts apart", "⧉ Lắp lại": "⧉ Put together", "🎯 Đố bộ phận": "🎯 Quiz me on parts",
+    "Chọn một mục": "Choose an item", "▶ Xem lại": "▶ Replay", "Chạy lại từ đầu": "Play again from the start", "Bấm từng mục để xem": "Click an item to see it", "Bấm từng hình để xem": "Click each picture", "⧉ Tháo rời": "⧉ Take apart", "Tách các bộ phận ra": "Pull the parts apart", "⧉ Lắp lại": "⧉ Put together", "🎯 Đố bộ phận": "🎯 Quiz me on parts",
     "Bấm đúng bộ phận theo mô tả": "Click the part that is described", "📷 Ảnh thật": "📷 Real photo", "So với ảnh chụp": "Compare with a photo", "🧊 Mô hình 3D": "🧊 3D model", "Phóng to": "Zoom in", "Thu nhỏ": "Zoom out", "Về góc nhìn đầu": "Reset the view",
     "🎯 Đố tôi": "🎯 Quiz me", "Đọc mô tả, chọn đúng hình": "Read the description, choose the picture", "☰ Bảng": "☰ Table", "Xem dạng bảng chữ": "See it as a text table", "🧊 Hình": "🧊 Pictures", "📝 Chép vào sổ": "📝 For your notebook",
     "Bộ phận: bấm vào hình hoặc vào tên": "Parts: click the picture or a name", "Mục trước": "Previous item", "Hết": "End", "Trọn vẹn! 🎉": "Perfect! 🎉", "Rất tốt.": "Very good.", "Xem lại mấy mục này rồi chơi lại nhé.": "Look at these again, then play once more.",

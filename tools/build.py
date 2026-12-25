@@ -3,7 +3,7 @@ Usage: py -I tools/build.py   (raise V after changing app/explore/m3d/models fil
 import glob, html, json, os, re, sys
 sys.stdout.reconfigure(encoding="utf-8")
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/') + '/'
-V = "2"
+V = "3"
 rd = lambda p: open(p, encoding="utf-8", newline="").read()
 def wr(p, s): open(p, "w", encoding="utf-8", newline="").write(s)
 clean = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", x))).strip()
@@ -64,20 +64,22 @@ c = rd(R + "assets/scene.css").replace("@media (prefers-color-scheme: dark) {\n 
 assert "prefers-color-scheme" not in c; wr(R + "assets/scene.css", c)
 
 # versions of the older shared files: raise one here after editing it
-SHARED = {"results.js": 8, "drill.js": 11, "checklist.js": 2, "data-weak.js": 34, "data-notebook.js": 9, "notebook.js": 2, "quiz.js": 7, "test.js": 13, "scene.js": 2, "scene.css": 3, "sim.js": 7, "pbq.js": 4, "order.js": 7, "terminal.js": 4, "lang.js": 2, "abbr.js": 8, "abbr-data.js": 45, "figures.js": 35}
+SHARED = {"results.js": 8, "drill.js": 11, "checklist.js": 2, "data-weak.js": 34, "data-notebook.js": 9, "notebook.js": 2, "quiz.js": 7, "test.js": 13, "scene.js": 3, "scene.css": 3, "sim.js": 7, "pbq.js": 4, "order.js": 7, "terminal.js": 4, "lang.js": 2, "abbr.js": 8, "abbr-data.js": 46, "figures.js": 35}
 
 # pages
 for p in glob.glob(R + "lessons/*.html") + glob.glob(R + "reference/*.html") + glob.glob(R + "tests/*.html"):
     s = rd(p); nl = "\r\n" if "\r\n" in s else "\n"
-    s = re.sub(r'[ \t]*<(?:script|link)[^>]*assets/(?:theme|store|i18n|app|data-site|review|m3d|models-hw|models-idea|data-map|explore)\.(?:js|css)[^>]*>(?:</script>)?\r?\n', "", s)
+    s = re.sub(r'[ \t]*<(?:script|link)[^>]*assets/(?:theme|store|i18n|app|data-site|review|m3d|models-hw|models-idea|data-map|demo|demo-c1|demo-c2|demo-ref|explore)\.(?:js|css)[^>]*>(?:</script>)?\r?\n', "", s)
     s = re.sub(r"course\.css\?v=\d+", "course.css?v=27", s); s = re.sub(r"scene\.css\?v=\d+", "scene.css?v=2", s)
     last = list(re.finditer(r'<link rel="stylesheet"[^>]*>', s))[-1].end()
-    s = s[:last] + nl + f'<link rel="stylesheet" href="../assets/app.css?v={V}">' + nl + f'<script src="../assets/theme.js?v={V}"></script>' + nl + f'<script src="../assets/store.js?v={V}"></script>' + s[last:]
+    s = s[:last] + nl + f'<link rel="stylesheet" href="../assets/app.css?v={V}">' + nl + ("" if "/tests" in p.replace("\\", "/") else f'<link rel="stylesheet" href="../assets/demo.css?v={V}">' + nl) + f'<script src="../assets/theme.js?v={V}"></script>' + nl + f'<script src="../assets/store.js?v={V}"></script>' + s[last:]
     for a, v in SHARED.items(): s = re.sub(rf"assets/{re.escape(a)}(?:\?v=\d+)?\"", f'assets/{a}?v={v}"', s)
     s = s.replace("</main>", "</main>" + nl + f'<script src="../assets/i18n.js?v={V}"></script>', 1)
-    js = ["data-site", "review", "m3d", "models-hw", "models-idea"] + (["data-map", "explore"] if "/tests" not in p.replace("\\", "/") else [])
+    js = ["data-site", "review", "m3d", "models-hw", "models-idea"] + (["data-map", "demo", "demo-c1", "demo-c2", "demo-ref", "explore"] if "/tests" not in p.replace("\\", "/") else [])
     tags = "".join(f'<script src="../assets/{j}.js?v={V}"></script>{nl}' for j in js + ["app"])
     if "/tests" in p.replace("\\", "/"): tags = f'<script src="../assets/data-site.js?v={V}"></script>{nl}<script src="../assets/app.js?v={V}"></script>{nl}'
+    if "/reference" in p.replace("\\", "/") and "assets/scene.css" not in s: s = s.replace('<link rel="stylesheet" href="../assets/app.css', f'<link rel="stylesheet" href="../assets/scene.css?v={SHARED["scene.css"]}">{nl}<link rel="stylesheet" href="../assets/app.css', 1)
+    if "/reference" in p.replace("\\", "/") and "assets/scene.js" not in s: tags = f'<script src="../assets/scene.js?v={SHARED["scene.js"]}"></script>{nl}' + tags   # icons of the live pictures
     assert s.count("</body>") == 1, p
     s = s.replace("</body>", tags + "</body>")
     wr(p, s)
@@ -143,7 +145,7 @@ wr(R + "index.html", f'''<!doctype html>
   </div>
 </main>
 <script src="assets/i18n.js?v={V}"></script>
-<script src="assets/abbr-data.js?v=45"></script>
+<script src="assets/abbr-data.js?v={SHARED["abbr-data.js"]}"></script>
 <script src="assets/data-site.js?v={V}"></script>
 <script src="assets/review.js?v={V}"></script>
 <script src="assets/m3d.js?v={V}"></script>
