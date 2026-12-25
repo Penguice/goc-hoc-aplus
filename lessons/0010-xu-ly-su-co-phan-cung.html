@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 10 · Xử lý sự cố bo mạch, RAM, CPU, nguồn, ổ đĩa và RAID — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/scene.css?v=3">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<script src="../assets/lang.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+
+  <p class="kicker">Bài 10 · Core 1 (220-1201) · Objectives 5.1 – 5.2 · ~55 phút</p>
+  <h1>Máy không lên, tự tắt, ổ đĩa kêu lách cách</h1>
+  <p class="lede">"Bấm nút không có gì xảy ra", "máy bíp ba tiếng rồi màn đen", "sáng nào đồng hồ cũng về năm 2010", "ổ cứng kêu lách cách" — đây là việc hằng ngày của helpdesk.
+    Domain 5.0 chiếm <strong>28%</strong> đề Core 1, lớn nhất. Đề cương chỉ liệt kê <em>triệu chứng</em>; đề thi cho triệu chứng và hỏi nguyên nhân hoặc bước xử lý tiếp theo.</p>
+  <div class="meta">
+    <span>Kỹ năng: từ triệu chứng đoán linh kiện hỏng; chọn bước kiểm tra đơn giản trước; xử lý ổ sắp hỏng và mảng RAID degraded mà không mất dữ liệu</span>
+    <span><a href="../reference/xu-ly-su-co-phan-cung.html">Bảng tra Bài 10</a></span>
+    <span><a href="../reference/lo-trinh-30-ngay.html">Lộ trình</a></span>
+  </div>
+
+  <h2><span class="num">0</span>Khởi động: thẻ đang yếu (5 phút)</h2>
+  <p>12 thẻ trộn, ưu tiên những thẻ bạn đang yếu. Gõ từ trí nhớ, đừng mở lại bài cũ.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="warmup"></div>
+
+  <h2><span class="num">1</span>Cách khoanh vùng: máy dừng ở chặng nào?</h2>
+  <div class="scene wide" data-scene="bootcase"></div>
+  <p>Mỗi lần bật máy đi qua bốn chặng. <strong>Chặng cuối cùng còn chạy được</strong> cho biết phần nào còn tốt, phần nào cần nghi ngờ.</p>
+  <div class="fig-row">
+    <div class="fig" data-fig="bootstages" data-caption="Ví dụ: quạt quay nhưng không có hình và có tiếng bíp → nguồn còn tốt, lỗi ở chặng POST"></div>
+  </div>
+  <div class="callout">
+    <p><strong>Ba thói quen giúp chọn đúng đáp án:</strong>
+    (1) <strong>Kiểm tra cái đơn giản trước</strong>: ổ cắm, công tắc, cáp, trước khi thay bo mạch.
+    (2) <strong>Mỗi lần chỉ đổi một thứ</strong>, rồi thử lại.
+    (3) Có dấu hiệu ổ đĩa sắp hỏng thì <strong>sao lưu trước</strong>, sửa sau.</p>
+    <p>Đề cương V15 không còn thi quy trình xử lý sự cố 6 bước ở Core 1. Nhưng những câu "làm gì TRƯỚC / TIẾP THEO" vẫn theo đúng ba thói quen này.</p>
+  </div>
+
+  <h2><span class="num">2</span>Không lên nguồn, tiếng bíp, màn hình trống (5.1)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">No power</td><td>Không đèn, không quạt. Kiểm tra theo thứ tự: <strong>ổ cắm</strong> (cắm thử đèn), ổ chia/UPS → <strong>dây nguồn và công tắc sau PSU</strong> → dây nút nguồn mặt trước (front panel) → đầu 24 chân và 8 chân CPU → <strong>đo PSU</strong> bằng power supply tester hoặc multimeter → thay PSU.</td></tr>
+      <tr><td class="port">POST beeps</td><td>POST chạy trước hệ điều hành. Lỗi lúc POST thường chưa có hình, nên bo mạch báo bằng <strong>tiếng bíp</strong> (hoặc đèn/mã số trên bo mạch đời mới). <strong>Ý nghĩa tiếng bíp tuỳ hãng</strong>, phải tra tài liệu bo mạch. Thường gặp: bíp lặp lại → RAM; bíp dài + ngắn → card màn hình. Một tiếng bíp ngắn thường là POST bình thường.</td></tr>
+      <tr><td class="port">Blank screen</td><td>Màn hình trống. Kiểm tra màn hình có bật không, <strong>đúng input</strong> (HDMI/DP), cáp có lỏng. Nếu có bíp hoặc không qua POST → RAM, card màn hình. Có card rời thì cắm màn hình vào card rời, không cắm vào cổng trên bo mạch. Thử thêm cổng onboard nếu nghi card rời hỏng.</td></tr>
+    </tbody>
+  </table>
+  <p>Bộ nguồn yếu hoặc sắp hỏng không phải lúc nào cũng "chết hẳn". Nó có thể gây <strong>tắt ngẫu nhiên</strong>, khởi động lại khi tải nặng, hoặc hỏng chập chờn rất khó bắt bệnh.</p>
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/post-card.jpg"><img src="../assets/img/post-card.jpg" alt="POST card — Card chẩn đoán cắm vào khe mở rộng, hiện mã POST bằng hai chữ số." loading="lazy"></a><figcaption><strong>POST card</strong>Cắm vào khe mở rộng, hiện mã POST bằng hai chữ số: biết máy dừng ở bước nào khi không có hình. Bo mạch đời mới có sẵn đèn hoặc màn LED báo mã.<span class="credit">Ảnh: Jahoe · Public domain · <a href="https://commons.wikimedia.org/wiki/File:BIOS_POST_card.jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+
+  <h2><span class="num">3</span>Nóng, ồn, mùi khét, tự tắt (5.1)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Overheating</td><td>Nguyên nhân: <strong>bụi</strong> bịt tản nhiệt, quạt hỏng, <strong>keo tản nhiệt</strong> khô, luồng gió trong thùng kém. Hậu quả: chậm (CPU <em>thermal throttling</em> tự hạ xung), rồi <strong>tự tắt</strong> để bảo vệ. Xử lý: thổi bụi bằng khí nén, thay quạt, bôi lại keo, sắp lại dây.</td></tr>
+      <tr><td class="port">Sluggish performance</td><td>Chậm chạp: quá nhiệt, <strong>thiếu RAM</strong> (Windows ghi tạm ra ổ đĩa, gọi là paging), ổ đĩa sắp hỏng hoặc chậm (HDD). Xem Task Manager: CPU, Memory, Disk cái nào gần 100%.</td></tr>
+      <tr><td class="port">Random shutdown</td><td>Tự tắt không báo trước: <strong>quá nhiệt</strong> (hay gặp nhất), <strong>PSU yếu</strong>, RAM lỗi, tụ phồng.</td></tr>
+      <tr><td class="port">Burning smell</td><td>Mùi khét: <strong>tắt máy và rút điện ngay</strong>, rồi mới tìm linh kiện cháy (thường là PSU). Không mở PSU ra sửa: tụ trong nguồn vẫn giữ điện nguy hiểm.</td></tr>
+      <tr><td class="port">Unusual noise</td><td>Tiếng rít, nghiến thay đổi theo tốc độ quạt → ổ bi quạt mòn, thay quạt. Tiếng lách cách, nghiến từ ổ cứng → xem phần 5. Tiếng rè điện nhỏ (coil whine) từ card màn hình/PSU thường vô hại.</td></tr>
+      <tr><td class="port">Capacitor swelling</td><td>Tụ điện <strong>phồng đỉnh</strong> hoặc rỉ dịch nâu → máy treo, khởi động lại ngẫu nhiên. Không sửa tại chỗ: <strong>thay bo mạch</strong> (hoặc thay PSU nếu tụ hỏng nằm trong nguồn).</td></tr>
+    </tbody>
+  </table>
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/dusty-heatsink.jpg"><img src="../assets/img/dusty-heatsink.jpg" alt="Quạt và tản nhiệt CPU bám bụi dày — Bụi bịt lá tản nhiệt gây quá nhiệt, tự tắt, chậm." loading="lazy"></a><figcaption><strong>Quạt và tản nhiệt bám bụi dày</strong>Bụi bịt lá tản nhiệt → quá nhiệt → chậm, tự tắt. Vệ sinh bằng khí nén khi máy đã tắt.<span class="credit">Ảnh: Atomicdragon136 · CC BY 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Dusty_fan_and_heatsink.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/capacitor-swelling.jpg"><img src="../assets/img/capacitor-swelling.jpg" alt="Tụ điện phồng trên bo mạch chủ — Các tụ hình trụ cạnh quạt CPU bị phồng đỉnh." loading="lazy"></a><figcaption><strong>Tụ phồng trên bo mạch chủ</strong>Nhìn đỉnh các tụ hình trụ quanh quạt CPU: tụ tốt có đỉnh phẳng, tụ hỏng đỉnh phồng hoặc có vệt rỉ.<span class="credit">Ảnh: Gms · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Motherboard_defective_capacitors.jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+
+  <h2><span class="num">4</span>Màn hình lỗi, ứng dụng crash, sai ngày giờ (5.1)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Proprietary crash screens</td><td>Mỗi hệ điều hành có màn hình lỗi riêng: <strong>BSOD</strong> (Windows, có <em>stop code</em>) · <strong>kernel panic</strong> (macOS, Linux) · con trỏ <strong>spinning pinwheel</strong> trên macOS khi ứng dụng treo. Xử lý: ghi stop code, nhớ lại vừa thay phần cứng/driver gì, xem Event Viewer.</td></tr>
+      <tr><td class="port">Application crashes</td><td>Một ứng dụng crash → lỗi ứng dụng (cập nhật, cài lại). <strong>Nhiều ứng dụng không liên quan</strong> cùng crash, kèm BSOD → nghi <strong>RAM</strong>: chạy <em>Windows Memory Diagnostic</em> (lệnh <code>mdsched</code>) hoặc MemTest86; vừa thêm RAM thì tháo thanh mới ra thử.</td></tr>
+      <tr><td class="port">Inaccurate date/time</td><td>Sai ngày giờ, nhất là sau mỗi lần rút điện, và cài đặt BIOS tự về mặc định → <strong>pin CMOS</strong> (CR2032) hết, thay pin. Máy vẫn cắm điện mà giờ lệch dần → kiểm tra đồng bộ giờ qua mạng (NTP).</td></tr>
+    </tbody>
+  </table>
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/bsod-win10.png"><img src="../assets/img/bsod-win10.png" alt="BSOD Windows 10 — Mặt buồn, phần trăm thu thập lỗi, mã QR và stop code ở dòng cuối." loading="lazy"></a><figcaption><strong>BSOD Windows 10</strong>Dòng cuối ghi <em>stop code</em>: chép lại để tra cứu.<span class="credit">Ảnh: MitrandirLK, Ngyikp · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Bsodwindows10.png">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/kernel-panic-mac.jpg"><img src="../assets/img/kernel-panic-mac.jpg" alt="Kernel panic trên iMac — Màn hình chữ kỹ thuật, hộp thông báo nhiều thứ tiếng yêu cầu khởi động lại." loading="lazy"></a><figcaption><strong>Kernel panic trên iMac</strong>Hộp thông báo nhiều thứ tiếng: "bạn cần khởi động lại máy". Bản macOS mới chỉ khởi động lại rồi báo lỗi.<span class="credit">Ảnh: Traumrune · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Kernel-panic-iMac_01.JPG">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/cmos-battery.jpg"><img src="../assets/img/cmos-battery.jpg" alt="Pin CMOS CR2032 trên bo mạch chủ — Pin cúc áo tròn bạc." loading="lazy"></a><figcaption><strong>Pin CMOS (CR2032) trên bo mạch</strong>Giữ đồng hồ và cài đặt BIOS khi rút điện. Hết pin → sai ngày giờ.<span class="credit">Ảnh: Kent Madsen · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:CMOS_Battery,_Motherboard.jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-hardware-220-1201/">Troubleshooting Hardware – 220-1201 (5.1)</a>.</p>
+
+  <h2><span class="num">5</span>Ổ đĩa (5.2)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Grinding · clicking</td><td>Tiếng nghiến, tiếng <strong>lách cách</strong> lặp lại ("click of death") = HDD hỏng cơ (đầu đọc, động cơ). SSD không có bộ phận chuyển động nên không kêu. <strong>Sao lưu ngay</strong>, rồi thay ổ.</td></tr>
+      <tr><td class="port">S.M.A.R.T. failure</td><td>Ổ (HDD và SSD) tự theo dõi sức khoẻ và <strong>báo trước</strong> khi sắp hỏng, thường hiện lúc khởi động. Đừng tắt cảnh báo: <strong>sao lưu và thay ổ</strong>.</td></tr>
+      <tr><td class="port">Bootable device not found</td><td>Không tìm thấy ổ khởi động: <strong>USB/đĩa còn cắm</strong> và đứng trước trong <strong>boot order</strong> · cáp SATA/nguồn lỏng · ổ không còn hiện trong BIOS/UEFI · boot sector/phân vùng hỏng · ổ chết.</td></tr>
+      <tr><td class="port">Data loss/corruption</td><td>File hỏng, không mở được: bad sector, ổ sắp hỏng, mất điện khi đang ghi. <code>chkdsk /f</code> sửa lỗi file system, <code>/r</code> tìm bad sector. Dữ liệu mất → khôi phục từ <strong>bản sao lưu</strong>.</td></tr>
+      <tr><td class="port">Extended read/write times</td><td>Đọc/ghi chậm hơn trước: HDD <strong>phân mảnh</strong> (chạy defrag; <strong>không</strong> defrag SSD), bad sector, ổ quá đầy, ổ sắp hỏng.</td></tr>
+      <tr><td class="port">Low IOPS</td><td>IOPS = số thao tác đọc/ghi mỗi giây. HDD chỉ vài trăm, SSD NVMe hàng trăm nghìn. Máy chủ cơ sở dữ liệu chậm vì IOPS thấp → <strong>chuyển sang SSD</strong>, thêm ổ vào RAID (RAID 10).</td></tr>
+      <tr><td class="port">Missing drives in OS</td><td>Ổ mới không hiện trong File Explorer: BIOS thấy ổ → mở <strong>Disk Management</strong> để <em>initialize</em>, tạo partition, format. BIOS cũng không thấy → cáp dữ liệu, cáp nguồn, cổng SATA bị tắt trong UEFI. Cài Windows lên ổ trong RAID mà không thấy ổ → <em>Load driver</em> của RAID controller.</td></tr>
+      <tr><td class="port">LED status indicators</td><td>Đèn hoạt động ổ (nhấp nháy khi đọc/ghi; sáng liên tục mà máy treo → ổ kẹt). Khay ổ máy chủ: <strong>xanh</strong> = tốt, <strong>hổ phách/đỏ</strong> = hỏng, nhấp nháy = đang rebuild hoặc đang "locate" để tìm ổ. Màu cụ thể: xem tài liệu hãng.</td></tr>
+    </tbody>
+  </table>
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/hdd-head-crash.jpg"><img src="../assets/img/hdd-head-crash.jpg" alt="Ổ cứng mở nắp sau sự cố head crash — Mặt đĩa bị đầu đọc cào thành vòng xước." loading="lazy"></a><figcaption><strong>HDD bị head crash</strong>Đầu đọc chạm mặt đĩa, cào thành vòng xước: ổ kêu nghiến/lách cách, dữ liệu vùng đó mất. Vì vậy thấy dấu hiệu là sao lưu ngay.<span class="credit">Ảnh: Alchemist-hp · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Hard_disk_head_crash.jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+
+  <h2><span class="num">6</span>RAID (5.2)</h2>
+  <p>Ôn nhanh <a href="0006-ram-luu-tru-raid.html">Bài 06</a>: RAID 0 không dự phòng · RAID 1 chịu 1 ổ hỏng · RAID 5 chịu 1 ổ · RAID 6 chịu 2 ổ · RAID 10 chịu 1 ổ mỗi cặp mirror.</p>
+  <table>
+    <tbody>
+      <tr><td class="port">RAID failure</td><td>Mảng có dự phòng (1, 5, 6, 10) mất một ổ → trạng thái <strong>degraded</strong>: dữ liệu vẫn dùng được nhưng <strong>hết dự phòng</strong>, ổ thứ hai hỏng là mất (RAID 5). Thay ổ hỏng → <strong>rebuild</strong> (mảng chạy chậm trong lúc rebuild). <strong>RAID 0</strong> mất một ổ = mất hết, khôi phục từ sao lưu.</td></tr>
+      <tr><td class="port">Audible alarms</td><td><strong>RAID controller</strong> kêu bíp khi mảng degraded hoặc hỏng. Mở tiện ích RAID xem ổ nào hỏng; có thể tắt tiếng chuông, nhưng vẫn phải thay ổ.</td></tr>
+      <tr><td class="port">Array missing</td><td>Không còn thấy cả mảng: controller hỏng, mất cấu hình, cáp, hoặc nhiều ổ cùng hỏng. <strong>Đừng chọn <em>initialize</em> hay tạo mảng mới</strong> vì thao tác đó xoá dữ liệu. Hãy import cấu hình cũ, dùng controller cùng loại, hoặc khôi phục từ sao lưu.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <p><strong>RAID không phải là sao lưu.</strong> RAID giúp máy chạy tiếp khi ổ hỏng. Nhưng xoá nhầm file, ransomware, hỏng controller thì vẫn mất dữ liệu. Vẫn cần backup riêng.</p>
+  </div>
+  <h3>Mảng RAID báo "Degraded": làm theo thứ tự</h3>
+  <div class="lang-toggle"></div>
+  <div class="widget order" id="raidsteps"></div>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-storage-devices-220-1201/">Troubleshooting Storage Devices – 220-1201 (5.2)</a>.</p>
+
+  <h2><span class="num">7</span>Luyện nhớ: gõ ra, đừng nhìn</h2>
+  <p>Năm bộ thẻ: No power · POST · boot, Heat · noise · shutdowns, CPU · RAM · board symptoms, Drive symptoms, RAID problems.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="drill"></div>
+
+  <h2><span class="num">8</span>Tình huống kiểu đề thi</h2>
+  <p>Đọc kỹ chữ in hoa: FIRST, NEXT, MOST likely, BEST. Câu 14 và 16 trộn kiến thức Bài 06.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget quiz">
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">1. A user reports that a desktop PC shows no lights and no fan movement when the power button is pressed. A lamp works in the same wall outlet. Which of the following should the technician check NEXT?</span>
+        <span class="vi-t">PC để bàn bấm nút nguồn không đèn, không quạt. Cắm đèn bàn vào cùng ổ cắm thì sáng. Kỹ thuật viên nên kiểm tra gì TIẾP THEO?</span></p>
+      <ol class="opts"><li>Replace the motherboard</li><li>Reseat the memory modules</li><li>The PSU switch and power cable</li><li>Reinstall the operating system</li><li>Run a memory diagnostic</li></ol>
+      <p class="why">Ổ cắm đã tốt → kiểm tra tiếp thứ đơn giản nhất phía sau: dây nguồn, công tắc PSU. Thay bo mạch là bước cuối.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">2. A PC powers on and the fans spin, but it emits a pattern of beeps and nothing appears on the screen. What should the technician do FIRST?</span>
+        <span class="vi-t">PC lên nguồn, quạt quay, nhưng kêu một chuỗi tiếng bíp và màn hình không có gì. Kỹ thuật viên nên làm gì TRƯỚC TIÊN?</span></p>
+      <ol class="opts"><li>Look up the beep code in the motherboard documentation</li><li>Replace the hard drive with an SSD</li><li>Reinstall the video card driver</li><li>Run chkdsk on the system drive</li><li>Replace the CMOS battery</li></ol>
+      <p class="why">Tiếng bíp là mã lỗi POST, ý nghĩa tuỳ hãng. Lỗi xảy ra trước khi nạp OS, nên driver và chkdsk chưa liên quan.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">3. A workstation shuts down after about 20 minutes of heavy use and restarts normally after it cools. The technician sees thick dust on the CPU heat sink. What is the MOST likely cause?</span>
+        <span class="vi-t">Máy trạm tự tắt sau khoảng 20 phút chạy nặng, để nguội thì bật lại bình thường. Tản nhiệt CPU bám bụi dày. Nguyên nhân nhiều khả năng nhất?</span></p>
+      <ol class="opts"><li>A failed CMOS battery</li><li>Overheating</li><li>A corrupted boot sector</li><li>A degraded RAID array</li><li>A fragmented hard drive</li></ol>
+      <p class="why">Tắt khi nóng, chạy lại khi nguội + bụi = quá nhiệt. Thổi bụi, kiểm tra quạt, keo tản nhiệt.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">4. While working near a running desktop, a technician notices a burning smell coming from the power supply area. Which of the following should the technician do FIRST?</span>
+        <span class="vi-t">Đang làm việc cạnh một PC đang chạy, kỹ thuật viên ngửi thấy mùi khét từ chỗ bộ nguồn. Việc gì phải làm TRƯỚC TIÊN?</span></p>
+      <ol class="opts"><li>Open the power supply to inspect it</li><li>Run the hardware diagnostics</li><li>Update the UEFI firmware</li><li>Power off and unplug the PC</li><li>Back up the user's files</li></ol>
+      <p class="why">An toàn trước tiên: tắt và rút điện. Không bao giờ mở PSU, vì tụ bên trong vẫn giữ điện.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">5. A PC randomly reboots. While inspecting the motherboard, a technician finds several capacitors near the CPU socket with bulging tops. Which of the following is the BEST solution?</span>
+        <span class="vi-t">PC khởi động lại ngẫu nhiên. Kỹ thuật viên thấy mấy tụ điện gần socket CPU bị phồng đỉnh. Giải pháp TỐT NHẤT?</span></p>
+      <ol class="opts"><li>Replace the motherboard</li><li>Apply new thermal paste</li><li>Replace the CMOS battery</li><li>Increase the fan speed</li><li>Reinstall the operating system</li></ol>
+      <p class="why">Capacitor swelling trên bo mạch → thay bo mạch. Kỹ thuật viên helpdesk không hàn lại tụ.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">6. Every morning after the office power strip is switched back on, a PC shows the date as 01/01/2010 and its BIOS settings are back to the defaults. Which of the following will fix this?</span>
+        <span class="vi-t">Sáng nào bật lại ổ điện văn phòng, PC cũng hiện ngày 01/01/2010 và cài đặt BIOS về mặc định. Cách nào sửa được?</span></p>
+      <ol class="opts"><li>Replace the power supply</li><li>Replace the CMOS battery</li><li>Update the operating system</li><li>Reseat the memory modules</li><li>Replace the hard drive</li></ol>
+      <p class="why">Mất điện là mất giờ và cài đặt → pin CMOS (CR2032) hết.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">7. A Mac suddenly goes dark and displays a message in several languages saying the computer must be restarted. Which of the following describes this error?</span>
+        <span class="vi-t">Máy Mac đột nhiên tối lại và hiện thông báo bằng nhiều thứ tiếng rằng phải khởi động lại máy. Đây là lỗi gì?</span></p>
+      <ol class="opts"><li>Kernel panic</li><li>Blue screen of death</li><li>Spinning pinwheel</li><li>POST beep code</li><li>Burn-in</li></ol>
+      <p class="why">Kernel panic là "BSOD" của macOS/Linux. Spinning pinwheel chỉ là ứng dụng không phản hồi.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">8. After a new memory module is installed, several unrelated applications crash and the PC occasionally shows a BSOD. Which of the following should the technician do NEXT?</span>
+        <span class="vi-t">Sau khi lắp thêm thanh RAM mới, nhiều ứng dụng không liên quan bị crash và thỉnh thoảng có BSOD. Kỹ thuật viên nên làm gì TIẾP THEO?</span></p>
+      <ol class="opts"><li>Reinstall all of the applications</li><li>Replace the hard drive</li><li>Run a memory diagnostic</li><li>Replace the power supply</li><li>Update the printer driver</li></ol>
+      <p class="why">Thay đổi gần nhất là RAM + crash ở nhiều ứng dụng → kiểm tra RAM (mdsched, MemTest86), hoặc tháo thanh mới ra.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">9. A PC becomes very slow only when running heavy workloads. Monitoring software shows the CPU temperature at 98 °C. Which of the following is the MOST likely reason for the slowdown?</span>
+        <span class="vi-t">PC chậm hẳn chỉ khi chạy tác vụ nặng. Phần mềm theo dõi báo CPU 98 °C. Lý do làm máy chậm nhiều khả năng nhất?</span></p>
+      <ol class="opts"><li>Thermal throttling</li><li>Low drive IOPS</li><li>A degraded RAID array</li><li>A fragmented SSD</li><li>A dead CMOS battery</li></ol>
+      <p class="why">CPU quá nóng tự hạ xung để bảo vệ → máy chậm (sluggish performance). Sửa nguyên nhân nhiệt.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">10. A user reports a loud whining noise from a desktop that rises and falls as the computer works harder. The drives are SSDs. Which of the following should the technician replace?</span>
+        <span class="vi-t">Người dùng báo PC để bàn rít to, tiếng lên xuống theo mức máy làm việc. Ổ đĩa đều là SSD. Kỹ thuật viên nên thay gì?</span></p>
+      <ol class="opts"><li>The CMOS battery</li><li>The SSD</li><li>The RAM modules</li><li>The case fan</li><li>The network card</li></ol>
+      <p class="why">Tiếng thay đổi theo tải = quạt tăng giảm tốc → ổ bi quạt mòn. SSD không có bộ phận chuyển động.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">11. A laptop's hard drive makes a repeated clicking sound, and some documents will no longer open. Which of the following should the technician do FIRST?</span>
+        <span class="vi-t">Ổ cứng laptop kêu lách cách lặp lại, vài tài liệu không mở được nữa. Kỹ thuật viên nên làm gì TRƯỚC TIÊN?</span></p>
+      <ol class="opts"><li>Defragment the hard drive</li><li>Back up the user's data</li><li>Replace the memory module</li><li>Reinstall the operating system</li><li>Empty the Recycle Bin</li></ol>
+      <p class="why">HDD sắp chết: cứu dữ liệu trước. Defrag sẽ bắt ổ làm việc nặng, dễ chết hẳn.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">12. During startup, a PC displays: "S.M.A.R.T. status bad. Back up and replace." The PC still boots into Windows. Which of the following is the BEST action?</span>
+        <span class="vi-t">Khi khởi động, PC báo: "S.M.A.R.T. status bad. Back up and replace." Máy vẫn vào được Windows. Hành động TỐT NHẤT?</span></p>
+      <ol class="opts"><li>Disable S.M.A.R.T. in the BIOS</li><li>Run chkdsk and ignore the warning</li><li>Back up the data and replace the drive</li><li>Reseat the SATA data cable</li><li>Defragment the drive every day</li></ol>
+      <p class="why">S.M.A.R.T. báo ổ sắp hỏng. Tắt cảnh báo không cứu được ổ.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">13. A user installed software from a USB flash drive. The next morning the PC shows "No bootable device found." Which of the following should the technician try FIRST?</span>
+        <span class="vi-t">Người dùng cài phần mềm từ USB. Sáng hôm sau PC báo "No bootable device found." Kỹ thuật viên nên thử gì TRƯỚC TIÊN?</span></p>
+      <ol class="opts"><li>Replace the hard drive</li><li>Rebuild the RAID array</li><li>Replace the CMOS battery</li><li>Remove the USB drive and check the boot order</li><li>Reinstall Windows</li></ol>
+      <p class="why">USB còn cắm và đứng trước ổ hệ điều hành trong boot order: đơn giản nhất, kiểm tra trước.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">14. A technician installs a second 2 TB drive in a desktop. The UEFI setup detects the drive, but it does not appear in File Explorer. Which of the following should the technician do?</span>
+        <span class="vi-t">Kỹ thuật viên lắp thêm ổ thứ hai 2 TB. UEFI nhận ổ nhưng File Explorer không thấy. Kỹ thuật viên nên làm gì?</span></p>
+      <ol class="opts"><li>Replace the SATA data cable</li><li>Enable the SATA port in UEFI</li><li>Initialize and format it in Disk Management</li><li>Update the chipset driver</li><li>Run the Windows Memory Diagnostic</li></ol>
+      <p class="why">UEFI thấy ổ = phần cứng và cáp ổn. Ổ mới chưa có partition → Disk Management.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">15. A file server starts beeping, and the RAID utility shows one failed drive in a RAID 5 array with a status of Degraded. Which of the following should the technician do NEXT?</span>
+        <span class="vi-t">Máy chủ file bắt đầu kêu bíp, tiện ích RAID báo một ổ hỏng trong mảng RAID 5, trạng thái Degraded. Kỹ thuật viên nên làm gì TIẾP THEO?</span></p>
+      <ol class="opts"><li>Initialize the array</li><li>Replace the failed drive and rebuild</li><li>Restore all data from backup</li><li>Replace the RAID controller</li><li>Convert the array to RAID 0</li></ol>
+      <p class="why">RAID 5 chịu được một ổ hỏng: dữ liệu vẫn còn. Thay ổ rồi rebuild. Initialize sẽ xoá sạch mảng.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">16. Users complain that queries on a database server are slow. Monitoring shows low IOPS on its array of 7,200 RPM hard drives. Which upgrade will improve performance the MOST?</span>
+        <span class="vi-t">Người dùng than truy vấn máy chủ cơ sở dữ liệu chậm. Theo dõi thấy IOPS thấp trên mảng ổ cứng 7.200 vòng/phút. Nâng cấp nào cải thiện hiệu năng NHIỀU NHẤT?</span></p>
+      <ol class="opts"><li>Add more case fans</li><li>Replace the CMOS battery</li><li>Increase the page file size</li><li>Replace the hard drives with SSDs</li><li>Install a faster network card</li></ol>
+      <p class="why">IOPS thấp là giới hạn của ổ quay. SSD (nhất là NVMe) có IOPS cao gấp hàng trăm lần (Bài 06).</p>
+    </div>
+  </div>
+
+  <div class="callout ok">
+    <p><strong>Bạn đã thắng khi:</strong> xếp đúng 5 bước xử lý RAID degraded, làm hết năm bộ thẻ, quiz đúng ≥ 14/16.
+    Nhớ làm <a href="../tests/c1-1-4-mobile-cloud.html">bài kiểm tra chương Mobile + Virtualization &amp; Cloud</a> nếu chưa làm.</p>
+  </div>
+
+  <div class="results-export"></div>
+
+  <h2><span class="num">9</span>Nguồn chính nên xem</h2>
+  <p>
+    Professor Messer 5.1 – 5.2 (~42 phút):
+    <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-hardware-220-1201/">Troubleshooting Hardware (25:15)</a></strong>,
+    <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-storage-devices-220-1201/">Troubleshooting Storage Devices (17:04)</a></strong>.
+    Xem video trước, rồi làm phần thẻ và quiz.
+  </p>
+
+  <div class="ask">
+    💬 <strong>Có chỗ nào chưa rõ?</strong> Hỏi lại thầy (Claude) ngay trong cuộc trò chuyện. Ví dụ: "tại sao không defrag SSD?",
+    "RAID degraded khác RAID failed thế nào?".
+  </div>
+
+  <nav class="nav-foot">
+    <a href="0009-di-dong-ao-hoa-cloud.html">← Bài 09 · Di động, ảo hoá, cloud</a>
+    <a href="0011-xu-ly-su-co-ngoai-vi-mang.html">Bài 11 · Màn hình, di động, mạng, máy in →</a>
+  </nav>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+
+<script src="../assets/results.js?v=8"></script>
+<script src="../assets/quiz.js?v=7"></script>
+<script src="../assets/data-ram-storage.js"></script>
+<script src="../assets/data-mobile-cloud.js"></script>
+<script src="../assets/data-troubleshoot-hw.js"></script>
+<script src="../assets/data-weak.js?v=34"></script>
+<script src="../assets/drill.js?v=11"></script>
+<script src="../assets/order.js?v=7"></script>
+<script src="../assets/figures.js?v=35"></script>
+<script>
+  Drill.mount(document.getElementById("warmup"), { modes: { "Review · điểm yếu + Bài 06, 09": Drill.mix([
+    [WEAK_CARDS, 8], [MOBILE_CLOUD_DECKS, 3], [RAM_STORAGE_DECKS, 1]
+  ]) } });
+  Order.mount(document.getElementById("raidsteps"), {
+    label: "RAID degraded",
+    prompt: "A RAID 5 array reports a status of Degraded. Put the steps in order.",
+    vi: "Mảng RAID 5 báo trạng thái Degraded. Xếp các bước theo đúng thứ tự.",
+    items: RAID_DEGRADED_STEPS
+  });
+  Drill.mount(document.getElementById("drill"), { modes: TROUBLESHOOT_HW_DECKS });
+</script>
+<script src="../assets/data-notebook.js?v=9"></script>
+<script src="../assets/notebook.js?v=2"></script>
+<script src="../assets/data-scenes-1.js?v=1"></script>
+<script src="../assets/scene.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

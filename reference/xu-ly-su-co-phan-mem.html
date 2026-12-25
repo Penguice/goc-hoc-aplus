@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng tra xử lý sự cố phần mềm — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+  <p class="kicker">Tra cứu · Core 2 Objectives 3.1 – 3.4</p>
+  <h1>Xử lý sự cố Windows · di động · bảo mật</h1>
+  <p class="lede">Học ở <a href="../lessons/0020-xu-ly-su-co-phan-mem.html">Bài 20</a>. Quy tắc chung: đơn giản trước → vừa đổi gì thì hoàn tác → một máy hay nhiều máy → cài lại là cuối cùng.</p>
+
+  <h2>Windows (3.1)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">BSOD</td><td>Ghi stop code · vừa đổi gì → roll back driver, gỡ update (Safe Mode) · RAM (mdsched) · nhiệt</td></tr>
+      <tr><td class="port">Boot issues</td><td>WinRE: Startup Repair → Safe Mode → System Restore → bootrec /fixmbr /fixboot /rebuildbcd</td></tr>
+      <tr><td class="port">No OS found</td><td>Rút USB, boot order → BIOS thấy ổ không → bootloader → UEFI/Legacy khớp GPT/MBR</td></tr>
+      <tr><td class="port">Chậm · tự tắt</td><td>Task Manager, Startup apps, ổ đầy, malware · tự tắt: nhiệt, nguồn, Event Viewer</td></tr>
+      <tr><td class="port">Service không chạy</td><td>services.msc: Startup type, Log On, Dependencies · Event Viewer</td></tr>
+      <tr><td class="port">App crash</td><td>Update → repair → reinstall · Event Viewer Application · compatibility mode</td></tr>
+      <tr><td class="port">Low memory · USB resource</td><td>Page file, thêm RAM, app rò rỉ · chuyển thiết bị sang USB controller khác</td></tr>
+      <tr><td class="port">Instability</td><td>sfc /scannow, driver, malware, RAM, System Restore</td></tr>
+      <tr><td class="port">Slow profile · time drift</td><td>Rebuild profile · w32tm /resync, lệch sau khi tắt máy → pin CMOS, Kerberos</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Di động (3.2)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">App</td><td>Force stop → clear cache → update → reinstall → restart · không cài/cập nhật được: bộ nhớ, OS cũ, MDM</td></tr>
+      <tr><td class="port">OS update</td><td>Bộ nhớ, pin (sạc), Wi-Fi, máy còn hỗ trợ</td></tr>
+      <tr><td class="port">Pin · reboot</td><td>Độ sáng, location, app nền, sóng yếu, battery health · reboot: nhiệt, pin, app, OS</td></tr>
+      <tr><td class="port">Kết nối</td><td>Bluetooth: forget + pair lại · Wi-Fi: forget network · NFC: bật, giữ sát</td></tr>
+      <tr><td class="port">Không xoay</td><td>Rotation lock</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Bảo mật di động (3.3)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Rủi ro</td><td>Store không chính thức (sideload) · developer mode · root/jailbreak · app spoofing</td></tr>
+      <tr><td class="port">Triệu chứng</td><td>Data cao, báo hết data, chậm, mất mạng, quảng cáo, cảnh báo giả, app lạ, lộ file</td></tr>
+      <tr><td class="port">Xử lý</td><td>Gỡ app lạ, xem quyền, quét, cập nhật · factory reset · đổi mật khẩu, MFA</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Bảo mật PC (3.4)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Mất mạng</td><td>Malware đổi proxy, DNS, firewall</td></tr>
+      <tr><td class="port">AV lạ đòi tiền</td><td>Rogue antivirus (scareware)</td></tr>
+      <tr><td class="port">File đổi tên, không mở</td><td>Ransomware → cách ly</td></tr>
+      <tr><td class="port">Thông báo web</td><td>Thu hồi quyền notifications của trang</td></tr>
+      <tr><td class="port">Update lỗi + AV tắt</td><td>Malware chặn bảo vệ</td></tr>
+      <tr><td class="port">Trình duyệt</td><td>Pop-up: adware, extension · chứng chỉ: ngày giờ trước, rồi on-path · redirection: hosts, DNS, extension · chậm: extension, cache</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:2rem 0 0">Nguồn: CompTIA 220-1202 V15 Exam Objectives (3.1–3.4); tài liệu Microsoft, Apple, Google; Professor Messer 220-1202 videos 3.1–3.4.</p>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

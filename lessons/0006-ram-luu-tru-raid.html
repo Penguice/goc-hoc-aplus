@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 06 · RAM, ổ lưu trữ và RAID — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/scene.css?v=3">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<script src="../assets/lang.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+
+  <p class="kicker">Bài 06 · Core 1 (220-1201) · Objectives 3.3 &amp; 3.4 · ~45 phút</p>
+  <h1>RAM, ổ lưu trữ và RAID: chọn đúng linh kiện, tính đúng dung lượng</h1>
+  <p class="lede">"Laptop chậm, nâng RAM loại nào?", "ổ M.2 mới không nhận", "4 ổ 2 TB chạy RAID 5 còn bao nhiêu chỗ?" — câu hỏi nâng cấp kiểu này là việc thường ngày của helpdesk và là câu tính toán quen thuộc trong đề.</p>
+  <div class="meta">
+    <span>Kỹ năng: chọn RAM/ổ đĩa tương thích; chọn mức RAID và tính dung lượng dùng được</span>
+    <span><a href="../reference/ram-luu-tru.html">Bảng tra Bài 06</a></span>
+    <span><a href="../reference/lo-trinh-30-ngay.html">Lộ trình</a></span>
+  </div>
+
+  <h2><span class="num">0</span>Khởi động: ôn Bài 01–05 (5 phút)</h2>
+  <p>14 thẻ trộn, ưu tiên những thẻ bạn đang yếu. Gõ từ trí nhớ, đừng mở lại bài cũ.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="warmup"></div>
+
+  <h2><span class="num">1</span>RAM (3.3)</h2>
+  <p>
+    RAM là bộ nhớ <strong>tạm thời, tốc độ cao</strong>: dữ liệu và chương trình phải nạp vào RAM thì CPU mới xử lý được; tắt máy là mất.
+    Không phải nơi lưu lâu dài như ổ cứng/SSD.
+    <span class="side">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/an-overview-of-memory-220-1201/">An Overview of Memory – 220-1201 (3.3)</a>.</span>
+  </p>
+  <div class="fig-row">
+    <div class="fig" data-fig="dimm" data-caption="DIMM (máy bàn) và SO-DIMM (laptop) — vị trí khấc khác nhau theo đời DDR"></div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td class="port">DIMM</td><td>Thanh RAM <strong>cỡ đầy đủ cho máy bàn</strong>; hai mặt có hai dãy tiếp điểm riêng ("dual in-line").</td></tr>
+      <tr><td class="port">SO-DIMM</td><td>Cỡ nhỏ (<strong>khoảng nửa</strong> DIMM) cho <strong>laptop</strong>, thường cắm nằm ngang và giữ bằng lẫy hai bên.</td></tr>
+      <tr><td class="port">DDR</td><td>Truyền dữ liệu ở cả hai sườn xung nhịp → gấp đôi so với SDR. Các đời <strong>DDR3, DDR4, DDR5 không tương thích ngược</strong>: <strong>khấc</strong> (notch) ở vị trí khác nhau nên cắm nhầm đời là không vừa.</td></tr>
+      <tr><td class="port">ECC</td><td>Phát hiện <strong>và sửa</strong> lỗi bộ nhớ, máy vẫn chạy bình thường (máy chủ). <em>Non-ECC</em> là RAM thường. Bề ngoài giống nhau — phải xem thông số.</td></tr>
+      <tr><td class="port">Kênh</td><td><strong>Dual / triple / quad-channel</strong>: thêm kênh giữa CPU và RAM, băng thông tăng tương ứng. Cắm thanh <strong>giống nhau</strong> (cùng loại, tốt nhất cùng hãng/model) vào các khe <strong>cùng màu</strong>.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <p><strong>Mẹo tình huống:</strong> 2 × 16 GB tốt hơn 1 × 32 GB — cùng tổng dung lượng nhưng hai thanh chạy dual-channel, băng thông cao hơn.
+    Luôn kiểm tra tài liệu bo mạch (đời DDR, dung lượng tối đa, khe nào là một kênh) trước khi nâng cấp.</p>
+    <p class="side" style="float:none;width:auto;margin:.4rem 0 0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/memory-technologies-220-1201/">Memory Technologies – 220-1201 (3.3)</a>.</p>
+  </div>
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/ram-ddr4-dimm.jpg"><img src="../assets/img/ram-ddr4-dimm.jpg" alt="Thanh RAM DDR4 (DIMM) — Mép tiếp điểm mạ vàng, có một khấc lệch tâm — vị trí khấc phân biệt đời DDR." loading="lazy"></a><figcaption><strong>Thanh RAM DDR4 (DIMM)</strong>Mép tiếp điểm mạ vàng, có một khấc lệch tâm — vị trí khấc phân biệt đời DDR.<span class="credit">Ảnh: ElooKoN · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:RAM_Module_(SDRAM-DDR4).jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/dimm-vs-sodimm.jpg"><img src="../assets/img/dimm-vs-sodimm.jpg" alt="SO-DIMM (trên) và DIMM (dưới) — SO-DIMM ngắn khoảng một nửa, dùng cho laptop. (Thanh trong ảnh là đời cũ.)" loading="lazy"></a><figcaption><strong>SO-DIMM (trên) và DIMM (dưới)</strong>SO-DIMM ngắn khoảng một nửa, dùng cho laptop. (Thanh trong ảnh là đời cũ.)<span class="credit">Ảnh: MaxVT · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Sodimm_and_dimm.jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+
+  <h2><span class="num">2</span>Ổ cứng HDD (3.4)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Tốc độ quay</td><td>Đĩa từ quay <strong>5,400 · 7,200 · 10,000 · 15,000 RPM</strong>. Quay nhanh hơn → độ trễ thấp hơn, đọc/ghi nhanh hơn.</td></tr>
+      <tr><td class="port">Kích cỡ</td><td><strong>3.5-inch</strong> cho máy bàn · <strong>2.5-inch</strong> cho laptop.</td></tr>
+    </tbody>
+  </table>
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/hdd-35-vs-25.jpg"><img src="../assets/img/hdd-35-vs-25.jpg" alt="Ổ cứng 2.5-inch (trên) và 3.5-inch (dưới) — 2.5-inch cho laptop · 3.5-inch cho máy bàn." loading="lazy"></a><figcaption><strong>Ổ cứng 2.5-inch (trên) và 3.5-inch (dưới)</strong>2.5-inch cho laptop · 3.5-inch cho máy bàn.<span class="credit">Ảnh: MaxVT · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Comparison_of_3.5_and_2.5_inch_hard_drives.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/hdd-open.jpg"><img src="../assets/img/hdd-open.jpg" alt="Bên trong ổ cứng HDD — Đĩa từ quay và tay đọc/ghi — bộ phận chuyển động làm HDD chậm và dễ hỏng hơn SSD." loading="lazy"></a><figcaption><strong>Bên trong ổ cứng HDD</strong>Đĩa từ quay và tay đọc/ghi — bộ phận chuyển động làm HDD chậm và dễ hỏng hơn SSD.<span class="credit">Ảnh: Zzubnik · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Open_hard-drive.jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+
+  <h2><span class="num">3</span>Ổ SSD: giao tiếp và kích cỡ (3.4)</h2>
+  <p>SSD là bộ nhớ không mất dữ liệu khi tắt máy, <strong>không có bộ phận chuyển động</strong>, nhanh hơn HDD nhiều lần. Đề phân biệt hai thứ: SSD <em>nói chuyện</em> với máy bằng gì, và SSD <em>có hình dạng</em> gì.
+    <span class="side">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/storage-devices-220-1201/">Storage Devices – 220-1201 (3.4)</a>.</span></p>
+  <table class="free">
+    <thead><tr><th>Giao tiếp</th><th>Đặc điểm</th><th>Tốc độ (theo Messer)</th></tr></thead>
+    <tbody>
+      <tr><td class="port">SATA</td><td>Chuẩn phổ biến, dùng AHCI; cùng cáp với HDD</td><td>Rev 3: 6 Gb/s</td></tr>
+      <tr><td class="port">SAS</td><td>SCSI nối tiếp — ổ doanh nghiệp, máy chủ</td><td>≈ 22.5 Gb/s</td></tr>
+      <tr><td class="port">NVMe</td><td>Giao thức cho SSD, chạy <strong>thẳng trên PCIe</strong>, độ trễ rất thấp</td><td>≈ 20 Gb/s trên M.2 (lý thuyết)</td></tr>
+      <tr><td class="port">PCIe</td><td>Bus mở rộng tốc độ cao mà NVMe dùng; chia thành các "lane"</td><td>≈ 64 Gb/s mỗi lane (đời mới)</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <tbody>
+      <tr><td class="port">2.5-inch</td><td>SSD cỡ ổ laptop, giao tiếp SATA, cắm cáp dữ liệu + nguồn như HDD.</td></tr>
+      <tr><td class="port">M.2</td><td>Thanh nhỏ <strong>rộng 22 mm</strong>, cắm <strong>thẳng vào bo mạch, không cần cáp</strong>. <strong>Ngàm</strong> (key) <strong>B</strong>, <strong>M</strong> hoặc <strong>B+M</strong> cho biết loại khe hỗ trợ — xem tài liệu bo mạch. Một thanh M.2 có thể là SATA <em>hoặc</em> NVMe.</td></tr>
+      <tr><td class="port">mSATA</td><td>Mini-SATA, nhỏ hơn ổ 2.5-inch; giải pháp tạm trước khi M.2 phổ biến.</td></tr>
+    </tbody>
+  </table>
+  <div class="fig-row">
+    <div class="fig" data-fig="m2keys" data-caption="Ngàm M.2: vị trí khấc trên mép tiếp điểm"></div>
+  </div>
+  <div class="callout">
+    <p><strong>Bẫy hay gặp:</strong> "M.2" là <em>hình dạng</em>, "NVMe/SATA" là <em>giao tiếp</em>. Ổ M.2 SATA cắm vào khe M.2 chỉ hỗ trợ NVMe sẽ không nhận —
+    khi ổ M.2 mới "không hiện", kiểm tra khe hỗ trợ loại nào và ngàm có khớp không.</p>
+  </div>
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/ssd-sata-25.jpg"><img src="../assets/img/ssd-sata-25.jpg" alt="SSD SATA 2.5-inch — Cùng cỡ ổ laptop, cắm cáp SATA dữ liệu + nguồn." loading="lazy"></a><figcaption><strong>SSD SATA 2.5-inch</strong>Cùng cỡ ổ laptop, cắm cáp SATA dữ liệu + nguồn.<span class="credit">Ảnh: Dinkun Chen · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:SAMSUNG_SATA_SSD_870_QVO_2TB_FRONT.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/m2-vs-msata.jpg"><img src="../assets/img/m2-vs-msata.jpg" alt="mSATA (trái) và M.2 (phải) — mSATA rộng hơn, một khấc · M.2 hẹp 22 mm, khấc theo ngàm B/M." loading="lazy"></a><figcaption><strong>mSATA (trái) và M.2 (phải)</strong>mSATA rộng hơn, một khấc · M.2 hẹp 22 mm, khấc theo ngàm B/M.<span class="credit">Ảnh: Anand Lal Shimpi, anandtech.com · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:M.2_and_mSATA_SSDs_comparison.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/nvme-m2-slot.jpg"><img src="../assets/img/nvme-m2-slot.jpg" alt="SSD NVMe M.2 cắm trên bo mạch — Cắm thẳng vào khe, bắt một con vít — không có cáp." loading="lazy"></a><figcaption><strong>SSD NVMe M.2 cắm trên bo mạch</strong>Cắm thẳng vào khe, bắt một con vít — không có cáp.<span class="credit">Ảnh: Ilya Plekhanov · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Samsung_960_EVO_in_M.2_slot_01.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/m2-sata-ssd.jpg"><img src="../assets/img/m2-sata-ssd.jpg" alt="SSD M.2 SATA — Cùng hình dạng M.2 nhưng giao tiếp SATA (trong ảnh: gắn vào bộ chuyển USB)." loading="lazy"></a><figcaption><strong>SSD M.2 SATA</strong>Cùng hình dạng M.2 nhưng giao tiếp SATA (trong ảnh: gắn vào bộ chuyển USB).<span class="credit">Ảnh: Dinkun Chen · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:SAMSUNG_M.2_SATA_SSD_PM871a_256GB.jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+
+  <h2><span class="num">4</span>RAID (3.4)</h2>
+  <div class="scene wide" data-scene="raid"></div>
+  <p>
+    RAID gộp nhiều ổ thành một khối để tăng tốc, tăng an toàn, hoặc cả hai. <strong>Parity</strong> là dữ liệu kiểm tra dùng để dựng lại khối bị mất.
+    <span class="side">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/raid-220-1201/">RAID – 220-1201 (3.4)</a>. Số ổ tối thiểu của RAID 5/6 là giá trị chuẩn (Messer chỉ đưa ví dụ).</span>
+  </p>
+  <div class="fig-row">
+    <div class="fig" data-fig="raid0" data-caption="RAID 0 · chia dải (striping)"></div>
+    <div class="fig" data-fig="raid1" data-caption="RAID 1 · soi gương (mirroring)"></div>
+    <div class="fig" data-fig="raid5" data-caption="RAID 5 · chia dải + 1 parity (ô tô màu)"></div>
+    <div class="fig" data-fig="raid6" data-caption="RAID 6 · chia dải + 2 parity"></div>
+    <div class="fig" data-fig="raid10" data-caption="RAID 10 · chia dải trên hai cặp gương"></div>
+  </div>
+  <table class="free">
+    <thead><tr><th>Mức</th><th>Cách làm · chịu hỏng</th><th>Tối thiểu · dung lượng dùng được (n ổ)</th></tr></thead>
+    <tbody>
+      <tr><td class="port">RAID 0</td><td>Chia dải, <strong>không dự phòng</strong> — hỏng 1 ổ là mất hết. Nhanh nhất.</td><td>2 ổ · n × cỡ ổ</td></tr>
+      <tr><td class="port">RAID 1</td><td>Soi gương — chịu hỏng <strong>1</strong> ổ.</td><td>2 ổ · 50%</td></tr>
+      <tr><td class="port">RAID 5</td><td>Chia dải + <strong>1 parity</strong> rải đều — chịu hỏng <strong>1</strong> ổ. Dựng lại tốn CPU.</td><td>3 ổ · (n − 1) × cỡ ổ</td></tr>
+      <tr><td class="port">RAID 6</td><td>Chia dải + <strong>2 parity</strong> — chịu hỏng <strong>2</strong> ổ.</td><td>4 ổ · (n − 2) × cỡ ổ</td></tr>
+      <tr><td class="port">RAID 10</td><td>Chia dải trên các cặp gương — chịu hỏng nhiều ổ, miễn mỗi cặp còn 1 ổ.</td><td>4 ổ · 50%</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <p><strong>RAID không phải là backup.</strong> RAID giúp máy chạy tiếp khi hỏng ổ, nhưng xoá nhầm, ransomware hay cháy máy chủ vẫn mất dữ liệu — vẫn cần sao lưu riêng.</p>
+  </div>
+
+  <h2><span class="num">5</span>Lưu trữ tháo rời và đĩa quang (3.4)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Flash</td><td>USB flash, thẻ nhớ (SD, microSD, miniSD, CompactFlash, xD) dựa trên <strong>EEPROM</strong>: không mất dữ liệu khi rút điện nhưng <strong>số lần ghi có giới hạn</strong>, hết thì chỉ còn đọc. Không nên là nơi lưu trữ/backup duy nhất.</td></tr>
+      <tr><td class="port">Đĩa quang</td><td>CD-ROM, DVD-ROM, Blu-ray: laser đọc/ghi; <strong>chậm hơn</strong> HDD/SSD nhưng gọn, hợp lưu trữ lâu dài. Có đầu đọc gắn ngoài qua USB.</td></tr>
+    </tbody>
+  </table>
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/usb-flash.jpg"><img src="../assets/img/usb-flash.jpg" alt="USB flash drive — Bộ nhớ flash (EEPROM) — số lần ghi có giới hạn." loading="lazy"></a><figcaption><strong>USB flash drive</strong>Bộ nhớ flash (EEPROM) — số lần ghi có giới hạn.<span class="credit">Ảnh: Dmitry Makeev · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Kingston_Technology_DataTraveler_G4_USB_flash_drive_USB_3.0_32_Gb.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/sd-microsd.jpg"><img src="../assets/img/sd-microsd.jpg" alt="Thẻ SD và microSD — Thẻ nhớ cho máy ảnh, điện thoại; microSD nhỏ hơn nhiều." loading="lazy"></a><figcaption><strong>Thẻ SD và microSD</strong>Thẻ nhớ cho máy ảnh, điện thoại; microSD nhỏ hơn nhiều.<span class="credit">Ảnh: Nashucks · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Size_comparison_of_SD_card,_microSD_card,_and_dime.jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+
+  <h2><span class="num">6</span>Luyện nhớ: gõ ra, đừng nhìn</h2>
+  <p>Ba bộ thẻ: RAM, Drives, RAID. Bộ RAID có câu tính dung lượng — tính nhẩm, đừng đoán.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="drill"></div>
+
+  <h2><span class="num">7</span>Tình huống kiểu đề thi</h2>
+  <p>Hai câu cuối trộn kiến thức Bài 04–05.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget quiz">
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">1. A user wants to add memory to a laptop. Which type of module should the technician purchase?</span>
+        <span class="vi-t">Người dùng muốn nâng RAM cho laptop. Kỹ thuật viên nên mua loại thanh nào?</span></p>
+      <ol class="opts"><li>SO-DIMM</li><li>DIMM</li><li>mSATA</li><li>M.2</li><li>PCIe x16 card</li></ol>
+      <p class="why">Laptop dùng SO-DIMM (nhỏ khoảng nửa DIMM). mSATA và M.2 là dạng SSD, không phải RAM.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">2. A technician tries to install a DDR4 module in a new motherboard, but the module will not seat in the slot. Which of the following is the MOST likely reason?</span>
+        <span class="vi-t">Kỹ thuật viên cắm thanh DDR4 vào bo mạch mới nhưng không vừa khe. Lý do nhiều khả năng nhất?</span></p>
+      <ol class="opts">
+        <li>The module needs a different BIOS setting</li>
+        <li>The motherboard uses a different DDR generation</li>
+        <li>The module requires a dual-channel kit first</li>
+        <li>The slot only accepts ECC memory modules</li><li>The power supply wattage is too low for DDR4</li>
+      </ol>
+      <p class="why">Mỗi đời DDR có khấc ở vị trí khác và không tương thích ngược — bo mạch mới có thể dùng DDR5.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">3. A database server must keep running even if a memory error occurs. Which type of RAM should be installed?</span>
+        <span class="vi-t">Máy chủ cơ sở dữ liệu phải chạy tiếp kể cả khi có lỗi bộ nhớ. Nên lắp loại RAM nào?</span></p>
+      <ol class="opts"><li>Non-ECC</li><li>Parity</li><li>ECC</li><li>SO-DIMM</li><li>Virtual RAM</li></ol>
+      <p class="why">ECC phát hiện và sửa lỗi, hệ thống chạy tiếp. Parity chỉ báo lỗi (thường phải khởi động lại).</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">4. A customer can buy either one 32 GB module or two 16 GB modules for a motherboard that supports dual-channel memory. Which option provides the BEST performance?</span>
+        <span class="vi-t">Khách có thể mua một thanh 32 GB hoặc hai thanh 16 GB cho bo mạch hỗ trợ dual-channel. Lựa chọn nào cho hiệu năng TỐT NHẤT?</span></p>
+      <ol class="opts">
+        <li>One 32 GB module in any slot</li>
+        <li>One 32 GB module in slot two</li>
+        <li>Two 16 GB modules of different brands</li>
+        <li>Two matching 16 GB modules, same-colored slots</li><li>One 32 GB module with a faster SSD</li>
+      </ol>
+      <p class="why">Dual-channel cần hai thanh giống nhau ở hai khe cùng màu — cùng 32 GB nhưng băng thông cao hơn.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">5. A video editor needs the lowest-latency, fastest internal storage available on a modern desktop. Which of the following should be installed?</span>
+        <span class="vi-t">Người dựng video cần ổ lưu trữ trong nhanh nhất, độ trễ thấp nhất trên máy bàn hiện đại. Nên lắp gì?</span></p>
+      <ol class="opts"><li>M.2 NVMe SSD</li><li>2.5-inch SATA SSD</li><li>7,200 RPM HDD</li><li>USB flash drive</li><li>SD card</li></ol>
+      <p class="why">NVMe chạy thẳng trên PCIe — nhanh hơn SATA (6 Gb/s) và nhanh hơn nhiều so với HDD.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">6. A newly installed M.2 SSD is not detected. The motherboard documentation says its M.2 slot supports NVMe only. Which of the following is the MOST likely cause?</span>
+        <span class="vi-t">Ổ M.2 vừa lắp không được nhận. Tài liệu bo mạch ghi khe M.2 chỉ hỗ trợ NVMe. Nguyên nhân nhiều khả năng nhất?</span></p>
+      <ol class="opts">
+        <li>The drive needs a separate power cable</li>
+        <li>The drive is an M.2 SATA model</li>
+        <li>The drive must use RAID 1 mode</li>
+        <li>The drive is limited to 5,400 RPM</li><li>The drive was formatted with NTFS</li>
+      </ol>
+      <p class="why">M.2 là hình dạng; ổ có thể là SATA hoặc NVMe. Khe chỉ NVMe sẽ không nhận ổ M.2 SATA. M.2 không cần cáp nguồn.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">7. Which RAID level provides the best performance but no fault tolerance?</span>
+        <span class="vi-t">RAID nào cho hiệu năng tốt nhất nhưng không chịu lỗi?</span></p>
+      <ol class="opts"><li>RAID 1</li><li>RAID 5</li><li>RAID 0</li><li>RAID 10</li><li>RAID 6</li></ol>
+      <p class="why">RAID 0 chỉ chia dải — hỏng một ổ là mất toàn bộ dữ liệu.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">8. A small office has four 4 TB drives and needs the array to survive the failure of any two drives. Which RAID level should be used, and how much space is usable?</span>
+        <span class="vi-t">Văn phòng nhỏ có 4 ổ 4 TB, cần khối RAID chịu được hỏng bất kỳ 2 ổ. Dùng RAID nào và dùng được bao nhiêu?</span></p>
+      <ol class="opts"><li>RAID 5, 12 TB</li><li>RAID 10, 8 TB</li><li>RAID 0, 16 TB</li><li>RAID 6, 8 TB</li><li>RAID 1, 16 TB</li></ol>
+      <p class="why">"Bất kỳ 2 ổ" → RAID 6: (4 − 2) × 4 TB = 8 TB. RAID 10 chỉ chịu được 2 ổ nếu chúng ở hai cặp gương khác nhau.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">9. Three 2 TB drives are configured in RAID 5. How much usable storage does the array provide?</span>
+        <span class="vi-t">Ba ổ 2 TB chạy RAID 5. Khối RAID dùng được bao nhiêu?</span></p>
+      <ol class="opts"><li>4 TB</li><li>6 TB</li><li>2 TB</li><li>3 TB</li><li>1 TB</li></ol>
+      <p class="why">RAID 5: (n − 1) × cỡ ổ = (3 − 1) × 2 TB = 4 TB.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">10. A manager says backups are unnecessary because the file server uses RAID 1. Which of the following is the BEST response?</span>
+        <span class="vi-t">Quản lý nói không cần backup vì file server đã chạy RAID 1. Câu trả lời ĐÚNG NHẤT?</span></p>
+      <ol class="opts">
+        <li>RAID 1 copies data to the cloud</li>
+        <li>RAID does not protect against deleted files</li>
+        <li>RAID 1 can survive two drive failures</li>
+        <li>RAID 1 is faster than backup tools</li><li>RAID 1 encrypts every file automatically</li>
+      </ol>
+      <p class="why">RAID không phải backup: xoá nhầm, ransomware hay hỏng cả máy chủ vẫn mất dữ liệu.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">11. A technician needs to connect an internal SATA drive's data cable. Which data rate does SATA revision 3 support?</span>
+        <span class="vi-t">Kỹ thuật viên nối cáp dữ liệu cho ổ SATA bên trong. SATA phiên bản 3 hỗ trợ tốc độ nào?</span></p>
+      <ol class="opts"><li>1.5 Gb/s</li><li>3 Gb/s</li><li>6 Gb/s</li><li>16 Gb/s</li><li>40 Gb/s</li></ol>
+      <p class="why">SATA 1.0 = 1.5 · 2.0 = 3 · 3.0 = 6 · 3.2 = 16 Gb/s (Bài 05).</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">12. An older desktop drive needs power from the power supply through a 4-pin connector that supplies 12 V and 5 V. Which connector is this?</span>
+        <span class="vi-t">Ổ đĩa máy bàn đời cũ cần nguồn từ bộ nguồn qua đầu 4 chân cấp 12 V và 5 V. Đó là đầu nối nào?</span></p>
+      <ol class="opts"><li>eSATA</li><li>RJ45</li><li>DB-9</li><li>Molex</li><li>F-type</li></ol>
+      <p class="why">Molex 4 chân cấp 12 V + 5 V cho ổ đĩa, quạt (Bài 05).</p>
+    </div>
+  </div>
+
+  <h3>Nhìn hình đoán tên</h3>
+  <div class="widget quiz">
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">P1. Which RAID level is shown?</span><span class="vi-t">Hình này là RAID mức nào?</span></p>
+      <div class="fig" data-fig="raid5" data-hide-label></div>
+      <ol class="opts"><li>RAID 5</li><li>RAID 6</li><li>RAID 0</li><li>RAID 1</li><li>RAID 10</li></ol>
+      <p class="why">Mỗi dải có đúng một khối parity (tô màu), rải trên 3 ổ → RAID 5.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">P2. Which RAID level is shown?</span><span class="vi-t">Hình này là RAID mức nào?</span></p>
+      <div class="fig" data-fig="raid10" data-hide-label></div>
+      <ol class="opts"><li>RAID 10</li><li>RAID 1</li><li>RAID 6</li><li>RAID 5</li><li>RAID 0</li></ol>
+      <p class="why">Hai cặp ổ soi gương (A1/A3 và A2/A4), dữ liệu chia dải giữa hai cặp → RAID 10.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">P3. Which RAID level is shown?</span><span class="vi-t">Hình này là RAID mức nào?</span></p>
+      <div class="fig" data-fig="raid0" data-hide-label></div>
+      <ol class="opts"><li>RAID 0</li><li>RAID 1</li><li>RAID 5</li><li>RAID 10</li><li>RAID 6</li></ol>
+      <p class="why">Dữ liệu chia xen kẽ trên hai ổ, không có bản sao hay parity → RAID 0.</p>
+    </div>
+  </div>
+
+  <div class="callout ok">
+    <p><strong>Bạn đã thắng khi:</strong> làm hết ba bộ thẻ, quiz đúng ≥ 10/12 và đúng cả 3 câu nhìn hình, tính nhẩm được dung lượng RAID 5/6/10 —
+   .</p>
+  </div>
+
+  <div class="results-export"></div>
+
+  <h2><span class="num">8</span>Nguồn chính nên xem</h2>
+  <p>
+    Professor Messer 3.3 – 3.4:
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/an-overview-of-memory-220-1201/">An Overview of Memory (8:38)</a>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/memory-technologies-220-1201/">Memory Technologies (8:44)</a>,
+    <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/storage-devices-220-1201/">Storage Devices (14:54)</a></strong>,
+    <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/raid-220-1201/">RAID (8:08)</a></strong>.
+  </p>
+
+  <div class="ask">
+    💬 <strong>Có chỗ nào chưa rõ?</strong> Hỏi lại thầy (Claude) ngay trong cuộc trò chuyện — ví dụ: "parity hoạt động thế nào?",
+    "vì sao RAID 10 không phải lúc nào cũng chịu được hỏng 2 ổ?".
+  </div>
+
+  <nav class="nav-foot">
+    <a href="0005-man-hinh-va-cap.html">← Bài 05 · Màn hình, cáp, đầu nối</a>
+    <a href="../reference/ram-luu-tru.html">Bảng tra Bài 06</a>
+    <a href="0007-bo-mach-cpu-bios.html">Bài 07 · Bo mạch, CPU, BIOS →</a>
+  </nav>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+
+<script src="../assets/results.js?v=8"></script>
+<script src="../assets/quiz.js?v=7"></script>
+<script src="../assets/data-ports.js"></script>
+<script src="../assets/data-netconfig.js"></script>
+<script src="../assets/data-wireless-services.js"></script>
+<script src="../assets/data-devices-ip.js"></script>
+<script src="../assets/data-displays-cables.js"></script>
+<script src="../assets/data-ram-storage.js"></script>
+<script src="../assets/data-weak.js?v=34"></script>
+<script src="../assets/drill.js?v=11"></script>
+<script src="../assets/figures.js?v=35"></script>
+<script>
+  Drill.mount(document.getElementById("warmup"), { modes: { "Review · Bài 01–05 (mixed)": Drill.mix([
+    [WEAK_CARDS, 6], [DISPLAY_CABLE_DECKS, 4], [DEVICES_IP_DECKS, 2], [WIRELESS_SERVICES_DECKS, 1], [NETCONFIG_DECKS, 1]
+  ]) } });
+  Drill.mount(document.getElementById("drill"), { modes: RAM_STORAGE_DECKS });
+</script>
+<script src="../assets/data-notebook.js?v=9"></script>
+<script src="../assets/notebook.js?v=2"></script>
+<script src="../assets/data-scenes-1.js?v=1"></script>
+<script src="../assets/scene.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

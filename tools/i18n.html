@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Translation check</title><style>body{font:14px/1.5 sans-serif;max-width:60rem;margin:2rem auto}pre{white-space:pre-wrap;background:#f4f1e8;padding:1rem}</style></head>
+<body><h1>Which texts still have no English version</h1><p id="s">…</p><pre id="o"></pre>
+<script src="../assets/i18n.js"></script>
+<script>
+// Author tool: lists every Vietnamese text of the site by area, and which ones are missing in assets/en/*.js.
+const VI = I18N.VI, area = {}, put = (a, s) => {
+  if (/<(div|p|td|li|ul|table|h[1-4])\b/i.test(s) && VI.test(s)) { // a whole piece of a page: it is translated block by block after it is drawn
+    const d = document.createElement("div"); d.innerHTML = s;
+    I18N.units(d, (u) => putOne(a, u.nodeType === 3 ? u.nodeValue : u.innerHTML));
+    d.querySelectorAll("[title],[aria-label],[alt],[placeholder]").forEach((e) => ["title", "aria-label", "alt", "placeholder"].forEach((k) => e.getAttribute(k) && putOne(a, e.getAttribute(k))));
+  } else putOne(a, s);
+};
+const putOne = (a, s) => { s = I18N.norm(s); if (VI.test(s)) (area[a] = area[a] || new Map()).set(I18N.key(s), s); };
+const load = (f) => new Promise((ok) => { const s = document.createElement("script"); s.src = f; s.onload = ok; s.onerror = ok; document.head.append(s); });
+const walk = (a, o, seen = new Set()) => { if (!o || typeof o !== "object" || seen.has(o)) return; seen.add(o); for (const k of Object.keys(o)) { if (k === "vi" || (k === "q" && Array.isArray(o[k]))) continue; if (typeof o[k] === "string") put(a, o[k]); else walk(a, o[k], seen); } };
+window.collect = (async () => {
+  const idx = await (await fetch("../index.html")).text(), pages = [...new Set(idx.match(/(lessons|reference|tests)\/[^"#]+\.html/g))].concat("index.html");
+  const data = new Set();
+  for (const p of pages) {
+    const t = await (await fetch("../" + p)).text(), d = new DOMParser().parseFromString(t, "text/html"), n = (p.match(/lessons\/(\d{4})/) || [])[1], a = n ? "l" + n : p.startsWith("ref") ? "ref" : p.startsWith("tests") ? "tests" : "ui";
+    put(a, d.title); const m = d.querySelector("main"); I18N.units(m, (u) => put(a, u.nodeType === 3 ? u.nodeValue : u.innerHTML));
+    m.querySelectorAll("[title],[aria-label],[alt],[data-caption]").forEach((e) => ["title", "aria-label", "alt", "data-caption"].forEach((k) => e.getAttribute(k) && put(a, e.getAttribute(k))));
+    // strings of the small page scripts (labels of drills and orders)
+    d.querySelectorAll("script:not([src])").forEach((s) => (s.textContent.match(/"(?:[^"\\\n]|\\.)*"/g) || []).forEach((x) => { try { put(a, JSON.parse(x)); } catch {} }));
+    d.querySelectorAll("script[src]").forEach((s) => { const f = s.getAttribute("src").replace(/\?.*/, "").split("/").pop(); if (/^(data-|bank-)/.test(f) && !/data-(index|map|site)/.test(f)) data.add(f); });
+  }
+  const before = new Set(Object.keys(window)); for (const f of data) await load("../assets/" + f);
+  const G = Object.keys(window).filter((k) => !before.has(k));
+  for (const k of G) { const a = k === "SCENES" ? "scenes" : k === "WEAK_CARDS" ? "cards" : k === "NOTEBOOK" ? "notes" : /^BANK_|^OBJ_/.test(k) ? "banks" : /^(SIMS|TERM_|PBQ_)/.test(k) ? "sims" : "decks"; if (typeof window[k] === "object") walk(a, window[k]); }
+  await load("../assets/data-site.js"); walk("ui", window.SITE);
+  const tr = I18N.tr; I18N.tr = (s) => { put("models", s); return s; };
+  await load("../assets/m3d.js"); await load("../assets/models-hw.js"); await load("../assets/models-idea.js");
+  Object.values(M3D.defs).forEach((d) => { put("models", d.t); d.parts.forEach((p) => { put("models", p[0]); put("models", p[1]); }); });
+  for (const f of ["models-hw", "models-idea"]) (await (await fetch(`../assets/${f}.js`)).text()).replace(/g\.txt\("((?:[^"\\]|\\.)*)"|"((?:[^"\\\n]|\\.)*)"/g, (_, a, b) => put("models", (a || b || "").replace(/\\n/g, "\n").replace(/\\\\/g, "\\")));
+  I18N.tr = tr;
+  for (const a of ["ui", "models", "scenes", "decks", "cards", "notes", "banks", "sims", "tests", "ref", ...Array.from({ length: 22 }, (_, i) => "l" + String(i + 1).padStart(4, "0"))]) await load(`../assets/en/${a}.js`);
+  const out = {}; Object.entries(area).forEach(([a, m]) => { out[a] = [...m.entries()]; });
+  const miss = Object.entries(out).map(([a, l]) => [a, l.filter(([k]) => I18N.D[k] == null)]);
+  document.getElementById("s").textContent = miss.map(([a, l]) => `${a}: ${l.length}/${out[a].length}`).join(" · ");
+  document.getElementById("o").textContent = miss.flatMap(([a, l]) => l.map(([k, s]) => `${a}\t${k}\t${s}`)).join("\n");
+  return out;
+})();
+</script></body></html>

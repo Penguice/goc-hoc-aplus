@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 13 · Công cụ Windows, dòng lệnh, Control Panel và Settings — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/scene.css?v=3">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<script src="../assets/lang.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+
+  <p class="kicker">Bài 13 · Core 2 (220-1202) · Objectives 1.4 – 1.6 · ~70 phút</p>
+  <h1>Mở đúng công cụ, gõ đúng lệnh, tìm đúng chỗ cài đặt</h1>
+  <p class="lede">Helpdesk dùng Windows qua ba cửa: công cụ đồ hoạ (Task Manager, các file .msc), dòng lệnh, và Control Panel / Settings.
+    Đề thi cho một việc cần làm rồi hỏi công cụ hay lệnh nào. Bài này nhiều tên, nên phần thẻ là phần quan trọng nhất.</p>
+  <div class="meta">
+    <span>Kỹ năng: chọn công cụ theo việc cần làm; nhớ tên file .msc và .exe; chọn lệnh mạng, ổ đĩa, file, chính sách; chỉnh tuỳ chọn nguồn và File Explorer</span>
+    <span><a href="../reference/cong-cu-windows-dong-lenh.html">Bảng tra Bài 13</a></span>
+    <span><a href="../reference/lo-trinh-30-ngay.html">Lộ trình</a></span>
+  </div>
+
+  <h2><span class="num">0</span>Khởi động: thẻ đang yếu (5 phút)</h2>
+  <p>12 thẻ trộn, ưu tiên những thẻ bạn đang yếu. Gõ từ trí nhớ, đừng mở lại bài cũ.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="warmup"></div>
+
+  <h2><span class="num">1</span>Task Manager (1.4)</h2>
+  <p>Mở nhanh bằng <strong>Ctrl + Shift + Esc</strong>. Đây là chỗ đầu tiên cần nhìn khi máy chậm hoặc một ứng dụng bị treo.</p>
+  <table>
+    <tbody>
+      <tr><td class="port">Processes</td><td>Ứng dụng và tiến trình đang chạy, mỗi cái dùng bao nhiêu CPU, bộ nhớ, ổ, mạng. Chọn rồi bấm <strong>End task</strong> để tắt ứng dụng bị treo.</td></tr>
+      <tr><td class="port">Performance</td><td>Biểu đồ CPU, bộ nhớ, ổ đĩa, mạng, GPU theo thời gian thực. Từ đây mở được Resource Monitor.</td></tr>
+      <tr><td class="port">Startup</td><td>Ứng dụng tự chạy khi đăng nhập, kèm mức ảnh hưởng (Startup impact). <strong>Máy khởi động chậm → Disable bớt ở đây.</strong></td></tr>
+      <tr><td class="port">Users</td><td>Ai đang đăng nhập và dùng bao nhiêu tài nguyên. Có thể đăng xuất phiên của người khác.</td></tr>
+      <tr><td class="port">Services</td><td>Dịch vụ nền đang chạy hay dừng; chuột phải để Start, Stop, Restart. Chỉnh sâu hơn (kiểu khởi động) thì mở <code>services.msc</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">2</span>Các snap-in MMC và công cụ khác (1.4)</h2>
+  <div class="scene wide" data-scene="wintools"></div>
+  <p>MMC (Microsoft Management Console) là khung chứa các công cụ quản trị; mỗi công cụ là một <strong>snap-in</strong>, mở trực tiếp bằng tên file <code>.msc</code> trong hộp Run (<strong>Win + R</strong>). Đề hay hỏi đúng tên file, nên học cả tên lẫn file.</p>
+  <table>
+    <tbody>
+      <tr><td class="port">eventvwr.msc</td><td><strong>Event Viewer</strong>: log Application, Security, System. Máy tự khởi động lại, ứng dụng crash → xem lỗi ở đây kèm thời điểm.</td></tr>
+      <tr><td class="port">diskmgmt.msc</td><td><strong>Disk Management</strong>: khởi tạo ổ mới (MBR/GPT), tạo, xoá, mở rộng, thu nhỏ phân vùng, format, gán ký tự ổ.</td></tr>
+      <tr><td class="port">taskschd.msc</td><td><strong>Task Scheduler</strong>: chạy chương trình hay script theo lịch hoặc theo sự kiện (lúc đăng nhập, lúc khởi động).</td></tr>
+      <tr><td class="port">devmgmt.msc</td><td><strong>Device Manager</strong>: driver của phần cứng. Dấu chấm than vàng = lỗi driver; mũi tên xuống = thiết bị bị tắt. Có <strong>Roll Back Driver</strong> khi driver mới gây lỗi.</td></tr>
+      <tr><td class="port">certmgr.msc</td><td><strong>Certificate Manager</strong>: chứng chỉ số của người dùng (cho web, email, VPN). Xem, nhập, xoá chứng chỉ.</td></tr>
+      <tr><td class="port">lusrmgr.msc</td><td><strong>Local Users and Groups</strong>: tạo tài khoản cục bộ, đặt lại mật khẩu, thêm vào nhóm (ví dụ Administrators). Không có trên Home.</td></tr>
+      <tr><td class="port">perfmon.msc</td><td><strong>Performance Monitor</strong>: ghi số liệu hiệu năng <strong>trong thời gian dài</strong> rồi xem lại bằng báo cáo.</td></tr>
+      <tr><td class="port">gpedit.msc</td><td><strong>Group Policy Editor</strong>: chính sách cục bộ (mật khẩu, khoá tính năng). Không có trên Home.</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <tbody>
+      <tr><td class="port">msinfo32.exe</td><td><strong>System Information</strong>: tóm tắt phần cứng và phần mềm (phiên bản BIOS, RAM, model). Chỉ xem.</td></tr>
+      <tr><td class="port">resmon.exe</td><td><strong>Resource Monitor</strong>: chi tiết theo thời gian thực, tiến trình nào đang đọc ổ, dùng cổng mạng nào, giữ file nào.</td></tr>
+      <tr><td class="port">msconfig.exe</td><td><strong>System Configuration</strong>: tab Boot đặt <strong>Safe boot</strong>; tab Services tắt bớt dịch vụ để khoanh vùng lỗi (nhớ chọn "Hide all Microsoft services"). Ứng dụng khởi động thì nay quản lý ở Task Manager.</td></tr>
+      <tr><td class="port">cleanmgr.exe</td><td><strong>Disk Cleanup</strong>: xoá file tạm, thùng rác, file cập nhật cũ (Clean up system files) để giải phóng dung lượng.</td></tr>
+      <tr><td class="port">dfrgui.exe</td><td><strong>Optimize Drives</strong> (Disk Defragment): chống phân mảnh cho HDD. Với SSD, Windows tối ưu theo cách khác, không cần chống phân mảnh.</td></tr>
+      <tr><td class="port">regedit.exe</td><td><strong>Registry Editor</strong>: sửa trực tiếp registry. <strong>Export (sao lưu) trước khi sửa</strong>, vì sai một khoá có thể làm Windows không khởi động được.</td></tr>
+    </tbody>
+  </table>
+  <h3>Ba công cụ hiệu năng: chọn theo câu hỏi</h3>
+  <div class="fig-row">
+    <div class="fig" data-fig="perfladder" data-caption="Cùng là xem hiệu năng, nhưng mỗi công cụ trả lời một kiểu câu hỏi"></div>
+  </div>
+
+  <h2><span class="num">3</span>Dòng lệnh (1.5)</h2>
+  <p>Mở Command Prompt hoặc Terminal. Lệnh sửa ổ đĩa hay file hệ thống (<code>chkdsk</code>, <code>sfc</code>, <code>diskpart</code>) cần <strong>Run as administrator</strong>. Quên cú pháp thì gõ tên lệnh kèm <code>/?</code>.</p>
+  <table>
+    <tbody>
+      <tr><td class="port">cd · dir</td><td><code>cd</code> đổi thư mục (<code>cd ..</code> lên một cấp) · <code>dir</code> liệt kê file (<code>dir /a</code> hiện cả file ẩn).</td></tr>
+      <tr><td class="port">ipconfig</td><td>Xem IP, mask, gateway · <code>/all</code> thêm MAC, DNS, DHCP · <code>/release</code> rồi <code>/renew</code> xin lại IP · <code>/flushdns</code> xoá bộ nhớ đệm DNS.</td></tr>
+      <tr><td class="port">ping · tracert</td><td><code>ping</code>: đích có trả lời không · <code>tracert</code>: liệt kê từng chặng router.</td></tr>
+      <tr><td class="port">pathping</td><td>Gộp tracert với ping: <strong>tỉ lệ mất gói ở từng chặng</strong>. Chạy lâu hơn tracert.</td></tr>
+      <tr><td class="port">netstat</td><td>Các kết nối và cổng đang mở · <code>-a</code> tất cả · <code>-n</code> hiện số thay vì tên · <code>-b</code> tên chương trình (cần admin).</td></tr>
+      <tr><td class="port">nslookup</td><td>Hỏi trực tiếp DNS server: tên này phân giải ra IP nào.</td></tr>
+      <tr><td class="port">net use</td><td>Ánh xạ thư mục chia sẻ thành ổ: <code>net use Z: \\server\data</code> · <code>net use Z: /delete</code> để gỡ.</td></tr>
+      <tr><td class="port">chkdsk</td><td>Kiểm tra lỗi file system · <code>/f</code> sửa lỗi · <code>/r</code> tìm bad sector.</td></tr>
+      <tr><td class="port">format</td><td>Format phân vùng từ dòng lệnh, ví dụ <code>format E: /fs:ntfs</code>.</td></tr>
+      <tr><td class="port">diskpart</td><td>Quản lý ổ và phân vùng bằng dòng lệnh (bản dòng lệnh của Disk Management). Chọn nhầm disk là mất dữ liệu.</td></tr>
+      <tr><td class="port">md · rmdir</td><td><code>md</code> tạo thư mục · <code>rmdir</code> (<code>rd</code>) xoá thư mục rỗng · <code>rmdir /s</code> xoá cả nội dung.</td></tr>
+      <tr><td class="port">robocopy</td><td>Robust copy: chép thư mục lớn, <strong>chép tiếp sau khi rớt mạng</strong>, giữ quyền file · <code>/mir</code> sao y cả cây (xoá cả file thừa ở đích).</td></tr>
+      <tr><td class="port">hostname · whoami</td><td><code>hostname</code>: tên máy · <code>whoami</code>: người đang đăng nhập (<code>/groups</code> thêm các nhóm).</td></tr>
+      <tr><td class="port">net user</td><td>Xem, tạo, sửa tài khoản: <code>net user an Matkhau123 /add</code>. Đừng nhầm với <code>net use</code> (ánh xạ ổ).</td></tr>
+      <tr><td class="port">winver</td><td>Mở cửa sổ hiện phiên bản và số build của Windows.</td></tr>
+      <tr><td class="port">gpupdate · gpresult</td><td><code>gpupdate /force</code>: <strong>áp dụng</strong> Group Policy ngay · <code>gpresult /r</code>: <strong>xem</strong> chính sách nào đang áp dụng.</td></tr>
+      <tr><td class="port">sfc</td><td><code>sfc /scannow</code>: quét và sửa file hệ thống Windows bị hỏng. chkdsk sửa ổ đĩa; sfc sửa file Windows.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">4</span>Control Panel và Settings (1.6)</h2>
+  <p>Windows 10 và 11 có cả hai: Control Panel (cũ, đầy đủ) và Settings (mới). Đề cương liệt kê từng mục; đề thường cho việc cần làm rồi hỏi vào mục nào.</p>
+  <h3>Control Panel</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">Internet Options</td><td>Proxy (Connections → LAN settings), vùng bảo mật, xoá lịch sử duyệt web.</td></tr>
+      <tr><td class="port">Devices and Printers</td><td>Thêm máy in, đặt máy in mặc định, xem thiết bị đã kết nối.</td></tr>
+      <tr><td class="port">Programs and Features</td><td>Gỡ chương trình · <strong>Turn Windows features on or off</strong> (ví dụ bật Hyper-V).</td></tr>
+      <tr><td class="port">Network and Sharing Center</td><td>Loại mạng (Public/Private), <strong>Change adapter settings</strong> để bật tắt card mạng, đặt IP tĩnh.</td></tr>
+      <tr><td class="port">System</td><td>Tên máy, join domain, Remote settings, cấu hình bộ nhớ ảo.</td></tr>
+      <tr><td class="port">Windows Defender Firewall</td><td>Bật tắt tường lửa, <strong>cho phép một ứng dụng đi qua</strong>, quy tắc nâng cao.</td></tr>
+      <tr><td class="port">Mail</td><td>Profile thư của Outlook (chỉ có khi đã cài Outlook).</td></tr>
+      <tr><td class="port">Sound</td><td>Đặt <strong>thiết bị phát mặc định</strong> khi tiếng ra sai loa, chỉnh micro.</td></tr>
+      <tr><td class="port">User Accounts</td><td>Đổi loại tài khoản (Standard / Administrator), mật khẩu, mức cảnh báo khi cài phần mềm.</td></tr>
+      <tr><td class="port">Device Manager</td><td>Cũng mở được từ Control Panel (giống devmgmt.msc).</td></tr>
+      <tr><td class="port">Indexing Options</td><td>Chọn vị trí được lập chỉ mục. <strong>Tìm file chậm</strong> → thêm vị trí hoặc Rebuild chỉ mục.</td></tr>
+      <tr><td class="port">Administrative Tools</td><td>Thư mục gom các công cụ quản trị (Event Viewer, Services…). Windows 11 gọi là <strong>Windows Tools</strong>.</td></tr>
+    </tbody>
+  </table>
+  <h3>File Explorer Options và Power Options</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">View hidden files</td><td>View → <strong>Show hidden files, folders, and drives</strong>, khi cần thấy file có thuộc tính ẩn.</td></tr>
+      <tr><td class="port">Hide extensions</td><td>Bỏ chọn <strong>Hide extensions for known file types</strong> để thấy đuôi file thật. Giúp nhận ra <code>invoice.pdf.exe</code> là chương trình.</td></tr>
+      <tr><td class="port">General · View</td><td>General: mở thư mục trong cùng cửa sổ hay cửa sổ mới, một hay hai lần bấm. View: các tuỳ chọn hiển thị như hai mục trên.</td></tr>
+      <tr><td class="port">Sleep · standby · suspend</td><td>RAM vẫn được cấp điện, <strong>mở lại trong vài giây</strong>, tốn một ít pin.</td></tr>
+      <tr><td class="port">Hibernate</td><td>Ghi toàn bộ RAM xuống ổ rồi <strong>tắt hẳn</strong>: không tốn điện, mở lại chậm hơn sleep nhưng vẫn giữ nguyên công việc.</td></tr>
+      <tr><td class="port">Power plans</td><td>Balanced, Power saver, High performance: thay đổi cách CPU, màn hình, ổ dùng điện.</td></tr>
+      <tr><td class="port">Closing the lid</td><td><strong>Choose what closing the lid does</strong>: không làm gì, sleep, hibernate hay shut down (ví dụ để laptop chạy tiếp khi gập nắp và nối màn ngoài).</td></tr>
+      <tr><td class="port">Fast startup</td><td>Lưu một phần trạng thái hệ thống khi tắt máy để bật nhanh hơn. Nên tắt khi dual boot hoặc khi cần một lần khởi động sạch.</td></tr>
+      <tr><td class="port">USB selective suspend</td><td>Tắt cổng USB không dùng để tiết kiệm pin. <strong>Thiết bị USB hay tự ngắt → tắt tuỳ chọn này.</strong></td></tr>
+    </tbody>
+  </table>
+  <h3>Settings</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">System</td><td>Màn hình, âm thanh, thông báo, nguồn, lưu trữ, thông tin máy (About).</td></tr>
+      <tr><td class="port">Devices</td><td>Bluetooth, máy in, chuột, bàn phím (Windows 11: Bluetooth &amp; devices).</td></tr>
+      <tr><td class="port">Network and Internet</td><td>Wi-Fi, Ethernet, VPN, proxy, trạng thái mạng.</td></tr>
+      <tr><td class="port">Personalization</td><td>Hình nền, màu, màn hình khoá, taskbar, Start.</td></tr>
+      <tr><td class="port">Apps</td><td>Gỡ ứng dụng, ứng dụng mặc định, ứng dụng khởi động.</td></tr>
+      <tr><td class="port">Accounts</td><td>Tài khoản, tuỳ chọn đăng nhập (PIN, vân tay), tài khoản cơ quan, gia đình.</td></tr>
+      <tr><td class="port">Time and Language</td><td>Ngày giờ, múi giờ, ngôn ngữ, bàn phím.</td></tr>
+      <tr><td class="port">Gaming</td><td>Game Mode, Game Bar, quay màn hình khi chơi game.</td></tr>
+      <tr><td class="port">Ease of Access</td><td>Kính lúp, trình đọc màn hình, tương phản cao, phụ đề (Windows 11: Accessibility).</td></tr>
+      <tr><td class="port">Privacy</td><td>Ứng dụng nào được dùng camera, micro, vị trí (Windows 11: Privacy &amp; security).</td></tr>
+      <tr><td class="port">Update and Security</td><td>Windows Update, sao lưu, khôi phục, bảo mật (Windows 11: Windows Update và Privacy &amp; security).</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: CompTIA 220-1202 V15 Exam Objectives 1.4–1.6; tài liệu của Microsoft cho từng công cụ và lệnh; <a href="https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/220-1202-training-course/">Professor Messer 220-1202</a>.</p>
+
+  <h2><span class="num">5</span>Luyện nhớ: gõ ra, đừng nhìn</h2>
+  <p>Ba bộ thẻ: Task Manager · MMC · tools, Command line, Control Panel · Settings. Bộ dòng lệnh dài nhất, nên chia làm hai lượt nếu mệt.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="drill"></div>
+
+  <h2><span class="num">6</span>Tình huống kiểu đề thi</h2>
+  <p>Đọc kỹ chữ in hoa: FIRST, MOST likely, BEST. Câu 9 dùng lại DNS của Core 1.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget quiz">
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">1. A user reports that a PC takes several minutes to become usable after signing in. Many apps open automatically. Which of the following should the technician use to stop them from launching at sign-in?</span>
+        <span class="vi-t">Người dùng báo PC mất vài phút mới dùng được sau khi đăng nhập, nhiều ứng dụng tự mở. Kỹ thuật viên nên dùng gì để tắt các ứng dụng tự chạy khi đăng nhập?</span></p>
+      <ol class="opts"><li>Disk Cleanup</li><li>The Startup tab in Task Manager</li><li>Device Manager</li><li>Registry Editor</li><li>Event Viewer</li></ol>
+      <p class="why">Task Manager → Startup: Disable các ứng dụng không cần. Đây là cách nhanh và an toàn nhất.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">2. A server restarted unexpectedly overnight. The technician needs to find out what error happened just before the restart. Which tool should be used?</span>
+        <span class="vi-t">Một server tự khởi động lại trong đêm. Kỹ thuật viên cần biết lỗi gì xảy ra ngay trước khi khởi động lại. Dùng công cụ nào?</span></p>
+      <ol class="opts"><li>Task Scheduler</li><li>System Information</li><li>Disk Management</li><li>Event Viewer</li><li>Disk Cleanup</li></ol>
+      <p class="why">Event Viewer lưu log System kèm thời điểm. Xem các lỗi ngay trước giờ khởi động lại.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">3. A new internal drive is installed, but it does not appear in File Explorer. Which tool should the technician use to initialize and format it?</span>
+        <span class="vi-t">Đã lắp ổ trong mới, nhưng ổ không hiện trong File Explorer. Kỹ thuật viên dùng công cụ nào để khởi tạo và format?</span></p>
+      <ol class="opts"><li>diskmgmt.msc</li><li>devmgmt.msc</li><li>dfrgui.exe</li><li>cleanmgr.exe</li><li>eventvwr.msc</li></ol>
+      <p class="why">Ổ mới chưa được khởi tạo, chưa có phân vùng. Disk Management → Initialize → tạo phân vùng, format.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">4. After a graphics driver update, a PC shows display glitches. The previous driver worked well. What is the FASTEST way to fix this?</span>
+        <span class="vi-t">Sau khi cập nhật driver card đồ hoạ, PC bị lỗi hiển thị. Driver trước đó chạy tốt. Cách sửa NHANH NHẤT?</span></p>
+      <ol class="opts"><li>Run sfc /scannow</li><li>Reinstall Windows</li><li>Use Roll Back Driver in Device Manager</li><li>Run Disk Cleanup</li><li>Run chkdsk /f</li></ol>
+      <p class="why">Roll Back Driver đưa về driver cũ chỉ trong vài bước. Lỗi do driver, không phải do file Windows.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">5. A user's PC is slow, and the technician needs to see exactly which process is writing heavily to the disk right now. Which tool provides this detail?</span>
+        <span class="vi-t">PC của người dùng chậm, kỹ thuật viên cần biết chính xác tiến trình nào đang ghi ổ nhiều ngay lúc này. Công cụ nào cho chi tiết này?</span></p>
+      <ol class="opts"><li>Performance Monitor</li><li>Resource Monitor</li><li>System Information</li><li>Certificate Manager</li><li>Device Manager</li></ol>
+      <p class="why">Resource Monitor: chi tiết thời gian thực theo từng tiến trình. Performance Monitor dùng để ghi số liệu lâu dài.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">6. A technician suspects a third-party service is causing random crashes and wants to restart Windows with only Microsoft services running. Which tool should be used?</span>
+        <span class="vi-t">Kỹ thuật viên nghi một dịch vụ của bên thứ ba gây crash ngẫu nhiên, muốn khởi động lại Windows chỉ với dịch vụ của Microsoft. Dùng công cụ nào?</span></p>
+      <ol class="opts"><li>Disk Cleanup</li><li>Task Scheduler</li><li>Local Users and Groups</li><li>System Configuration (msconfig)</li><li>Disk Management</li></ol>
+      <p class="why">msconfig → Services → Hide all Microsoft services → Disable all. Bật lại từng cái để tìm thủ phạm.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">7. A PC can reach some websites, but downloads are unreliable. The technician wants to see the percentage of packet loss at each router along the path. Which command should be used?</span>
+        <span class="vi-t">PC vào được một số website, nhưng tải xuống chập chờn. Kỹ thuật viên muốn thấy tỉ lệ mất gói tại từng router trên đường đi. Dùng lệnh nào?</span></p>
+      <ol class="opts"><li>pathping</li><li>tracert</li><li>nslookup</li><li>ipconfig</li><li>hostname</li></ol>
+      <p class="why">pathping = tracert + thống kê ping từng chặng. tracert chỉ liệt kê chặng, không có tỉ lệ mất gói.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">8. A user needs the shared folder \\fileserver\sales to appear as drive S: every time. Which command creates this mapping?</span>
+        <span class="vi-t">Người dùng cần thư mục chia sẻ \\fileserver\sales luôn hiện thành ổ S:. Lệnh nào tạo ánh xạ này?</span></p>
+      <ol class="opts"><li>net user S: \\fileserver\sales</li><li>robocopy \\fileserver\sales S:</li><li>net use S: \\fileserver\sales /persistent:yes</li><li>md S:\sales</li><li>gpupdate S: \\fileserver\sales</li></ol>
+      <p class="why">net use ánh xạ ổ mạng; /persistent:yes giữ lại sau khi khởi động lại. net user là quản lý tài khoản.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">9. A user can reach a website by IP address but not by name. Which command lets the technician query the DNS server directly for that name?</span>
+        <span class="vi-t">Người dùng vào được website bằng IP nhưng không vào được bằng tên. Lệnh nào cho kỹ thuật viên hỏi trực tiếp DNS server về tên đó?</span></p>
+      <ol class="opts"><li>netstat</li><li>nslookup</li><li>hostname</li><li>gpresult</li><li>winver</li></ol>
+      <p class="why">IP được, tên không được → DNS. nslookup hỏi DNS server xem tên phân giải ra IP nào.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">10. Several Windows system files are reported as corrupt, and some built-in tools fail to open. Which command should the technician run from an elevated prompt?</span>
+        <span class="vi-t">Nhiều file hệ thống Windows bị báo hỏng, một số công cụ có sẵn không mở được. Kỹ thuật viên nên chạy lệnh nào trong cửa sổ lệnh quyền admin?</span></p>
+      <ol class="opts"><li>chkdsk /r</li><li>format C:</li><li>diskpart</li><li>sfc /scannow</li><li>gpupdate /force</li></ol>
+      <p class="why">sfc /scannow quét và sửa file hệ thống Windows. chkdsk kiểm tra ổ đĩa; format và diskpart làm mất dữ liệu.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">11. An administrator changed a domain Group Policy setting. A user's PC must receive the new setting immediately. Which command should the technician run on that PC?</span>
+        <span class="vi-t">Quản trị viên vừa đổi một Group Policy của domain. PC của người dùng phải nhận cài đặt mới ngay. Kỹ thuật viên chạy lệnh nào trên PC đó?</span></p>
+      <ol class="opts"><li>gpupdate /force</li><li>gpresult /r</li><li>whoami /groups</li><li>winver</li><li>net user</li></ol>
+      <p class="why">gpupdate /force áp dụng chính sách ngay. gpresult /r chỉ xem chính sách nào đang áp dụng.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">12. A 300 GB project folder must be copied to a new file server overnight. The copy must resume automatically if the network drops briefly. Which command is BEST?</span>
+        <span class="vi-t">Thư mục dự án 300 GB phải chép sang file server mới trong đêm. Việc chép phải tự chép tiếp nếu mạng rớt một lúc. Lệnh nào TỐT NHẤT?</span></p>
+      <ol class="opts"><li>md</li><li>net use</li><li>robocopy</li><li>dir</li><li>tracert</li></ol>
+      <p class="why">robocopy chép tin cậy, thử lại khi lỗi mạng và giữ quyền file. Hợp với thư mục lớn.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">13. A user received an email attachment that appears as "invoice.pdf", but it is actually a program. Which File Explorer setting would help users notice this?</span>
+        <span class="vi-t">Người dùng nhận file đính kèm hiện là "invoice.pdf" nhưng thật ra là chương trình. Cài đặt File Explorer nào giúp người dùng nhận ra?</span></p>
+      <ol class="opts"><li>Show hidden files, folders, and drives</li><li>Turn off "Hide extensions for known file types"</li><li>Rebuild the search index</li><li>Open each folder in its own window</li><li>Turn on Dark mode in File Explorer</li></ol>
+      <p class="why">Hiện đuôi file thì sẽ thấy tên thật là invoice.pdf.exe.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">14. A laptop user wants to close the lid at the end of the day, use no battery overnight, and continue with the same open documents the next morning. Which power state is BEST?</span>
+        <span class="vi-t">Người dùng laptop muốn gập máy cuối ngày, không tốn pin qua đêm, và sáng hôm sau làm tiếp với đúng các tài liệu đang mở. Trạng thái nguồn nào TỐT NHẤT?</span></p>
+      <ol class="opts"><li>Sleep</li><li>Shut down</li><li>Fast startup</li><li>Hibernate</li><li>Log off</li></ol>
+      <p class="why">Hibernate lưu RAM xuống ổ rồi tắt hẳn: không tốn pin, vẫn giữ công việc. Sleep vẫn tốn pin; shut down mất các tài liệu đang mở.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">15. A USB barcode scanner on a laptop keeps disconnecting after a few minutes of not being used. Which setting should the technician change?</span>
+        <span class="vi-t">Máy quét mã vạch USB trên laptop cứ tự ngắt sau vài phút không dùng. Kỹ thuật viên nên đổi cài đặt nào?</span></p>
+      <ol class="opts"><li>Disable USB selective suspend in Power Options</li><li>Turn on fast startup</li><li>Rebuild the search index</li><li>Change the default playback device</li><li>Change the screen resolution</li></ol>
+      <p class="why">USB selective suspend tắt cổng USB không dùng để tiết kiệm pin. Tắt nó thì thiết bị không bị ngắt.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">16. A new accounting application cannot receive connections from other PCs, and its vendor says it must be allowed through the built-in firewall. Where should the technician make this change?</span>
+        <span class="vi-t">Ứng dụng kế toán mới không nhận được kết nối từ các PC khác, và hãng nói phải cho phép nó đi qua tường lửa có sẵn. Kỹ thuật viên chỉnh ở đâu?</span></p>
+      <ol class="opts"><li>Internet Options</li><li>Network and Sharing Center</li><li>Windows Defender Firewall</li><li>Indexing Options</li><li>Devices and Printers</li></ol>
+      <p class="why">Windows Defender Firewall → Allow an app through Windows Defender Firewall.</p>
+    </div>
+  </div>
+
+  <div class="callout ok">
+    <p><strong>Bạn đã thắng khi:</strong> làm hết ba bộ thẻ, quiz đúng ≥ 14/16.
+    Bài sau (theo <a href="../reference/lo-trinh-30-ngay.html">lộ trình</a>): mạng trên Windows, Windows Firewall và macOS (1.7 – 1.8).</p>
+  </div>
+
+  <div class="results-export"></div>
+
+  <h2><span class="num">7</span>Nguồn chính nên xem</h2>
+  <p>
+    Professor Messer, các video 1.4 – 1.6 trong <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/220-1202-training-course/">220-1202 Training Course</a></strong>
+    (Task Manager, các snap-in MMC, công cụ Windows, dòng lệnh, Control Panel, Settings).
+    Nếu có máy Windows, mở thử từng công cụ bằng Win + R trong lúc xem, sẽ nhớ nhanh hơn nhiều.
+  </p>
+
+  <div class="ask">
+    💬 <strong>Có chỗ nào chưa rõ?</strong> Hỏi lại thầy (Claude) ngay trong cuộc trò chuyện. Ví dụ: "khi nào dùng Resource Monitor, khi nào Performance Monitor?",
+    "sfc khác chkdsk thế nào?".
+  </div>
+
+  <nav class="nav-foot">
+    <a href="0012-he-dieu-hanh-cai-dat-windows.html">← Bài 12 · Hệ điều hành, cài đặt</a>
+    <a href="../reference/cong-cu-windows-dong-lenh.html">Bảng tra Bài 13 →</a>
+    <a href="0014-mang-windows-macos.html">Bài 14 · Mạng trên Windows, macOS →</a>
+  </nav>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+
+<script src="../assets/results.js?v=8"></script>
+<script src="../assets/quiz.js?v=7"></script>
+<script src="../assets/data-weak.js?v=34"></script>
+<script src="../assets/data-os-install.js?v=1"></script>
+<script src="../assets/data-win-tools.js?v=2"></script>
+<script src="../assets/drill.js?v=11"></script>
+<script src="../assets/figures.js?v=35"></script>
+<script>
+  const RAID_CARDS = WEAK_CARDS.filter((c) => /RAID/.test(c.q));
+  Drill.mount(document.getElementById("warmup"), { modes: { "Review · Core 1 + Bài 12": Drill.mix([
+    [{ raid: RAID_CARDS }, 3], [{ weak: WEAK_CARDS.filter((c) => !RAID_CARDS.includes(c)) }, 5], [OS_INSTALL_DECKS, 4]
+  ]) } });
+  Drill.mount(document.getElementById("drill"), { modes: WIN_TOOLS_DECKS });
+</script>
+<script src="../assets/data-notebook.js?v=9"></script>
+<script src="../assets/notebook.js?v=2"></script>
+<script src="../assets/data-scenes-2.js?v=1"></script>
+<script src="../assets/scene.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

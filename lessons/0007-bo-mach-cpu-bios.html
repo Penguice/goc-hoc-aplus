@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 07 · Bo mạch chủ, CPU, BIOS/UEFI, tản nhiệt — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/scene.css?v=3">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<script src="../assets/lang.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+
+  <p class="kicker">Bài 07 · Core 1 (220-1201) · Objective 3.5 · ~50 phút</p>
+  <h1>Bo mạch chủ, CPU, BIOS/UEFI và tản nhiệt: lắp đúng, cấu hình đúng</h1>
+  <p class="lede">Mục 3.5 là objective dài nhất của phần Hardware: từ chọn bo mạch, cắm CPU, chỉnh BIOS cho đến bôi keo tản nhiệt. Đề hỏi bằng tình huống "lắp ráp, nâng cấp" — đúng việc của kỹ thuật viên.</p>
+  <div class="meta">
+    <span>Kỹ năng: chọn linh kiện tương thích; chọn đúng thiết lập BIOS/UEFI cho tình huống</span>
+    <span><a href="../reference/bo-mach-cpu.html">Bảng tra Bài 07</a></span>
+    <span><a href="../reference/lo-trinh-30-ngay.html">Lộ trình</a></span>
+  </div>
+
+  <h2><span class="num">0</span>Khởi động: thẻ đang yếu (5 phút)</h2>
+  <p>12 thẻ trộn, ưu tiên những thẻ bạn đang yếu. Gõ từ trí nhớ, đừng mở lại bài cũ.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="warmup"></div>
+
+  <h2><span class="num">1</span>Kích cỡ bo mạch (form factor)</h2>
+  <div class="fig-row">
+    <div class="fig" data-fig="formfactors" data-caption="Ba kích cỡ trong đề cương, vẽ cùng tỉ lệ"></div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td class="port">ATX</td><td><strong>Lớn nhất</strong>, nhiều khe mở rộng nhất (từ 1995). Nguồn chính 24 chân (đời đầu 20 chân). Hợp máy cần nâng cấp nhiều, ví dụ máy dựng video.</td></tr>
+      <tr><td class="port">microATX</td><td>Nhỏ hơn ATX một chút, <strong>cùng vị trí lỗ vít và đầu nguồn</strong> với ATX nhưng ít khe hơn.</td></tr>
+      <tr><td class="port">mini-ITX</td><td><strong>Nhỏ nhất</strong>; vẫn bắt vít được vào thùng ATX. Hợp chỗ chật: máy giải trí cạnh TV, máy một chức năng.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/motherboard-form-factors-220-1201/">Motherboard Form Factors – 220-1201 (3.5)</a>. Kích thước (in) trong hình là thông số chuẩn, Messer không nêu số.</p>
+  <div class="gallery">
+    <figure class="photo contain"><a href="../assets/img/mb-form-factors.jpg"><img src="../assets/img/mb-form-factors.jpg" alt="So sánh kích cỡ bo mạch — Từ trái: ATX chuẩn, microATX, mini-ITX (và hai cỡ nhỏ hơn ngoài đề cương). Cây bút để so tỉ lệ." loading="lazy"></a><figcaption><strong>So sánh kích cỡ bo mạch</strong>Từ trái: ATX chuẩn, microATX, mini-ITX (và hai cỡ nhỏ hơn ngoài đề cương). Cây bút để so tỉ lệ.<span class="credit">Ảnh: VIA Gallery from Hsintien, Taiwan · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:VIA_Mini-ITX_Form_Factor_Comparison.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/mb-atx.jpg"><img src="../assets/img/mb-atx.jpg" alt="Bo mạch ATX hiện đại — Socket CPU ở giữa, 4 khe RAM, đầu nguồn 24 chân trên cùng, khe PCIe x16 dài, khe M.2 và pin tròn nhỏ." loading="lazy"></a><figcaption><strong>Bo mạch ATX hiện đại</strong>Socket CPU ở giữa, 4 khe RAM, đầu nguồn 24 chân trên cùng, khe PCIe x16 dài, khe M.2 và pin tròn nhỏ.<span class="credit">Ảnh: PantheraLeo1359531 · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Asus-ROG-Strix-Z390-F-Gaming-Motherboard_20201120_DSC6025.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/mb-microatx.jpg"><img src="../assets/img/mb-microatx.jpg" alt="Bo mạch microATX — Cùng lỗ vít với ATX nhưng ít khe mở rộng hơn." loading="lazy"></a><figcaption><strong>Bo mạch microATX</strong>Cùng lỗ vít với ATX nhưng ít khe mở rộng hơn.<span class="credit">Ảnh: Smial (talk) · FAL · <a href="https://commons.wikimedia.org/wiki/File:Gigabyte_GA-H87M-D3H_motherboard_%C2%B5ATX_with_Intel_Socket_1150.jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+
+  <h2><span class="num">2</span>Khe cắm và đầu nối trên bo mạch</h2>
+  <div class="scene wide" data-scene="pcflow"></div>
+  <div class="fig-row">
+    <div class="fig" data-fig="slots" data-caption="Khe PCIe dài dần theo số lane; PCI cũ có khấc xa mép bo mạch"></div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td class="port">PCI</td><td>Bus <strong>song song</strong> đời cũ (1994), loại 32-bit và 64-bit.</td></tr>
+      <tr><td class="port">PCIe</td><td>Bus <strong>nối tiếp</strong> gồm các <strong>lane</strong>: x1, x2, x4, x8, x16. Nhiều lane → băng thông lớn hơn (x4 ≈ gấp 4 lần x1), khe dài hơn. Card PCIe có lẫy móc phía sau — tháo vít <em>và</em> mở lẫy khi rút.</td></tr>
+      <tr><td class="port">Nguồn</td><td><strong>24 chân ATX</strong>: 3.3 V, 5 V, 12 V, có khấc và lẫy. <strong>PCIe 6 chân = 75 W · 8 chân = 150 W</strong> cho card đồ hoạ.</td></tr>
+      <tr><td class="port">SATA · eSATA</td><td>Đầu dữ liệu SATA hình <strong>chữ L</strong>, chỉ mang dữ liệu (nguồn là đầu riêng). eSATA: SATA ra ngoài, có sẵn trên bo mạch hoặc qua card.</td></tr>
+      <tr><td class="port">M.2</td><td>Khe nhỏ: cắm ổ vào rồi bắt vít giữ (Bài 06).</td></tr>
+      <tr><td class="port">Header</td><td>Hàng chân nhô lên, có in nhãn: <strong>front panel</strong> (nút nguồn, reset, đèn ổ cứng), <strong>USB</strong> 2.0/3.0 cho cổng trước thùng máy, <strong>TPM</strong>, loa, quạt.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/motherboard-expansion-slots-220-1201/">Motherboard Expansion Slots</a>, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/motherboard-connections-220-1201/">Motherboard Connections</a> – 220-1201 (3.5).</p>
+  <div class="gallery">
+    <figure class="photo contain"><a href="../assets/img/slots-pci-pcie.jpg"><img src="../assets/img/slots-pci-pcie.jpg" alt="Khe PCIe và PCI — Khe dài: PCIe x16 · khe ngắn giữa: PCIe x1 · khe trên cùng và dưới cùng: PCI đời cũ." loading="lazy"></a><figcaption><strong>Khe PCIe và PCI</strong>Khe dài: PCIe x16 · khe ngắn giữa: PCIe x1 · khe trên cùng và dưới cùng: PCI đời cũ.<span class="credit">Ảnh: w:user:snickerdo · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:PCI-E_%26_PCI_slots_on_DFI_LanParty_nF4_SLI-DR_20050531.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/atx-24pin.jpg"><img src="../assets/img/atx-24pin.jpg" alt="Đầu nguồn chính 24 chân ATX — Có khấc để cắm đúng chiều và lẫy giữ." loading="lazy"></a><figcaption><strong>Đầu nguồn chính 24 chân ATX</strong>Có khấc để cắm đúng chiều và lẫy giữ.<span class="credit">Ảnh: Jacek Halicki · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:2023_Z%C5%82%C4%85cze_zasilania_ATX.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/tpm-module.jpg"><img src="../assets/img/tpm-module.jpg" alt="Module TPM cắm vào header — Chip mã hoá giữ khoá cho máy này — dùng cho BitLocker." loading="lazy"></a><figcaption><strong>Module TPM cắm vào header</strong>Chip mã hoá giữ khoá cho máy này — dùng cho BitLocker.<span class="credit">Ảnh: FxJ · Public domain · <a href="https://commons.wikimedia.org/wiki/File:TPM_Asus.jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+
+  <h2><span class="num">3</span>CPU: socket, kiến trúc, số nhân</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Socket</td><td>CPU <strong>AMD</strong> cần bo mạch socket AMD, CPU <strong>Intel</strong> cần socket Intel — không lắp lẫn. Đặt CPU, đóng nắp, gài cần — <strong>không cần dùng lực</strong>.
+        <br><span class="en">Bổ sung (không có trong bài Messer):</span> socket Intel đời mới kiểu <em>LGA</em> — chân nằm trên socket; AMD AM4 kiểu <em>PGA</em> — chân nằm dưới CPU.</td></tr>
+      <tr><td class="port">Multisocket</td><td>Bo mạch gắn <strong>nhiều CPU vật lý</strong>, thường là máy chủ (nhiều khe RAM, cỡ ATX đầy đủ, lắp tủ rack 19 inch).</td></tr>
+      <tr><td class="port">x86 · x64</td><td><strong>x86 = 32-bit</strong>, quản lý khoảng <strong>4 GB</strong> RAM; <strong>x64 = 64-bit</strong>. OS 32-bit <strong>không</strong> chạy được app 64-bit; OS 64-bit thường chạy được app 32-bit (Windows để ở "Program Files (x86)"). Driver phải khớp số bit của OS.</td></tr>
+      <tr><td class="port">ARM</td><td>Kiến trúc RISC <strong>tiết kiệm điện, ít nóng</strong>; khoảng 99% điện thoại dùng ARM, ngày càng có trên laptop/máy bàn.</td></tr>
+      <tr><td class="port">Nhân</td><td>CPU hiện đại có nhiều nhân (8, 16…), mỗi nhân có bộ xử lý và cache riêng → chạy nhiều lệnh cùng lúc.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/motherboard-compatibility-220-1201/">Motherboard Compatibility</a>, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/cpu-features-220-1201/">CPU Features</a> – 220-1201 (3.5).</p>
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/socket-intel-lga.jpg"><img src="../assets/img/socket-intel-lga.jpg" alt="Socket Intel (LGA) — Chân tiếp xúc nằm trên socket; cần gạt giữ CPU." loading="lazy"></a><figcaption><strong>Socket Intel (LGA)</strong>Chân tiếp xúc nằm trên socket; cần gạt giữ CPU.<span class="credit">Ảnh: Smial (talk) · FAL · <a href="https://commons.wikimedia.org/wiki/File:Intel_Socket_1150_IMGP8593_smial_wp.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/socket-amd-am4.jpg"><img src="../assets/img/socket-amd-am4.jpg" alt="Socket AMD AM4 (PGA) — Socket là các lỗ; chân nằm dưới CPU." loading="lazy"></a><figcaption><strong>Socket AMD AM4 (PGA)</strong>Socket là các lỗ; chân nằm dưới CPU.<span class="credit">Ảnh: Darklanlan · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Socket_AM4.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/cpu-intel-bottom.jpg"><img src="../assets/img/cpu-intel-bottom.jpg" alt="Mặt dưới CPU Intel — Các điểm tiếp xúc phẳng áp lên chân của socket LGA." loading="lazy"></a><figcaption><strong>Mặt dưới CPU Intel</strong>Các điểm tiếp xúc phẳng áp lên chân của socket LGA.<span class="credit">Ảnh: Eric Gaba (Sting - fr:Sting) · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Intel_CPU_Celeron_G3930_Kaby_Lake_bottom.jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+
+  <h2><span class="num">4</span>BIOS/UEFI: thiết lập nào giải quyết việc gì</h2>
+  <p>
+    BIOS là firmware khởi động máy trước hệ điều hành, lưu trong <strong>bộ nhớ flash</strong> trên bo mạch. Khi bật máy nó chạy <strong>POST</strong> (kiểm tra CPU, RAM, bàn phím, chuột), báo lỗi trên màn hình, rồi mới nạp OS.
+    <strong>UEFI</strong> là chuẩn hiện đại thay BIOS cũ: giao diện đồ hoạ, dùng được chuột. Vào cài đặt bằng phím lúc khởi động (Delete, F1, F2…).
+    <span class="side">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/the-bios-220-1201/">The BIOS</a>, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/bios-settings-220-1201/">BIOS Settings</a> – 220-1201 (3.5).</span>
+  </p>
+  <table class="free">
+    <thead><tr><th>Thiết lập</th><th>Dùng khi</th><th>Ghi nhớ</th></tr></thead>
+    <tbody>
+      <tr><td class="port">Boot options</td><td>Đổi <strong>thứ tự khởi động</strong>: ổ SATA, M.2, mạng, USB</td><td>Ổ không có OS bị bỏ qua</td></tr>
+      <tr><td class="port">USB permissions</td><td><strong>Tắt cổng USB</strong> để chặn USB lạ</td><td>Bật/tắt từng cổng</td></tr>
+      <tr><td class="port">TPM</td><td>Bật / tắt / xoá TPM cho mã hoá (BitLocker)</td><td>Thường ở mục Security</td></tr>
+      <tr><td class="port">Fan</td><td>Chọn chế độ quạt: hiệu năng, êm, tối đa</td><td>Theo cảm biến nhiệt</td></tr>
+      <tr><td class="port">Secure Boot</td><td><strong>Chặn malware lúc khởi động</strong>: kiểm chữ ký số của bootloader, OS, bản cập nhật BIOS</td><td><strong>Chỉ UEFI</strong>; OS cũ không ký có thể phải tắt</td></tr>
+      <tr><td class="port">Boot password</td><td>Hỏi mật khẩu <strong>trước khi máy khởi động</strong></td><td>Còn gọi user password</td></tr>
+      <tr><td class="port">BIOS password</td><td>Hỏi mật khẩu khi <strong>vào sửa BIOS</strong></td><td>Còn gọi supervisor password</td></tr>
+      <tr><td class="port">Temperature</td><td>Xem nhiệt độ CPU, RAM <strong>không cần OS</strong></td><td>Ví dụ CPU 45°C</td></tr>
+      <tr><td class="port">Virtualization</td><td>Bật ảo hoá phần cứng để chạy máy ảo</td><td>Intel VT · AMD-V</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <p><strong>Đặt lại cài đặt BIOS:</strong> máy đời mới lưu cài đặt trong flash, không cần pin — reset bằng cách <strong>chập jumper</strong> trên bo mạch theo hướng dẫn hãng (ví dụ jumper CLRTC). Máy đời cũ lưu trong CMOS, cần pin để giữ.
+    Trước khi sửa BIOS: chụp lại màn hình cài đặt, hiểu rõ từng mục, có đường quay lại.</p>
+  </div>
+
+  <h3>TPM và HSM — nơi giữ khoá mã hoá</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">TPM</td><td>Chip mã hoá trên bo mạch (hoặc module cắm header): sinh số ngẫu nhiên, sinh và <strong>giữ khoá cho một máy</strong>. Ổ mã hoá BitLocker đem sang máy khác sẽ không đọc được vì khoá nằm trong TPM của máy gốc.</td></tr>
+      <tr><td class="port">HSM</td><td><strong>Quản lý và sao lưu khoá cho nhiều hệ thống</strong> (khoá web server, CA) — thường là máy chủ chuyên dụng trong trung tâm dữ liệu; còn giảm tải mã hoá cho phần mềm.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/hsm-and-tpm-220-1201/">HSM and TPM – 220-1201 (3.5)</a>.</p>
+
+  <h2><span class="num">5</span>Card mở rộng</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Sound card</td><td>Âm thanh tốt hơn loại tích hợp; nhiều loa, đầu vào nhạc cụ/micro.</td></tr>
+      <tr><td class="port">Video card</td><td><em>Integrated</em>: đồ hoạ nằm trong CPU, đủ dùng hằng ngày. <em>Discrete</em>: GPU trên card riêng, bộ nhớ riêng — game, dựng video.</td></tr>
+      <tr><td class="port">Capture card</td><td>Đưa video <strong>vào</strong> máy (từ camera, máy khác); băng thông lớn nên cắm PCIe.</td></tr>
+      <tr><td class="port">NIC</td><td>Thêm cổng Ethernet (khi bo mạch không có hoặc hỏng), máy chủ có thể dùng card 4 cổng. Cắm card → khởi động lại → cài driver.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/expansion-cards-220-1201/">Expansion Cards – 220-1201 (3.5)</a>.</p>
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/video-card.png"><img src="../assets/img/video-card.png" alt="Card đồ hoạ (discrete GPU) — Cắm khe PCIe, có cổng xuất hình riêng." loading="lazy"></a><figcaption><strong>Card đồ hoạ (discrete GPU)</strong>Cắm khe PCIe, có cổng xuất hình riêng.<span class="credit">Ảnh: PantheraLeo1359531 · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:PNY_GeForce_210_(512_MiB_DDR3,_PCIe_2.0)_20240807_HOF4752_RAW-Export.png">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/sound-card.jpg"><img src="../assets/img/sound-card.jpg" alt="Sound card (khe PCI) — Các cổng màu: loa, micro, line in." loading="lazy"></a><figcaption><strong>Sound card (khe PCI)</strong>Các cổng màu: loa, micro, line in.<span class="credit">Ảnh: Usamasaad · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Sound_card.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/capture-card.jpg"><img src="../assets/img/capture-card.jpg" alt="Capture card — Đưa tín hiệu video VÀO máy để ghi/xử lý." loading="lazy"></a><figcaption><strong>Capture card</strong>Đưa tín hiệu video VÀO máy để ghi/xử lý.<span class="credit">Ảnh: Smial · FAL · <a href="https://commons.wikimedia.org/wiki/File:KONA_LHi_video_processing_card_IMGP6071_wp.jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+
+  <h2><span class="num">6</span>Tản nhiệt</h2>
+  <div class="fig-row">
+    <div class="fig" data-fig="cpustack" data-caption="Thứ tự lắp từ dưới lên"></div>
+    <div class="fig" data-fig="liquid" data-caption="Tản nhiệt nước: vòng tuần hoàn khép kín"></div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td class="port">Luồng gió</td><td>Quạt hút gió mát vào một phía, thổi qua linh kiện, đẩy gió nóng ra phía kia; gom gọn dây cáp cho gió đi. Quạt thùng máy thường 80 / 120 / 200 mm.</td></tr>
+      <tr><td class="port">Passive</td><td>Không quạt, rất êm — thiết bị chuyên dụng ít nóng (đầu thu), thường kèm heat sink.</td></tr>
+      <tr><td class="port">Heat sink</td><td>Khối kim loại nhiều lá toả nhiệt ra diện tích lớn. Rất nóng khi chạy — cẩn thận bỏng.</td></tr>
+      <tr><td class="port">Thermal paste</td><td>Bôi giữa CPU và heat sink, <strong>chỉ cỡ hạt đậu</strong>, ép vào là tự dàn đều.</td></tr>
+      <tr><td class="port">Thermal pad</td><td>Sạch hơn, không lo chảy sang linh kiện khác; hơi kém hiệu quả hơn keo; <strong>không dùng lại</strong> — thay khi lắp lại heat sink.</td></tr>
+      <tr><td class="port">Liquid</td><td>Khi quạt quá ồn hoặc không đủ mát (máy chơi game, ép xung): khối tản trên CPU → ống dẫn → bộ toả nhiệt có quạt → quay về.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/cooling-220-1201/">Cooling – 220-1201 (3.5)</a>.</p>
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/cpu-cooler.jpg"><img src="../assets/img/cpu-cooler.jpg" alt="Bộ tản nhiệt CPU tháo rời — Heat sink nhiều lá, quạt, giá bắt và ống keo tản nhiệt." loading="lazy"></a><figcaption><strong>Bộ tản nhiệt CPU tháo rời</strong>Heat sink nhiều lá, quạt, giá bắt và ống keo tản nhiệt.<span class="credit">Ảnh: smial (talk) · FAL · <a href="https://commons.wikimedia.org/wiki/File:Prozessorkuehler_komponenten_IMGP5332_wp.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo contain"><a href="../assets/img/thermal-paste.jpg"><img src="../assets/img/thermal-paste.jpg" alt="Keo tản nhiệt (thermal paste) — Chỉ cần lượng cỡ hạt đậu." loading="lazy"></a><figcaption><strong>Keo tản nhiệt (thermal paste)</strong>Chỉ cần lượng cỡ hạt đậu.<span class="credit">Ảnh: Wikimedia Commons contributor · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Thermal_grease.jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+  <p>Thử ngay: xếp các lớp lắp lên CPU theo đúng thứ tự, từ dưới lên.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget order" id="cpu-stack"></div>
+
+  <h2><span class="num">7</span>Luyện nhớ: gõ ra, đừng nhìn</h2>
+  <p>Ba bộ thẻ: Board &amp; slots, CPU &amp; cards, BIOS · UEFI · cooling.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="drill"></div>
+
+  <h2><span class="num">8</span>Tình huống kiểu đề thi</h2>
+  <p>Hai câu cuối trộn kiến thức Bài 06.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget quiz">
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">1. A customer wants a very small PC to sit beside a TV and stream media. Which motherboard form factor is the BEST choice?</span>
+        <span class="vi-t">Khách muốn một máy rất nhỏ đặt cạnh TV để xem phim trực tuyến. Kích cỡ bo mạch nào phù hợp NHẤT?</span></p>
+      <ol class="opts"><li>mini-ITX</li><li>ATX</li><li>microATX</li><li>Multisocket</li><li>Extended ATX</li></ol>
+      <p class="why">mini-ITX nhỏ nhất, hợp chỗ chật. ATX lớn nhất.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">2. A technician is installing a high-end graphics card. Which motherboard slot should be used?</span>
+        <span class="vi-t">Kỹ thuật viên lắp card đồ hoạ cao cấp. Nên cắm vào khe nào?</span></p>
+      <ol class="opts"><li>PCIe x1</li><li>PCIe x16</li><li>32-bit PCI</li><li>M.2</li><li>SATA port</li></ol>
+      <p class="why">Card đồ hoạ cần nhiều lane nhất — khe PCIe x16 dài nhất.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">3. A new video card requires 150 W of supplemental power from the power supply. Which connector should be attached to the card?</span>
+        <span class="vi-t">Card đồ hoạ mới cần thêm 150 W từ bộ nguồn. Nên cắm đầu nối nào vào card?</span></p>
+      <ol class="opts"><li>6-pin PCIe</li><li>24-pin ATX</li><li>8-pin PCIe</li><li>SATA data</li><li>4-pin fan</li></ol>
+      <p class="why">PCIe 8 chân = 150 W; 6 chân chỉ 75 W. Đầu 24 chân cấp cho bo mạch.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">4. After building a PC, the technician finds that the case power button does nothing, although the power supply works. Which connection should be checked FIRST?</span>
+        <span class="vi-t">Lắp xong máy, nút nguồn trên thùng máy bấm không ăn, dù bộ nguồn vẫn tốt. Nên kiểm tra kết nối nào TRƯỚC?</span></p>
+      <ol class="opts"><li>The USB header</li><li>The TPM header</li><li>The SATA cable</li><li>The front panel header</li><li>The CPU fan header</li></ol>
+      <p class="why">Nút nguồn, nút reset, đèn ổ cứng của thùng máy nối vào front panel header.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">5. A user bought an AMD processor for an existing motherboard, but the CPU does not fit the socket. Which of the following is the MOST likely reason?</span>
+        <span class="vi-t">Người dùng mua CPU AMD cho bo mạch đang có, nhưng CPU không vừa socket. Lý do nhiều khả năng nhất?</span></p>
+      <ol class="opts">
+        <li>The motherboard has an Intel socket</li>
+        <li>The CPU requires thermal paste first</li>
+        <li>The BIOS has Secure Boot enabled</li>
+        <li>The memory is not running dual-channel</li><li>The CPU needs a larger hard drive</li>
+      </ol>
+      <p class="why">CPU AMD cần socket AMD, CPU Intel cần socket Intel — không lắp lẫn.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">6. A computer runs a 32-bit operating system and has 16 GB of RAM installed, but only about 4 GB is usable. Which of the following is the BEST solution?</span>
+        <span class="vi-t">Máy chạy hệ điều hành 32-bit, lắp 16 GB RAM nhưng chỉ dùng được khoảng 4 GB. Giải pháp TỐT NHẤT?</span></p>
+      <ol class="opts"><li>Enable ECC memory in the BIOS</li><li>Install a new 64-bit operating system</li><li>Move the RAM to different slots</li><li>Replace the CPU with ARM processor</li><li>Update the video card driver</li></ol>
+      <p class="why">32-bit (x86) chỉ quản lý khoảng 4 GB; cần OS 64-bit (x64).</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">7. A security policy requires that only signed, trusted bootloaders and operating systems may start on company laptops. Which BIOS/UEFI setting should be enabled?</span>
+        <span class="vi-t">Chính sách bảo mật yêu cầu chỉ bootloader và OS có chữ ký tin cậy mới được khởi động trên laptop công ty. Nên bật thiết lập BIOS/UEFI nào?</span></p>
+      <ol class="opts"><li>Boot password</li><li>USB permissions</li><li>Secure Boot</li><li>Fan control</li><li>Fast boot</li></ol>
+      <p class="why">Secure Boot (UEFI) kiểm chữ ký số của bootloader, OS và bản cập nhật BIOS.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">8. To prevent data theft, a company wants to stop employees from using USB flash drives, even if they reinstall the operating system. Which of the following should the technician configure?</span>
+        <span class="vi-t">Để chống lấy trộm dữ liệu, công ty muốn chặn nhân viên dùng USB, kể cả khi họ cài lại hệ điều hành. Kỹ thuật viên nên cấu hình gì?</span></p>
+      <ol class="opts">
+        <li>Disable Secure Boot and set a boot password</li>
+        <li>Enable virtualization support and enable the TPM chip</li>
+        <li>Change the boot order to the network first</li>
+        <li>Disable USB ports and set a BIOS password</li><li>Remove the CMOS battery and update the firmware</li>
+      </ol>
+      <p class="why">Tắt USB trong BIOS (OS không thấy cổng) + BIOS/supervisor password để nhân viên không bật lại.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">9. A drive encrypted with BitLocker is moved to a different computer and its data cannot be read. Which component on the original computer holds the decryption keys?</span>
+        <span class="vi-t">Ổ mã hoá BitLocker đem sang máy khác thì không đọc được. Linh kiện nào trên máy gốc giữ khoá giải mã?</span></p>
+      <ol class="opts"><li>TPM</li><li>HSM</li><li>NIC</li><li>GPU</li><li>RAM</li></ol>
+      <p class="why">TPM giữ khoá cho một máy. HSM quản lý khoá cho nhiều hệ thống trong trung tâm dữ liệu.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">10. A virtualization program reports that hardware virtualization is not available, although the CPU supports it. Where should the technician enable it?</span>
+        <span class="vi-t">Phần mềm ảo hoá báo không có ảo hoá phần cứng, dù CPU có hỗ trợ. Kỹ thuật viên nên bật nó ở đâu?</span></p>
+      <ol class="opts"><li>In the sound card driver</li><li>In the BIOS/UEFI setup menu</li><li>In the front panel header</li><li>In the RAID controller configuration</li><li>In the Windows Control Panel sound settings</li></ol>
+      <p class="why">Ảo hoá phần cứng (Intel VT / AMD-V) bật trong BIOS/UEFI, tuỳ CPU hỗ trợ.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">11. A technician is replacing a CPU heat sink. Which of the following should be applied between the CPU and the heat sink?</span>
+        <span class="vi-t">Kỹ thuật viên thay heat sink của CPU. Nên bôi gì giữa CPU và heat sink?</span></p>
+      <ol class="opts"><li>A large layer of glue</li><li>The previously used thermal pad</li><li>A pea-sized dab of paste</li><li>Nothing, just direct metal contact</li><li>A few drops of isopropyl alcohol</li></ol>
+      <p class="why">Keo tản nhiệt cỡ hạt đậu; miếng pad không dùng lại được.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">12. A streamer needs to bring the HDMI output of a game console into a PC for recording. Which expansion card is needed?</span>
+        <span class="vi-t">Người phát trực tiếp cần đưa tín hiệu HDMI từ máy chơi game vào PC để ghi lại. Cần card mở rộng nào?</span></p>
+      <ol class="opts"><li>Sound card</li><li>Network card</li><li>Video card</li><li>Capture card</li><li>RAID controller card</li></ol>
+      <p class="why">Capture card đưa video VÀO máy. Video card đưa hình RA màn hình.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">13. A new NVMe SSD will be installed on this motherboard without any cables. Which connector will it use?</span>
+        <span class="vi-t">Ổ SSD NVMe mới sẽ lắp lên bo mạch này mà không cần cáp. Nó dùng đầu nối nào?</span></p>
+      <ol class="opts"><li>M.2</li><li>eSATA</li><li>mSATA</li><li>Molex</li><li>24-pin ATX</li></ol>
+      <p class="why">M.2 cắm thẳng bo mạch, bắt vít, không cáp (Bài 06).</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">14. A file server needs to keep working if any single drive fails, while using as much of the drive capacity as possible with three drives. Which RAID level is BEST?</span>
+        <span class="vi-t">File server cần chạy tiếp khi hỏng bất kỳ một ổ, đồng thời tận dụng dung lượng nhiều nhất với ba ổ. RAID nào phù hợp NHẤT?</span></p>
+      <ol class="opts"><li>RAID 0</li><li>RAID 5</li><li>RAID 1</li><li>RAID 10</li><li>No RAID, three separate drives</li></ol>
+      <p class="why">RAID 5 với 3 ổ: chịu hỏng 1 ổ, dùng được (3 − 1) ổ. RAID 10 cần 4 ổ (Bài 06).</p>
+    </div>
+  </div>
+
+  <div class="callout ok">
+    <p><strong>Bạn đã thắng khi:</strong> xếp đúng các lớp tản nhiệt, làm hết ba bộ thẻ, quiz đúng ≥ 12/14, và nói được thiết lập BIOS nào dùng cho:
+    chặn USB, chặn malware lúc khởi động, chạy máy ảo.</p>
+  </div>
+
+  <div class="results-export"></div>
+
+  <h2><span class="num">9</span>Nguồn chính nên xem</h2>
+  <p>
+    Professor Messer 3.5 (~73 phút). Nếu thiếu thời gian, ưu tiên
+    <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/bios-settings-220-1201/">BIOS Settings (19:29)</a></strong>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/motherboard-expansion-slots-220-1201/">Motherboard Expansion Slots (7:14)</a>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/hsm-and-tpm-220-1201/">HSM and TPM (7:47)</a>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/cooling-220-1201/">Cooling (6:37)</a>.
+    Còn lại: Motherboard Form Factors, Connections, Compatibility, The BIOS, CPU Features, Expansion Cards.
+  </p>
+
+  <div class="ask">
+    💬 <strong>Có chỗ nào chưa rõ?</strong> Hỏi lại thầy (Claude) ngay trong cuộc trò chuyện — ví dụ: "Secure Boot khác BIOS password thế nào?",
+    "vì sao OS 32-bit chỉ dùng được 4 GB RAM?".
+  </div>
+
+  <nav class="nav-foot">
+    <a href="0006-ram-luu-tru-raid.html">← Bài 06 · RAM, ổ lưu trữ, RAID</a>
+    <a href="../reference/bo-mach-cpu.html">Bảng tra Bài 07</a>
+    <a href="0008-nguon-may-in.html">Bài 08 · Bộ nguồn, máy in →</a>
+  </nav>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+
+<script src="../assets/results.js?v=8"></script>
+<script src="../assets/quiz.js?v=7"></script>
+<script src="../assets/data-ports.js"></script>
+<script src="../assets/data-netconfig.js"></script>
+<script src="../assets/data-wireless-services.js"></script>
+<script src="../assets/data-devices-ip.js"></script>
+<script src="../assets/data-displays-cables.js"></script>
+<script src="../assets/data-ram-storage.js"></script>
+<script src="../assets/data-motherboard.js"></script>
+<script src="../assets/data-weak.js?v=34"></script>
+<script src="../assets/drill.js?v=11"></script>
+<script src="../assets/order.js?v=7"></script>
+<script src="../assets/figures.js?v=35"></script>
+<script>
+  Drill.mount(document.getElementById("warmup"), { modes: { "Review · điểm yếu + Bài 04–06": Drill.mix([
+    [WEAK_CARDS, 6], [RAM_STORAGE_DECKS, 4], [DISPLAY_CABLE_DECKS, 1], [DEVICES_IP_DECKS, 1]
+  ]) } });
+  Order.mount(document.getElementById("cpu-stack"), {
+    label: "Lớp tản nhiệt CPU (dưới → trên)",
+    prompt: "Click the layers in order, starting from the one that touches the socket.",
+    vi: "Bấm các lớp theo thứ tự, bắt đầu từ lớp nằm trên socket.",
+    items: CPU_STACK
+  });
+  Drill.mount(document.getElementById("drill"), { modes: MOTHERBOARD_DECKS });
+</script>
+<script src="../assets/data-notebook.js?v=9"></script>
+<script src="../assets/notebook.js?v=2"></script>
+<script src="../assets/data-scenes-1.js?v=1"></script>
+<script src="../assets/scene.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

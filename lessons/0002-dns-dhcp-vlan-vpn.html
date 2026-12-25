@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 02 · DNS, DHCP, VLAN, VPN — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/scene.css?v=3">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<script src="../assets/lang.js?v=2"></script>
+<style>
+  .flow { list-style: none; padding: 0; margin: 1rem 0 1.5rem; font-family: var(--sans); font-size: .9rem; }
+  .flow li { display: grid; grid-template-columns: 2.2rem 1fr; gap: .2rem .8rem; padding: .7rem 0; border-bottom: 1px solid var(--rule); }
+  .flow .k { grid-row: span 2; font-family: var(--mono); font-weight: 700; font-size: 1.4rem; color: var(--accent); line-height: 1; }
+  .flow .t { font-weight: 600; }
+  .flow .s { color: var(--ink-soft); font-size: .85rem; }
+  .flow code { font-size: .8em; }
+</style>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+
+  <p class="kicker">Bài 02 · Core 1 (220-1201) · Objective 2.4 · ~35 phút</p>
+  <h1>DNS, DHCP, VLAN, VPN: bốn thứ khiến "mạng không vào được"</h1>
+  <p class="lede">Ping 8.8.8.8 được mà không mở được google.com? Đó là DNS. Máy nhận IP 169.254.x.x? Đó là DHCP. Bài này dạy bạn hai dịch vụ mà helpdesk nghi đầu tiên.</p>
+  <div class="meta">
+    <span>Kỹ năng: đọc tình huống → chọn đúng bản ghi DNS / thiết lập DHCP / VLAN hay VPN</span>
+    <span><a href="../reference/dns-dhcp.html">Bảng tra DNS &amp; DHCP</a></span>
+    <span><a href="../reference/lo-trinh-30-ngay.html">Lộ trình</a></span>
+  </div>
+
+  <h2><span class="num">0</span>Khởi động: ôn Bài 01 (3 phút)</h2>
+  <p>8 thẻ trộn, ưu tiên những thẻ bạn đang yếu. Gõ từ trí nhớ, đừng mở lại bài cũ.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="warmup"></div>
+
+  <h2><span class="num">1</span>DNS: danh bạ của Internet</h2>
+  <p>
+    DNS <span class="en">(Domain Name System)</span> đổi tên miền thành địa chỉ IP, chạy ở cổng 53 (chủ yếu UDP).
+    Nó là một cơ sở dữ liệu phân tán theo tầng: root → tên miền cấp cao (<code>.com</code>, <code>.vn</code>) → tên miền → tên miền con.
+    Mỗi mục dữ liệu là một <strong>bản ghi</strong> <span class="en">(resource record)</span>. Đề cương yêu cầu bạn biết 5 loại:
+    <span class="side">Nguyên văn đề cương: "Explain common network configuration concepts" — CompTIA 220-1201 V15, mục 2.4.</span>
+  </p>
+  <table>
+    <thead><tr><th>Bản ghi</th><th>Trỏ từ → tới</th><th>Ví dụ</th></tr></thead>
+    <tbody>
+      <tr><td class="port">A</td><td>tên → <strong>IPv4</strong></td><td><code>www.example.com → 203.0.113.10</code></td></tr>
+      <tr><td class="port">AAAA</td><td>tên → <strong>IPv6</strong></td><td>"quad A" — IPv6 dài gấp 4 IPv4 (128 so với 32 bit)</td></tr>
+      <tr><td class="port">CNAME</td><td>tên → <strong>tên khác</strong> (bí danh)</td><td><code>shop</code>, <code>ftp</code> cùng trỏ về <code>www</code>; đổi A của <code>www</code> là tất cả đổi theo</td></tr>
+      <tr><td class="port">MX</td><td>tên miền → <strong>máy chủ mail</strong></td><td>Máy gửi tra MX, rồi tra A của máy chủ mail đó, rồi gửi qua SMTP (TCP 25)</td></tr>
+      <tr><td class="port">TXT</td><td>tên → <strong>văn bản</strong></td><td>Xác minh quyền sở hữu tên miền; chứa SPF, DKIM, DMARC</td></tr>
+    </tbody>
+  </table>
+  <p>
+    Mỗi bản ghi có <strong>TTL</strong> <span class="en">(time to live)</span>: máy tính và resolver cache bản ghi trong bấy lâu rồi mới hỏi lại.
+    Vì vậy sửa DNS xong thường phải chờ hết TTL thì mọi người mới thấy thay đổi.
+    Tra cứu bằng <code>nslookup</code> trên Windows, <code>dig</code> trên Linux/macOS.
+    <span class="side">Messer: DNS sai có thể làm cả hệ thống "biến mất", nên luôn có bản sao lưu và cách hoàn tác. <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/dns-configuration-220-1201/">DNS Configuration – 220-1201</a></span>
+  </p>
+
+  <h3>Bộ ba chống thư giả mạo — cả ba đều nằm trong bản ghi TXT</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">SPF</td><td><strong>Ai được gửi?</strong> Danh sách máy chủ được phép gửi mail thay tên miền. Máy nhận kiểm tra máy chủ gửi có trong danh sách không.</td></tr>
+      <tr><td class="port">DKIM</td><td><strong>Thư có chữ ký thật không?</strong> Máy gửi ký thư bằng private key; public key đặt trong DNS để máy nhận kiểm chữ ký.</td></tr>
+      <tr><td class="port">DMARC</td><td><strong>Trượt thì làm gì?</strong> Chính sách cho thư không qua kiểm tra: chấp nhận, đưa vào spam/quarantine, hay từ chối, kèm địa chỉ nhận báo cáo.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <p><strong>Mẹo phân biệt:</strong> SPF kiểm <em>máy chủ</em>, DKIM kiểm <em>chữ ký</em>, DMARC là <em>chính sách + báo cáo</em>.
+    Thấy chữ "public key / signature" → DKIM. Thấy "quarantine / reject / report" → DMARC.</p>
+  </div>
+
+  <h2><span class="num">2</span>DHCP: tự động cấp IP qua 4 bước DORA</h2>
+  <div class="scene wide" data-scene="dhcp"></div>
+  <p>
+    DHCP chạy trên UDP — server cổng 67, client cổng 68 (bạn đã thuộc ở Bài 01). Client chưa có IP nên phải <em>broadcast</em> để tìm server:
+  </p>
+  <ol class="flow">
+    <li><span class="k">D</span><span class="t">Discover · client → mọi máy</span><span class="s">Từ <code>0.0.0.0:68</code> tới <code>255.255.255.255:67</code>: "Có DHCP server nào không?"</span></li>
+    <li><span class="k">O</span><span class="t">Offer · server → client</span><span class="s">Server đề nghị một địa chỉ. Nhiều server thì client có thể nhận nhiều offer.</span></li>
+    <li><span class="k">R</span><span class="t">Request · client → mọi máy</span><span class="s">Client chọn một offer và broadcast yêu cầu nhận địa chỉ đó.</span></li>
+    <li><span class="k">A</span><span class="t">Acknowledge · server → client</span><span class="s">Server xác nhận; địa chỉ được khoá cho client trong suốt thời hạn lease.</span></li>
+  </ol>
+  <p class="side" style="float:none;width:auto;margin:0 0 1rem">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/dhcp-220-1201/">DHCP – 220-1201 (2.4)</a>.</p>
+
+  <p>Bốn thuật ngữ cấu hình trên server mà đề cương nêu tên:</p>
+  <table>
+    <tbody>
+      <tr><td class="port">Scope</td><td>Toàn bộ cấu hình cho một mạng: dải địa chỉ (pool), subnet mask, default gateway, DNS server, thời hạn lease và các tuỳ chọn khác.</td></tr>
+      <tr><td class="port">Exclusion</td><td>Địa chỉ bị <strong>loại khỏi pool</strong>, không bao giờ được cấp — dành cho thiết bị đặt IP tĩnh như router, switch.</td></tr>
+      <tr><td class="port">Reservation</td><td>Gắn <strong>MAC address → IP cố định</strong>: thiết bị luôn nhận cùng một IP qua DHCP (còn gọi là static DHCP). Hợp cho máy in, máy chủ.</td></tr>
+      <tr><td class="port">Lease</td><td>Thời hạn client được dùng địa chỉ; trong thời gian đó server không cấp nó cho máy khác.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <p><strong>Bẫy hay gặp:</strong> Exclusion và Reservation đều "giữ" một địa chỉ. Khác nhau ở chỗ <em>ai dùng nó</em>:
+    exclusion = DHCP <em>không</em> cấp (thiết bị tự đặt tĩnh); reservation = DHCP <em>luôn</em> cấp cho đúng một MAC.</p>
+  </div>
+
+  <h2><span class="num">3</span>VLAN và VPN: hai chữ "V" dễ lẫn</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">VLAN</td><td>Chia <strong>một switch vật lý</strong> thành nhiều mạng logic. Mỗi VLAN là một broadcast domain riêng, nên broadcast của phòng kế toán không lan sang mạng khách. Muốn hai VLAN nói chuyện được với nhau phải qua <strong>router</strong> (hoặc định tuyến trong switch).</td></tr>
+      <tr><td class="port">VPN</td><td><strong>Mã hoá</strong> dữ liệu đi qua mạng không tin cậy (Internet). Ở biên mạng công ty có một <strong>VPN concentrator</strong> (thường nằm trong firewall) để mã hoá/giải mã.
+        <br><em>Client-to-site</em>: một nhân viên làm việc từ xa nối vào công ty. <em>Site-to-site</em>: firewall chi nhánh nối cố định với firewall trụ sở.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/vlans-and-vpns-220-1201/">VLANs and VPNs – 220-1201 (2.4)</a>.</p>
+
+  <h2><span class="num">4</span>Luyện nhớ: gõ ra, đừng nhìn</h2>
+  <p>Ba bộ thẻ: DNS, DHCP, VLAN · VPN. Làm hết cả ba; thẻ sai sẽ quay lại.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="drill"></div>
+
+  <h2><span class="num">5</span>Tình huống kiểu đề thi</h2>
+  <p>Có một câu trộn kiến thức Bài 01 — đề thi thật cũng trộn như vậy.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget quiz">
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">1. A company is moving its website to a new server that has only an IPv6 address. Which of the following DNS records must be created so clients can reach the site?</span>
+        <span class="vi-t">Công ty chuyển website sang máy chủ mới chỉ có địa chỉ IPv6. Phải tạo bản ghi DNS nào để người dùng truy cập được?</span></p>
+      <ol class="opts"><li>AAAA</li><li>A</li><li>MX</li><li>TXT</li><li>CNAME</li></ol>
+      <p class="why">AAAA trỏ tên tới IPv6. A chỉ dành cho IPv4.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">2. An administrator wants shop.example.com to always resolve to the same server as www.example.com, so that updating the A record for www automatically applies to both names. Which of the following record types should be used for shop?</span>
+        <span class="vi-t">Quản trị viên muốn shop.example.com luôn trỏ về cùng máy chủ với www.example.com, để chỉ cần sửa bản ghi A của www là cả hai cùng đổi. Nên dùng loại bản ghi nào cho shop?</span></p>
+      <ol class="opts"><li>CNAME</li><li>AAAA</li><li>MX</li><li>TXT</li><li>DKIM</li></ol>
+      <p class="why">CNAME là bí danh trỏ tên → tên. Đổi đích (www) là mọi bí danh đổi theo.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">3. Recipients are rejecting a company's outbound email as possible spoofing. The administrator needs to publish the list of mail servers that are authorized to send email for the domain. Which of the following should be configured?</span>
+        <span class="vi-t">Thư gửi ra của công ty bị bên nhận từ chối vì nghi giả mạo. Quản trị viên cần công bố danh sách máy chủ được phép gửi mail cho tên miền. Nên cấu hình gì?</span></p>
+      <ol class="opts"><li>DKIM</li><li>DMARC</li><li>SPF</li><li>CNAME</li><li>TTL</li></ol>
+      <p class="why">SPF = danh sách máy chủ được phép gửi. DKIM là chữ ký, DMARC là chính sách khi kiểm tra thất bại.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">4. Which of the following allows a receiving mail server to verify the digital signature on a message by using a public key published in DNS?</span>
+        <span class="vi-t">Cơ chế nào cho phép máy chủ nhận kiểm tra chữ ký số trên thư bằng public key công bố trong DNS?</span></p>
+      <ol class="opts"><li>SPF</li><li>DKIM</li><li>DMARC</li><li>MX</li><li>TTL</li></ol>
+      <p class="why">DKIM: máy gửi ký bằng private key, máy nhận kiểm bằng public key trong bản ghi TXT.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">5. A domain owner wants receiving servers to quarantine messages that fail authentication checks and to send reports about those messages. Which of the following should be configured?</span>
+        <span class="vi-t">Chủ tên miền muốn máy chủ nhận đưa vào quarantine các thư không qua kiểm tra xác thực và gửi báo cáo về các thư đó. Nên cấu hình gì?</span></p>
+      <ol class="opts"><li>SPF</li><li>DKIM</li><li>TTL</li><li>DMARC</li><li>CNAME</li></ol>
+      <p class="why">DMARC = chính sách (accept / quarantine / reject) + địa chỉ nhận báo cáo.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">6. A network printer must always receive the same IP address from the DHCP server. Which of the following should the technician configure?</span>
+        <span class="vi-t">Máy in mạng phải luôn nhận cùng một IP từ DHCP server. Kỹ thuật viên nên cấu hình gì?</span></p>
+      <ol class="opts"><li>Reservation</li><li>Exclusion</li><li>Scope</li><li>Lease</li><li>TTL</li></ol>
+      <p class="why">Reservation gắn MAC của máy in với một IP cố định — vẫn nhận qua DHCP.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">7. A technician manually assigned 192.168.1.10 to a router on a network that also uses DHCP. Which of the following prevents the DHCP server from assigning that address to a client?</span>
+        <span class="vi-t">Kỹ thuật viên đặt tay IP 192.168.1.10 cho router trên mạng có dùng DHCP. Thiết lập nào ngăn DHCP server cấp địa chỉ đó cho máy khác?</span></p>
+      <ol class="opts"><li>Reservation</li><li>Exclusion</li><li>Scope</li><li>Lease</li><li>TTL</li></ol>
+      <p class="why">Exclusion loại địa chỉ khỏi pool. Router đặt tĩnh nên không cần reservation.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">8. Which of the following is the correct order of messages when a client obtains an IP address from a DHCP server?</span>
+        <span class="vi-t">Thứ tự đúng của các thông điệp khi client xin IP từ DHCP server là gì?</span></p>
+      <ol class="opts">
+        <li>Discover, Offer, Request, Acknowledge</li>
+        <li>Request, Offer, Discover, Acknowledge</li>
+        <li>Discover, Request, Offer, Acknowledge</li>
+        <li>Offer, Discover, Request, Acknowledge</li><li>Acknowledge, Request, Offer, Discover</li>
+      </ol>
+      <p class="why">DORA: Discover → Offer → Request → Acknowledge.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">9. A company wants to keep accounting computers and guest devices on the same physical switch but prevent broadcasts from one group from reaching the other. Which of the following should be configured?</span>
+        <span class="vi-t">Công ty muốn máy kế toán và thiết bị của khách dùng chung một switch vật lý nhưng broadcast của nhóm này không lan sang nhóm kia. Nên cấu hình gì?</span></p>
+      <ol class="opts"><li>VPN</li><li>DNS</li><li>VLAN</li><li>DHCP</li><li>TTL</li></ol>
+      <p class="why">VLAN tách một switch thành nhiều broadcast domain.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">10. An employee working from home needs encrypted access to file servers on the corporate network. Which of the following should be implemented?</span>
+        <span class="vi-t">Nhân viên làm việc tại nhà cần truy cập có mã hoá tới file server trong mạng công ty. Nên triển khai gì?</span></p>
+      <ol class="opts"><li>VLAN</li><li>VPN</li><li>DHCP</li><li>CNAME</li><li>DMARC</li></ol>
+      <p class="why">Client-to-site VPN: mã hoá từ laptop tới VPN concentrator ở biên mạng công ty.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">11. A sending mail server has looked up the MX record and the A record of the destination mail server. Which of the following ports will it connect to in order to deliver the message?</span>
+        <span class="vi-t">Máy chủ gửi đã tra bản ghi MX và bản ghi A của máy chủ mail đích. Nó sẽ kết nối tới cổng nào để chuyển thư?</span></p>
+      <ol class="opts"><li>TCP 25</li><li>TCP 53</li><li>TCP 80</li><li>TCP 22</li><li>TCP 443</li></ol>
+      <p class="why">Chuyển thư giữa các mail server dùng SMTP, TCP 25 (Bài 01). DNS đã xong việc ở bước tra MX.</p>
+    </div>
+  </div>
+
+  <div class="callout ok">
+    <p><strong>Bạn đã thắng khi:</strong> làm cả ba bộ thẻ không dùng "Don't know", quiz đúng ≥ 9/11, và giải thích được bằng lời
+    sự khác nhau giữa <em>exclusion</em> và <em>reservation</em>, giữa <em>SPF</em>, <em>DKIM</em> và <em>DMARC</em>.</p>
+  </div>
+
+  <h2><span class="num">6</span>Nguồn chính nên xem</h2>
+  <p>
+    Professor Messer, objective 2.4:
+    <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/dns-configuration-220-1201/">DNS Configuration (18:18)</a></strong>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/dhcp-220-1201/">DHCP (10:46)</a>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/vlans-and-vpns-220-1201/">VLANs and VPNs (7:32)</a>.
+    Mục 2.2 và 2.3 (Wireless Network Technologies, Network Services) là nội dung <a href="0003-wifi-va-dich-vu-mang.html">Bài 03</a>.
+  </p>
+
+  <div class="ask">
+    💬 <strong>Có chỗ nào chưa rõ?</strong> Hỏi lại thầy (Claude) ngay trong cuộc trò chuyện — ví dụ: "vì sao CNAME không trỏ thẳng tới IP?",
+    "DHCP qua nhiều subnet thì sao?".
+  </div>
+
+  <nav class="nav-foot">
+    <a href="0001-cong-va-giao-thuc.html">← Bài 01 · Cổng &amp; giao thức</a>
+    <a href="../reference/dns-dhcp.html">Bảng tra DNS &amp; DHCP</a>
+    <a href="0003-wifi-va-dich-vu-mang.html">Bài 03 · Wi-Fi &amp; dịch vụ mạng →</a>
+  </nav>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+
+<script src="../assets/results.js?v=8"></script>
+<script src="../assets/quiz.js?v=7"></script>
+<script src="../assets/data-ports.js"></script>
+<script src="../assets/data-netconfig.js"></script>
+<script src="../assets/drill.js?v=11"></script>
+<script>
+  // Warm-up: 8 cards interleaved across all three port modes from Lesson 01.
+  Drill.mount(document.getElementById("warmup"), { modes: { "Review · Bài 01 (mixed)": Drill.mix([[PORT_DECKS, 8]]) } });
+  Drill.mount(document.getElementById("drill"), { modes: NETCONFIG_DECKS });
+</script>
+<script src="../assets/data-notebook.js?v=9"></script>
+<script src="../assets/notebook.js?v=2"></script>
+<script src="../assets/data-scenes-1.js?v=1"></script>
+<script src="../assets/scene.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

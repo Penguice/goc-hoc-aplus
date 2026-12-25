@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng tra mạng trên Windows và macOS — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+  <p class="kicker">Tra cứu · Core 2 Objectives 1.7 – 1.8</p>
+  <h1>Mạng trên Windows · macOS</h1>
+  <p class="lede">Học ở <a href="../lessons/0014-mang-windows-macos.html">Bài 14</a>. Trước đó: <a href="cong-cu-windows-dong-lenh.html">Bài 13</a>.</p>
+
+  <h2>Mạng trên Windows (1.7)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Workgroup</td><td>Ngang hàng, mỗi máy tự giữ tài khoản · nhà, văn phòng rất nhỏ</td></tr>
+      <tr><td class="port">Domain</td><td>Tài khoản tập trung (Active Directory), Group Policy · cần Pro trở lên</td></tr>
+      <tr><td class="port">Mapped drive</td><td>This PC → Map network drive → Reconnect at sign-in · net use</td></tr>
+      <tr><td class="port">Network path</td><td>UNC: \\server\share</td></tr>
+      <tr><td class="port">Dynamic · static</td><td>DHCP cho máy trạm · IP tĩnh (hoặc reservation) cho máy in, server</td></tr>
+      <tr><td class="port">Sai gateway · sai DNS</td><td>Không ra khỏi subnet · ra bằng IP được nhưng không vào web bằng tên</td></tr>
+      <tr><td class="port">VPN · WWAN</td><td>Đường hầm mã hoá về công ty · Internet qua SIM/eSIM</td></tr>
+      <tr><td class="port">Proxy</td><td>Settings → Network &amp; Internet → Proxy · script tự động hoặc địa chỉ:cổng</td></tr>
+      <tr><td class="port">Public · Private</td><td>Mạng lạ: ẩn máy · mạng tin cậy: network discovery bật</td></tr>
+      <tr><td class="port">Metered</td><td>Hạn chế tải nền trên hotspot, WWAN</td></tr>
+      <tr><td class="port">Firewall</td><td>Allow an app · wf.msc: quy tắc inbound/outbound theo cổng, theo loại mạng</td></tr>
+    </tbody>
+  </table>
+
+  <h2>macOS (1.8)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">.dmg · .pkg · .app</td><td>Ảnh đĩa, kéo vào Applications · trình cài nhiều bước · chính ứng dụng</td></tr>
+      <tr><td class="port">Gỡ ứng dụng</td><td>Kéo .app vào Trash</td></tr>
+      <tr><td class="port">Thư mục</td><td>/Applications · /Users (home) · /Library (chung) · /System (hệ điều hành) · /Users/(tên)/Library (riêng, ẩn)</td></tr>
+      <tr><td class="port">Apple ID</td><td>App Store, iCloud · máy công ty: MDM chặn Apple ID cá nhân, iCloud Drive</td></tr>
+      <tr><td class="port">Thực hành tốt</td><td>Time Machine · antivirus theo yêu cầu công ty · Software Update · RSR (vá bảo mật nhanh)</td></tr>
+      <tr><td class="port">System Settings</td><td>Tên cũ System Preferences · Displays, Network, Printers &amp; Scanners, Privacy, Accessibility, Time Machine</td></tr>
+      <tr><td class="port">Finder · Dock</td><td>≈ File Explorer · ≈ taskbar</td></tr>
+      <tr><td class="port">Spotlight</td><td>Command + Space, tìm mọi thứ</td></tr>
+      <tr><td class="port">Mission Control</td><td>Mọi cửa sổ, các desktop (Spaces)</td></tr>
+      <tr><td class="port">Keychain</td><td>Mật khẩu, chứng chỉ, khoá Wi-Fi</td></tr>
+      <tr><td class="port">iCloud</td><td>iCloud Drive, iMessage, FaceTime</td></tr>
+      <tr><td class="port">Continuity</td><td>Handoff, copy dán giữa thiết bị, AirDrop</td></tr>
+      <tr><td class="port">Disk Utility</td><td>First Aid, xoá, chia phân vùng</td></tr>
+      <tr><td class="port">FileVault</td><td>Mã hoá ổ khởi động ≈ BitLocker</td></tr>
+      <tr><td class="port">Terminal · Force Quit</td><td>Dòng lệnh zsh · Command + Option + Esc</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:2rem 0 0">Nguồn: CompTIA 220-1202 V15 Exam Objectives (1.7–1.8); tài liệu hỗ trợ của Microsoft và Apple; Professor Messer 220-1202 videos 1.7–1.8.</p>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

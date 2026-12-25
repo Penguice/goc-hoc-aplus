@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 05 · Màn hình, cáp và đầu nối — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/scene.css?v=3">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<script src="../assets/lang.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+
+  <p class="kicker">Bài 05 · Core 1 (220-1201) · Objectives 3.1 &amp; 3.2 · ~45 phút</p>
+  <h1>Màn hình, cáp và đầu nối: nhìn là gọi đúng tên</h1>
+  <p class="lede">Đề A+ thích đưa một tấm hình đầu cắm hoặc một dòng thông số rồi hỏi "đây là gì, dùng vào đâu". Bài này là bộ từ vựng phần cứng bạn sẽ dùng suốt domain Hardware (25%).</p>
+  <div class="meta">
+    <span>Kỹ năng: chọn đúng loại màn hình/cáp theo nhu cầu; nhận ra đầu nối qua mô tả</span>
+    <span><a href="../reference/man-hinh-cap.html">Bảng tra Bài 05</a></span>
+    <span><a href="../reference/lo-trinh-30-ngay.html">Lộ trình</a></span>
+  </div>
+
+  <h2><span class="num">0</span>Khởi động: ôn Bài 01–04 (5 phút)</h2>
+  <p>12 thẻ trộn, ưu tiên những thẻ bạn đang yếu. Gõ từ trí nhớ, đừng mở lại bài cũ.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="warmup"></div>
+
+  <h2><span class="num">1</span>Màn hình (3.1)</h2>
+  <h3>Loại màn hình</h3>
+  <p>
+    LCD cho ánh sáng từ <strong>đèn nền</strong> đi qua tinh thể lỏng và bộ lọc màu: nhẹ, ít điện, rẻ, nhưng khó đạt màu đen thật.
+    Đèn nền đời cũ là đèn huỳnh quang, nay hầu hết là LED. Ba kiểu tấm nền LCD:
+    <span class="side">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/display-types-220-1201/">Display Types – 220-1201 (3.1)</a>.</span>
+  </p>
+  <table class="free">
+    <thead><tr><th>Tấm nền</th><th>Mạnh</th><th>Yếu</th></tr></thead>
+    <tbody>
+      <tr><td class="port">TN</td><td><strong>Phản hồi nhanh nhất</strong>, rẻ nhất — game</td><td>Màu lệch khi nhìn xiên</td></tr>
+      <tr><td class="port">IPS</td><td><strong>Màu đẹp nhất</strong> — chỉnh ảnh, dựng video</td><td>Đắt hơn TN</td></tr>
+      <tr><td class="port">VA</td><td>Màu tốt, nằm giữa TN và IPS</td><td>Phản hồi chậm hơn TN</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <tbody>
+      <tr><td class="port">OLED</td><td><strong>Không có đèn nền</strong>: chất hữu cơ tự phát sáng → mỏng, nhẹ, màu tốt nhất. Điện thoại, đồng hồ, tablet.</td></tr>
+      <tr><td class="port">Mini-LED</td><td>Đèn nền LCD gồm rất nhiều LED nhỏ, tắt theo vùng → đen sâu hơn, gần OLED với giá LCD.</td></tr>
+      <tr><td class="port">Digitizer</td><td>Lớp cảm ứng: đổi cú chạm (ngón tay, bút) thành toạ độ.</td></tr>
+      <tr><td class="port">Inverter</td><td>Đổi <strong>DC → AC</strong> cho đèn nền <em>huỳnh quang</em> (LED không cần). Trên laptop thường nằm trong viền màn hình.</td></tr>
+    </tbody>
+  </table>
+  <p>Cấu tạo một màn hình LCD, từ sau ra trước — OLED thì không có lớp đèn nền:</p>
+  <div class="fig-row">
+    <div class="fig" data-fig="lcd" data-caption="Các lớp của LCD"></div>
+  </div>
+
+  <div class="callout">
+    <p><strong>Chẩn đoán kinh điển:</strong> màn hình laptop vẫn có hình nhưng <em>rất mờ</em> (soi đèn pin mới thấy) → hỏng <strong>đèn nền</strong>,
+    hoặc <strong>inverter</strong> nếu là đèn huỳnh quang.</p>
+  </div>
+
+  <h3>Thông số</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">Resolution</td><td>Số pixel ngang × dọc. HD 1080p = <code>1920×1080</code>; 4K UHD = <code>3840×2160</code>. Tỉ lệ khung phổ biến 16:9.</td></tr>
+      <tr><td class="port">Pixel density</td><td><strong>PPI</strong> = pixel ngang ÷ chiều ngang (inch). Cùng 4K: màn 27" ≈ 160 PPI, TV 65" ≈ 67 PPI → màn nhỏ nét hơn.</td></tr>
+      <tr><td class="port">Refresh rate</td><td><strong>Hz</strong> = số lần vẽ lại mỗi giây. Phim 24 FPS, TV/video 30, thể thao và game 60+. Màn hình, card đồ hoạ <em>và</em> cáp đều phải hỗ trợ.</td></tr>
+      <tr><td class="port">Color gamut</td><td>Dải màu tái tạo được: sRGB, Adobe RGB, DCI-P3, Rec 709. Web/email: ~95% sRGB đủ; đồ hoạ cần dải rộng hơn.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/display-attributes-220-1201/">Display Attributes – 220-1201 (3.1)</a>.</p>
+
+  <h2><span class="num">2</span>Cáp mạng (3.2)</h2>
+  <div class="scene wide" data-scene="cable"></div>
+  <table class="free">
+    <thead><tr><th>Loại</th><th>Tốc độ</th><th>Khoảng cách</th></tr></thead>
+    <tbody>
+      <tr><td class="port">Cat 5e</td><td>1 Gbps (1000BASE-T)</td><td>100 m</td></tr>
+      <tr><td class="port">Cat 6</td><td>10 Gbps (10GBASE-T)</td><td>UTP <strong>55 m</strong> · có bọc 100 m</td></tr>
+      <tr><td class="port">Cat 6A</td><td>10 Gbps</td><td>100 m</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <tbody>
+      <tr><td class="port">UTP / STP</td><td>Không bọc / có lớp chống nhiễu quanh cả cáp, từng đôi, hoặc cả hai (ví dụ S/FTP, F/UTP).</td></tr>
+      <tr><td class="port">Direct burial</td><td>STP chống nước để <strong>chôn dưới đất</strong>, có dây drain nối đất.</td></tr>
+      <tr><td class="port">Plenum-rated</td><td>Vỏ chống cháy, ít khói độc, bắt buộc trong <strong>khoảng trần dùng để hồi gió</strong> (plenum), nơi khói có thể lan khắp toà nhà.</td></tr>
+      <tr><td class="port">Coaxial</td><td>Lõi đồng giữa + lớp chống nhiễu; dùng cho truyền hình cáp, cable modem (đầu F-type).</td></tr>
+      <tr><td class="port">Single-mode</td><td>Cáp quang lõi hẹp, nguồn <strong>laser</strong>, đi <strong>rất xa</strong> (hàng km).</td></tr>
+      <tr><td class="port">Multimode</td><td>Lõi rộng, nguồn <strong>LED</strong>, rẻ hơn, đi <strong>gần</strong> (~2 km, trong toà nhà).</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/network-cables-220-1201/">Network Cables</a>, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/optical-fiber-220-1201/">Optical Fiber</a> – 220-1201 (3.2).</p>
+
+  <h3>T568A và T568B</h3>
+  <p>
+    <strong>T568B</strong> phổ biến nhất ở Mỹ. Thứ tự chân 1 → 8:
+    <code>trắng-cam · cam · trắng-lá · lam · trắng-lam · lá · trắng-nâu · nâu</code>.
+    <strong>T568A</strong> chỉ đổi chỗ cặp <em>cam</em> và cặp <em>lá</em> (chân 1, 2, 3, 6); cặp lam (4, 5) và nâu (7, 8) giữ nguyên.
+    Một mạng chỉ dùng một chuẩn — đừng bấm một đầu A, một đầu B.
+    <span class="side">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/568a-and-568b-colors-220-1201/">568A and 568B Colors – 220-1201 (3.2)</a>.</span>
+  </p>
+  <div class="fig-row">
+    <div class="fig" data-fig="t568b" data-caption="T568B · nhìn vào đầu cắm, lẫy quay xuống, chân 1 bên trái"></div>
+  </div>
+
+  <p>Thử ngay: bấm 8 sợi dây theo đúng thứ tự T568B, chân 1 trước. Câu kéo-thả kiểu này có thể gặp ở phần performance-based.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget order" id="t568b"></div>
+
+  <h2><span class="num">3</span>Cáp ngoại vi, video, ổ đĩa (3.2)</h2>
+  <table class="free">
+    <thead><tr><th>Cáp</th><th>Điểm nhận diện</th><th>Con số</th></tr></thead>
+    <tbody>
+      <tr><td class="port">USB 2.0</td><td>Phổ biến, đời cũ</td><td>480 Mbps · ~5 m</td></tr>
+      <tr><td class="port">USB 3.0</td><td>"SuperSpeed"</td><td>5 Gbps · ~3 m (3.1: 10 · 3.2: 20 Gbps)</td></tr>
+      <tr><td class="port">Thunderbolt</td><td>TB 1–2: Mini DisplayPort · TB 3–4: <strong>USB-C</strong></td><td>TB 3/4: 40 Gbps</td></tr>
+      <tr><td class="port">Serial</td><td>DB-9, chuẩn RS-232 — cổng console switch/router</td><td></td></tr>
+      <tr><td class="port">VGA</td><td><strong>Analog</strong>, 15 chân, thường màu xanh</td><td>Vài mét</td></tr>
+      <tr><td class="port">DVI</td><td>Chỉ hình. DVI-A analog · DVI-D số · <strong>DVI-I cả hai</strong></td><td></td></tr>
+      <tr><td class="port">HDMI</td><td>Hình + tiếng số; đầu vát <strong>hai góc dưới</strong></td><td>~20 m</td></tr>
+      <tr><td class="port">DisplayPort</td><td>Hình + tiếng theo gói; có <strong>lẫy</strong>, vát <strong>một góc</strong></td><td></td></tr>
+      <tr><td class="port">USB-C</td><td>Chỉ là <em>đầu cắm</em>; có thể mang USB, Thunderbolt, DisplayPort, HDMI</td><td></td></tr>
+      <tr><td class="port">SATA</td><td>Ổ đĩa trong</td><td>1.5 / 3 / 6 / 16 Gb/s (1.0 / 2.0 / 3.0 / 3.2)</td></tr>
+      <tr><td class="port">eSATA</td><td>SATA ra ngoài, cùng tốc độ</td><td>~2 m</td></tr>
+    </tbody>
+  </table>
+  <p>Mặt đầu cắm — đề hay hỏi bằng hình dạng:</p>
+  <div class="fig-row">
+    <div class="fig" data-fig="hdmi" data-caption="HDMI · vát HAI góc dưới"></div>
+    <div class="fig" data-fig="displayport" data-caption="DisplayPort · vát MỘT góc, có lẫy"></div>
+    <div class="fig" data-fig="vga" data-caption="VGA · D-sub 15 chân, 3 hàng, analog"></div>
+    <div class="fig" data-fig="dvi" data-caption="DVI-I · lưới chân số + lưỡi dẹt có 4 chân analog"></div>
+    <div class="fig" data-fig="usbc" data-caption="USB-C · tròn hai đầu, cắm hai chiều"></div>
+    <div class="fig" data-fig="usba" data-caption="USB Type-A · chữ nhật, một chiều"></div>
+  </div>
+
+  <p>Khi cổng và cáp không khớp, dùng <strong>adapter</strong> (ví dụ DisplayPort → HDMI/DVI dạng thụ động).</p>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/peripheral-cables-220-1201/">Peripheral Cables</a>, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/video-cables-220-1201/">Video Cables</a>, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/storage-cables-220-1201/">Storage Cables</a> – 220-1201 (3.2).</p>
+
+  <h2><span class="num">4</span>Đầu nối (3.2)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">RJ11</td><td>6P2C, nhỏ — điện thoại analog, DSL.</td></tr>
+      <tr><td class="port">RJ45</td><td>8P8C, to hơn — Ethernet (dễ nhầm với RJ11).</td></tr>
+      <tr><td class="port">F-type</td><td>Đồng trục có <strong>ren</strong> — truyền hình cáp, cable modem.</td></tr>
+      <tr><td class="port">ST</td><td>Cáp quang, <strong>to nhất</strong>, khoá <strong>bayonet</strong>: đẩy rồi xoay. Nhớ: <em>S</em>tick-and-<em>T</em>wist.</td></tr>
+      <tr><td class="port">SC</td><td>Cáp quang <strong>vuông</strong>, cỡ vừa, đẩy vào là khoá. Nhớ: <em>S</em>quare <em>C</em>onnector.</td></tr>
+      <tr><td class="port">LC</td><td>Cáp quang <strong>nhỏ nhất</strong>, lẫy kẹp phía trên. Nhớ: <em>L</em>ittle <em>C</em>onnector.</td></tr>
+      <tr><td class="port">Punchdown</td><td>Khối đấu dây xoắn đôi trong hệ thống lớn (dùng punchdown tool — Bài 04).</td></tr>
+      <tr><td class="port">Micro/Mini USB</td><td>Đầu nhỏ cho thiết bị di động đời cũ.</td></tr>
+      <tr><td class="port">USB-C</td><td>Cắm chiều nào cũng được, thay thế các đầu USB cũ.</td></tr>
+      <tr><td class="port">Lightning</td><td>Độc quyền <strong>Apple</strong>, cắm hai chiều.</td></tr>
+      <tr><td class="port">Molex</td><td>4 chân, cấp <strong>12 V và 5 V</strong> cho quạt, ổ đĩa bên trong máy.</td></tr>
+      <tr><td class="port">DB9</td><td>9 chân, nối tiếp RS-232 — cổng console thiết bị mạng.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/copper-connectors-220-1201/">Copper Connectors</a>, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/fiber-connectors-220-1201/">Fiber Connectors</a> – 220-1201 (3.2). Câu "nhớ" là mẹo riêng của bài này, không phải tên chính thức.</p>
+
+  <div class="fig-row">
+    <div class="fig" data-fig="rj45" data-caption="RJ45 · 8 tiếp điểm (8P8C), rộng hơn"></div>
+    <div class="fig" data-fig="rj11" data-caption="RJ11 · 6 vị trí, 2 tiếp điểm (6P2C), hẹp hơn"></div>
+    <div class="fig" data-fig="db9" data-caption="DB-9 · 9 chân (5 + 4), RS-232"></div>
+    <div class="fig" data-fig="ftype" data-caption="F-type · đai ốc có ren, lõi đồng ở giữa"></div>
+    <div class="fig" data-fig="st" data-caption="ST · ống tròn, đẩy rồi XOAY (to nhất)"></div>
+    <div class="fig" data-fig="sc" data-caption="SC · thân vuông, đẩy vào là khoá"></div>
+    <div class="fig" data-fig="lc" data-caption="LC · nhỏ nhất, lẫy kẹp phía trên"></div>
+  </div>
+  <p>Và ảnh thật:</p>
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/rj45-plug.jpg"><img src="../assets/img/rj45-plug.jpg" alt="Đầu RJ45 (8P8C) — 8 tiếp điểm — Ethernet." loading="lazy"></a><figcaption><strong>Đầu RJ45 (8P8C)</strong>8 tiếp điểm — Ethernet.<span class="credit">Ảnh: CyberXRef · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:8P8C_modular_plug.JPG">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo contain"><a href="../assets/img/fiber-st-sc.jpg"><img src="../assets/img/fiber-st-sc.jpg" alt="ST (trái) và SC (phải) — ST: ống kim loại tròn, khoá bayonet đẩy rồi xoay · SC: vuông, nhựa." loading="lazy"></a><figcaption><strong>ST (trái) và SC (phải)</strong>ST: ống kim loại tròn, khoá bayonet đẩy rồi xoay · SC: vuông, nhựa.<span class="credit">Ảnh: Poil 23:10, 26 Apr 2005 (UTC) · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:St-sc-fiber-connectors.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/fiber-lc.jpg"><img src="../assets/img/fiber-lc.jpg" alt="Đầu LC — Nhỏ nhất, giữ bằng lẫy kẹp phía trên." loading="lazy"></a><figcaption><strong>Đầu LC</strong>Nhỏ nhất, giữ bằng lẫy kẹp phía trên.<span class="credit">Ảnh: Adamantios · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:LC-optical-fiber-connector-hdr-0a.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/fiber-sc.jpg"><img src="../assets/img/fiber-sc.jpg" alt="Đầu SC — Thân vuông, đẩy vào là khoá." loading="lazy"></a><figcaption><strong>Đầu SC</strong>Thân vuông, đẩy vào là khoá.<span class="credit">Ảnh: Adamantios · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:SC-optical-fiber-connector-hdr-0a.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/f-connector.jpg"><img src="../assets/img/f-connector.jpg" alt="Đầu F-type — Đồng trục có ren — truyền hình cáp, cable modem." loading="lazy"></a><figcaption><strong>Đầu F-type</strong>Đồng trục có ren — truyền hình cáp, cable modem.<span class="credit">Ảnh: Andux at English Wikipedia · Public domain · <a href="https://commons.wikimedia.org/wiki/File:F_Connector.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/molex.jpg"><img src="../assets/img/molex.jpg" alt="Molex 4 chân — Vỏ nhựa trắng 4 lỗ và các chân kim loại; cấp 12 V + 5 V cho quạt, ổ đĩa." loading="lazy"></a><figcaption><strong>Molex 4 chân</strong>Vỏ nhựa trắng 4 lỗ và các chân kim loại; cấp 12 V + 5 V cho quạt, ổ đĩa.<span class="credit">Ảnh: Inaxeon · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Molexddpcsfamily.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/serial-db9.jpg"><img src="../assets/img/serial-db9.jpg" alt="Cáp serial DB-9 — Đầu D 9 chân (5 + 4), chuẩn RS-232 — cổng console." loading="lazy"></a><figcaption><strong>Cáp serial DB-9</strong>Đầu D 9 chân (5 + 4), chuẩn RS-232 — cổng console.<span class="credit">Ảnh: David Marsh · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Serial_Cable.jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+
+  <h2><span class="num">5</span>Luyện nhớ: gõ ra, đừng nhìn</h2>
+  <p>Bốn bộ thẻ. Nhiều con số — đừng cố thuộc hết trong một lần; thẻ sai sẽ quay lại, và mai phần khởi động sẽ hỏi lại.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="drill"></div>
+
+  <h2><span class="num">6</span>Tình huống kiểu đề thi</h2>
+  <p>Hai câu cuối trộn kiến thức Bài 04.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget quiz">
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">1. A graphic designer needs a monitor with the most accurate color reproduction for photo editing. Which LCD panel type is the BEST choice?</span>
+        <span class="vi-t">Nhà thiết kế cần màn hình tái tạo màu chính xác nhất để chỉnh ảnh. Loại tấm nền LCD nào là lựa chọn TỐT NHẤT?</span></p>
+      <ol class="opts"><li>IPS</li><li>TN</li><li>VA</li><li>CCFL</li><li>Digitizer</li></ol>
+      <p class="why">IPS cho màu tốt nhất trong ba loại LCD. TN nhanh nhưng màu kém khi nhìn xiên.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">2. A competitive gamer on a tight budget wants the fastest possible response time and does not care about viewing angles. Which panel type should be recommended?</span>
+        <span class="vi-t">Game thủ ít tiền muốn thời gian phản hồi nhanh nhất, không quan tâm góc nhìn. Nên khuyên loại tấm nền nào?</span></p>
+      <ol class="opts"><li>IPS</li><li>TN</li><li>VA</li><li>OLED</li><li>Mini-LED</li></ol>
+      <p class="why">TN: nhanh nhất và rẻ nhất; điểm yếu là góc nhìn.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">3. An older laptop's screen shows a very dim image that is visible only with a flashlight. The laptop uses a fluorescent backlight. Which component is MOST likely faulty?</span>
+        <span class="vi-t">Màn hình laptop đời cũ chỉ hiện hình rất mờ, phải soi đèn pin mới thấy. Máy dùng đèn nền huỳnh quang. Linh kiện nào nhiều khả năng hỏng nhất?</span></p>
+      <ol class="opts"><li>Digitizer</li><li>Video card</li><li>Inverter</li><li>Hard drive</li><li>Webcam</li></ol>
+      <p class="why">Có hình nhưng tối → đèn nền không sáng. Đèn huỳnh quang cần inverter (DC → AC); inverter hỏng là nghi phạm số một.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">4. A technician is running network cable through the space above a drop ceiling that is used for air return. Which type of cable is required?</span>
+        <span class="vi-t">Kỹ thuật viên đi dây mạng qua khoảng trần dùng để hồi gió. Bắt buộc dùng loại cáp nào?</span></p>
+      <ol class="opts"><li>Direct burial</li><li>Coaxial</li><li>Multimode</li><li>Plenum-rated</li><li>PVC-jacketed</li></ol>
+      <p class="why">Plenum-rated: vỏ chống cháy, ít khói độc — khói trong khoảng plenum lan khắp toà nhà.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">5. A company needs 10 Gbps over an unshielded copper run of 90 meters. Which cable category is the minimum that meets this requirement?</span>
+        <span class="vi-t">Công ty cần 10 Gbps trên đoạn cáp đồng không bọc dài 90 m. Loại cáp tối thiểu đáp ứng được là gì?</span></p>
+      <ol class="opts"><li>Cat 6A</li><li>Cat 6</li><li>Cat 5e</li><li>Cat 5</li><li>Cat 3</li></ol>
+      <p class="why">Cat 6 UTP chỉ chạy 10 Gbps khoảng 55 m. Cat 6A chạy 10 Gbps tới 100 m.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">6. Two buildings on a campus are 8 km apart and must be connected with fiber. Which type should be used?</span>
+        <span class="vi-t">Hai toà nhà trong khuôn viên cách nhau 8 km, cần nối bằng cáp quang. Nên dùng loại nào?</span></p>
+      <ol class="opts"><li>Multimode</li><li>Single-mode</li><li>Plenum</li><li>Coaxial</li><li>Cat 6</li></ol>
+      <p class="why">Single-mode dùng laser, đi hàng km. Multimode (LED) chỉ ~2 km.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">7. A user needs to connect a TV to a laptop with a single cable that carries both audio and video. The connector has two indented bottom corners. Which interface is this?</span>
+        <span class="vi-t">Người dùng cần nối TV với laptop bằng một sợi cáp mang cả tiếng và hình. Đầu cắm vát hai góc dưới. Đây là giao diện nào?</span></p>
+      <ol class="opts"><li>VGA</li><li>DVI-D</li><li>HDMI</li><li>DisplayPort</li><li>DVI-A</li></ol>
+      <p class="why">HDMI: hình + tiếng số, đầu vát hai góc dưới. DisplayPort có lẫy và vát một góc; VGA và DVI chỉ có hình.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">8. An older projector only has a blue 15-pin analog input. Which type of cable is needed?</span>
+        <span class="vi-t">Máy chiếu cũ chỉ có cổng analog 15 chân màu xanh. Cần loại cáp nào?</span></p>
+      <ol class="opts"><li>HDMI</li><li>DVI-D</li><li>USB-C</li><li>VGA</li><li>DisplayPort</li></ol>
+      <p class="why">VGA: analog, đầu DE-15 (hay gọi DB-15) màu xanh.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">9. A technician is connecting fiber to a switch module that uses a small connector held in place by a clip on top. Which connector is this?</span>
+        <span class="vi-t">Kỹ thuật viên cắm cáp quang vào module switch dùng đầu nối nhỏ giữ bằng lẫy phía trên. Đó là đầu nào?</span></p>
+      <ol class="opts"><li>LC</li><li>SC</li><li>ST</li><li>F-type</li><li>RJ45</li></ol>
+      <p class="why">LC — nhỏ nhất, lẫy kẹp trên. SC vuông đẩy vào; ST bayonet đẩy rồi xoay.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">10. A customer's cable modem connects to the wall with a threaded coaxial connector. Which connector type is this?</span>
+        <span class="vi-t">Cable modem của khách nối vào tường bằng đầu đồng trục có ren. Đây là đầu nối loại nào?</span></p>
+      <ol class="opts"><li>RJ11</li><li>F-type</li><li>RJ45</li><li>Molex</li><li>SC</li></ol>
+      <p class="why">F-type: đồng trục có ren, dùng cho truyền hình cáp/cable modem (DOCSIS — Bài 04).</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">11. A new laptop has only USB-C ports, and the user wants a single cable to a dock with 40 Gbps of throughput. Which technology should the dock support?</span>
+        <span class="vi-t">Laptop mới chỉ có cổng USB-C, người dùng muốn một sợi cáp nối dock băng thông 40 Gbps. Dock nên hỗ trợ công nghệ nào?</span></p>
+      <ol class="opts"><li>USB 2.0</li><li>eSATA</li><li>Thunderbolt 4</li><li>USB 3.0</li><li>HDMI</li></ol>
+      <p class="why">Thunderbolt 3/4 dùng đầu USB-C, 40 Gbps. USB 3.0 chỉ 5 Gbps.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">12. A technician must find which patch panel port connects to an unlabeled wall jack. Which tool should be used?</span>
+        <span class="vi-t">Kỹ thuật viên cần tìm cổng patch panel nối tới ổ tường không dán nhãn. Dùng công cụ nào?</span></p>
+      <ol class="opts"><li>Crimper</li><li>Loopback plug</li><li>Cable stripper</li><li>Toner probe</li><li>Cable tester</li></ol>
+      <p class="why">Toner probe dò đầu kia của cáp (Bài 04).</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">13. A workstation is configured with the IP address 172.20.14.9. Which of the following BEST describes this address?</span>
+        <span class="vi-t">Máy trạm được cấu hình IP 172.20.14.9. Câu nào mô tả ĐÚNG NHẤT địa chỉ này?</span></p>
+      <ol class="opts"><li>Private</li><li>Public</li><li>APIPA</li><li>Loopback</li><li>Multicast</li></ol>
+      <p class="why">172.16.0.0–172.31.255.255 là dải private (Bài 04).</p>
+    </div>
+  </div>
+
+  <h3>Nhìn hình đoán tên</h3>
+  <p>Đề A+ có câu cho ảnh rồi hỏi "Which … is shown?". Hai câu cuối là ảnh đồ nghề từ Bài 04.</p>
+  <div class="widget quiz">
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">P1. Which video connector is shown?</span><span class="vi-t">Đây là đầu cắm video nào?</span></p>
+      <div class="fig" data-fig="hdmi" data-hide-label></div>
+      <ol class="opts"><li>HDMI</li><li>DisplayPort</li><li>DVI-D</li><li>VGA</li><li>USB-C</li></ol>
+      <p class="why">Vát hai góc dưới = HDMI. DisplayPort chỉ vát một góc.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">P2. Which video connector is shown?</span><span class="vi-t">Đây là đầu cắm video nào?</span></p>
+      <div class="fig" data-fig="displayport" data-hide-label></div>
+      <ol class="opts"><li>DisplayPort</li><li>HDMI</li><li>USB-C</li><li>DVI-I</li><li>VGA</li></ol>
+      <p class="why">Một góc vát (và có lẫy) = DisplayPort.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">P3. Which connector is shown?</span><span class="vi-t">Đây là đầu nối nào?</span></p>
+      <div class="fig" data-fig="vga" data-hide-label></div>
+      <ol class="opts"><li>VGA</li><li>DB-9</li><li>DVI-A</li><li>HDMI</li><li>RJ45</li></ol>
+      <p class="why">D-sub 15 chân xếp 3 hàng = VGA (analog). DB-9 chỉ có 9 chân, 2 hàng.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">P4. Which connector is shown?</span><span class="vi-t">Đây là đầu nối nào?</span></p>
+      <div class="fig" data-fig="dvi" data-hide-label></div>
+      <ol class="opts"><li>DVI-I</li><li>DVI-D</li><li>VGA</li><li>DB-9</li><li>HDMI</li></ol>
+      <p class="why">Lưới chân số + lưỡi dẹt có 4 chân analog quanh = DVI-I (cả số và analog).</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">P5. This plug has six positions but only two contacts. Which connector is it?</span><span class="vi-t">Đầu cắm này có 6 vị trí nhưng chỉ 2 tiếp điểm. Đó là đầu nào?</span></p>
+      <div class="fig" data-fig="rj11" data-hide-label></div>
+      <ol class="opts"><li>RJ11</li><li>RJ45</li><li>F-type</li><li>DB-9</li><li>ST</li></ol>
+      <p class="why">6P2C = RJ11 (điện thoại, DSL). RJ45 là 8P8C.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">P6. Which connector is shown?</span><span class="vi-t">Đây là đầu nối nào?</span></p>
+      <div class="fig" data-fig="ftype" data-hide-label></div>
+      <ol class="opts"><li>F-type</li><li>ST</li><li>RJ11</li><li>Molex</li><li>RJ45</li></ol>
+      <p class="why">Đai ốc có ren + lõi đồng giữa = F-type (đồng trục).</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">P7. Which tool is shown?</span><span class="vi-t">Đây là công cụ gì?</span></p>
+      <figure class="photo contain"><img src="../assets/img/punchdown-tool.jpg" alt="Network tool photo"><figcaption><span class="credit">Ảnh: Adamantios · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Punch-down-tool-Krone-and-110-0a.jpg">Wikimedia Commons</a></span></figcaption></figure>
+      <ol class="opts"><li>Punchdown tool</li><li>Crimper</li><li>Cable tester</li><li>Toner probe</li><li>Cable stripper</li></ol>
+      <p class="why">Punchdown tool — nhấn dây vào punch-down block / patch panel (Bài 04).</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">P8. Which tool is shown?</span><span class="vi-t">Đây là công cụ gì?</span></p>
+      <figure class="photo contain"><img src="../assets/img/toner-probe.jpg" alt="Network tool photo"><figcaption><span class="credit">Ảnh: Adamantios · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Tone-generator-and-wire-tracker-0a.jpg">Wikimedia Commons</a></span></figcaption></figure>
+      <ol class="opts"><li>Toner probe</li><li>Cable tester</li><li>Loopback plug</li><li>Network tap</li><li>Wi-Fi analyzer</li></ol>
+      <p class="why">Máy phát tone + đầu dò — dò đầu kia của cáp (Bài 04).</p>
+    </div>
+  </div>
+
+
+  <div class="callout ok">
+    <p><strong>Bạn đã thắng khi:</strong> bấm đúng T568B không sai lần nào, làm hết bốn bộ thẻ, quiz đúng ≥ 11/13 —
+   .</p>
+  </div>
+
+  <div class="results-export"></div>
+
+  <h2><span class="num">7</span>Nguồn chính nên xem</h2>
+  <p>
+    Professor Messer 3.1 – 3.2 (~79 phút). Nếu thiếu thời gian, ưu tiên:
+    <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/display-types-220-1201/">Display Types (9:13)</a></strong>,
+    <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/network-cables-220-1201/">Network Cables (12:14)</a></strong>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/video-cables-220-1201/">Video Cables (7:03)</a>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/copper-connectors-220-1201/">Copper Connectors (8:33)</a>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/fiber-connectors-220-1201/">Fiber Connectors (2:49)</a>.
+    Còn lại: Display Attributes, 568A/568B Colors, Optical Fiber, Peripheral Cables, Storage Cables, Adapters and Converters.
+  </p>
+
+  <div class="ask">
+    💬 <strong>Có chỗ nào chưa rõ?</strong> Hỏi lại thầy (Claude) ngay trong cuộc trò chuyện — ví dụ: "vì sao Cat 6 UTP chỉ đi được 55 m ở 10 Gbps?",
+    "USB-C và Thunderbolt khác nhau thế nào?".
+  </div>
+
+  <nav class="nav-foot">
+    <a href="0004-thiet-bi-ip-ket-noi-cong-cu.html">← Bài 04 · Thiết bị, IP, kết nối, công cụ</a>
+    <a href="../reference/man-hinh-cap.html">Bảng tra Bài 05</a>
+    <a href="0006-ram-luu-tru-raid.html">Bài 06 · RAM, ổ lưu trữ, RAID →</a>
+  </nav>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+
+<script src="../assets/results.js?v=8"></script>
+<script src="../assets/quiz.js?v=7"></script>
+<script src="../assets/data-ports.js"></script>
+<script src="../assets/data-netconfig.js"></script>
+<script src="../assets/data-wireless-services.js"></script>
+<script src="../assets/data-devices-ip.js"></script>
+<script src="../assets/data-displays-cables.js"></script>
+<script src="../assets/drill.js?v=11"></script>
+<script src="../assets/figures.js?v=35"></script>
+<script src="../assets/order.js?v=7"></script>
+<script>
+  Drill.mount(document.getElementById("warmup"), { modes: { "Review · Bài 01–04 (mixed)": Drill.mix([
+    [DEVICES_IP_DECKS, 6], [WIRELESS_SERVICES_DECKS, 3], [NETCONFIG_DECKS, 2], [PORT_DECKS, 1]
+  ]) } });
+  Order.mount(document.getElementById("t568b"), {
+    label: "T568B chân 1 → 8",
+    prompt: "Click the wires in T568B order, pin 1 → pin 8.",
+    vi: "Bấm các sợi dây theo thứ tự T568B, từ chân 1 đến chân 8.",
+    items: T568B
+  });
+  Drill.mount(document.getElementById("drill"), { modes: DISPLAY_CABLE_DECKS });
+</script>
+<script src="../assets/data-notebook.js?v=9"></script>
+<script src="../assets/notebook.js?v=2"></script>
+<script src="../assets/data-scenes-1.js?v=1"></script>
+<script src="../assets/scene.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

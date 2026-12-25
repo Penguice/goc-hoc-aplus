@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng tra hệ điều hành, file system, cài đặt, các bản Windows — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+  <p class="kicker">Tra cứu · Core 2 Objectives 1.1 – 1.3</p>
+  <h1>Hệ điều hành · file system · cài đặt · bản Windows</h1>
+  <p class="lede">Học ở <a href="../lessons/0012-he-dieu-hanh-cai-dat-windows.html">Bài 12</a>.</p>
+
+  <h2>Hệ điều hành (1.1)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Máy tính</td><td>Windows (Microsoft, doanh nghiệp) · macOS (chỉ máy Mac) · Linux (mã nguồn mở, server) · ChromeOS (Chromebook, cloud)</td></tr>
+      <tr><td class="port">Di động</td><td>iOS (iPhone) · iPadOS (iPad) · Android (Google, nhiều hãng)</td></tr>
+      <tr><td class="port">EOL</td><td>Hết bản vá bảo mật → nâng cấp · Windows 10 hết hỗ trợ 14/10/2025</td></tr>
+      <tr><td class="port">Update limitations</td><td>Máy cũ không lên bản mới · Android phụ thuộc hãng · thiếu TPM 2.0 → không lên Windows 11</td></tr>
+    </tbody>
+  </table>
+
+  <h2>File system (1.1)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">NTFS</td><td>Mặc định Windows · phân quyền, mã hoá, nén, journaling · macOS chỉ đọc</td></tr>
+      <tr><td class="port">ReFS</td><td>Tự kiểm tra, sửa lỗi dữ liệu · Windows Server, Pro for Workstations · không làm ổ khởi động</td></tr>
+      <tr><td class="port">FAT32</td><td>Tương thích mọi nơi · file tối đa 4 GB · không phân quyền</td></tr>
+      <tr><td class="port">exFAT</td><td>USB, thẻ nhớ lớn · không giới hạn 4 GB · Windows + macOS đọc ghi</td></tr>
+      <tr><td class="port">ext4</td><td>Mặc định nhiều bản Linux · Windows không đọc</td></tr>
+      <tr><td class="port">XFS</td><td>Linux hiệu năng cao, file lớn · mặc định Red Hat Enterprise Linux</td></tr>
+      <tr><td class="port">APFS</td><td>macOS, iOS · tối ưu SSD, mã hoá, snapshot</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Cài đặt và nâng cấp (1.2)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Boot</td><td>USB/flash · network (PXE) · Internet · ổ ngoài · phân vùng trong máy · multiboot (menu chọn hệ điều hành)</td></tr>
+      <tr><td class="port">Clean install</td><td>Xoá sạch, cài mới · phải sao lưu, cài lại ứng dụng</td></tr>
+      <tr><td class="port">Upgrade</td><td>In-place, giữ file và ứng dụng · vẫn sao lưu trước</td></tr>
+      <tr><td class="port">Image deployment</td><td>Một image mẫu → nhiều máy giống nhau</td></tr>
+      <tr><td class="port">Remote network install</td><td>Cài từ server qua mạng</td></tr>
+      <tr><td class="port">Zero-touch</td><td>Gửi thẳng tới người dùng, tự cấu hình qua Internet</td></tr>
+      <tr><td class="port">Recovery partition</td><td>Về trạng thái xuất xưởng · mất dữ liệu</td></tr>
+      <tr><td class="port">Repair installation</td><td>Sửa file hệ điều hành, giữ file và ứng dụng</td></tr>
+      <tr><td class="port">Third-party driver</td><td>Không thấy ổ (RAID controller) → Load driver</td></tr>
+      <tr><td class="port">MBR</td><td>BIOS · 4 phân vùng chính · ổ ≤ 2 TB</td></tr>
+      <tr><td class="port">GPT</td><td>UEFI · 128 phân vùng (Windows) · ổ &gt; 2 TB · có bản sao dự phòng</td></tr>
+      <tr><td class="port">Format</td><td>Quick: nhanh · full: kiểm tra bad sector</td></tr>
+      <tr><td class="port">Trước khi nâng cấp</td><td>Sao lưu file và cài đặt · ứng dụng, driver tương thích · phần cứng đạt yêu cầu</td></tr>
+      <tr><td class="port">Feature updates</td><td>Windows 11: mỗi năm một bản · Home/Pro hỗ trợ 24 tháng, Enterprise 36 tháng</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Các bản Windows (1.3)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Home</td><td>Workgroup only · RDP client only · không BitLocker, không gpedit.msc · RAM 128 GB</td></tr>
+      <tr><td class="port">Pro</td><td>Join domain · RDP host · BitLocker · gpedit.msc · RAM 2 TB</td></tr>
+      <tr><td class="port">Pro for Workstations</td><td>Như Pro + RAM 6 TB, ReFS, nhiều CPU (Windows 10)</td></tr>
+      <tr><td class="port">Enterprise</td><td>Cấp phép số lượng lớn · RAM 6 TB · thêm công cụ quản lý, bảo mật</td></tr>
+      <tr><td class="port">N versions</td><td>Châu Âu · không kèm ứng dụng đa phương tiện → Media Feature Pack</td></tr>
+      <tr><td class="port">Upgrade paths</td><td>In-place upgrade (giữ dữ liệu) · clean install · Home → Pro: nhập product key</td></tr>
+      <tr><td class="port">Windows 11</td><td>CPU 64-bit 1 GHz 2 nhân · RAM 4 GB · ổ 64 GB · UEFI + Secure Boot · TPM 2.0</td></tr>
+      <tr><td class="port">Windows 10</td><td>CPU 1 GHz · RAM 1 GB (32-bit) / 2 GB (64-bit) · ổ 32 GB</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:2rem 0 0">Nguồn: CompTIA 220-1202 V15 Exam Objectives (1.1–1.3); tài liệu của Microsoft về các bản Windows; Professor Messer 220-1202 videos 1.1–1.3.</p>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

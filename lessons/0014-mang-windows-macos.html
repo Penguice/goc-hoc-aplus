@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 14 · Mạng trên Windows và macOS — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/scene.css?v=3">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<script src="../assets/lang.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+
+  <p class="kicker">Bài 14 · Core 2 (220-1202) · Objectives 1.7 – 1.8 · ~60 phút</p>
+  <h1>Nối PC Windows vào mạng công ty, và dùng được máy Mac</h1>
+  <p class="lede">Phần đầu là việc helpdesk làm hằng ngày: join domain, ánh xạ ổ mạng, đặt IP, VPN, proxy, chọn Public hay Private.
+    Phần sau là macOS: không cần thành thạo, nhưng phải biết cài gỡ ứng dụng, các thư mục hệ thống và công cụ nào tương đương với Windows.</p>
+  <div class="meta">
+    <span>Kỹ năng: phân biệt domain với workgroup; cấu hình IP, DNS, VPN, proxy; chọn loại mạng; ánh xạ ổ mạng; cài gỡ ứng dụng macOS; nhận ra công cụ macOS tương ứng với Windows</span>
+    <span><a href="../reference/mang-windows-macos.html">Bảng tra Bài 14</a></span>
+    <span><a href="../reference/lo-trinh-30-ngay.html">Lộ trình</a></span>
+  </div>
+
+  <h2><span class="num">0</span>Khởi động: thẻ đang yếu (5 phút)</h2>
+  <p>12 thẻ trộn, ưu tiên những thẻ bạn đang yếu. Gõ từ trí nhớ, đừng mở lại bài cũ.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="warmup"></div>
+
+  <h2><span class="num">1</span>Domain hay workgroup (1.7)</h2>
+  <div class="scene wide" data-scene="domain"></div>
+  <div class="fig-row">
+    <div class="fig" data-fig="domainworkgroup" data-caption="Workgroup: mỗi máy tự quản tài khoản. Domain: một chỗ quản lý cho tất cả"></div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td class="port">Workgroup</td><td>Mạng ngang hàng (peer-to-peer), mỗi PC <strong>tự giữ tài khoản riêng</strong>. Hợp với nhà và văn phòng rất nhỏ. Muốn dùng file của máy khác thì cần tài khoản trên máy đó.</td></tr>
+      <tr><td class="port">Domain</td><td>Tài khoản lưu tập trung trên <strong>Active Directory</strong> (domain controller). Một tài khoản đăng nhập được mọi máy, quản lý bằng Group Policy. Cần Windows Pro trở lên (Bài 12). Join domain: Settings → System → About → Domain or workgroup, hoặc Control Panel → System.</td></tr>
+      <tr><td class="port">Shared resources</td><td>Chia sẻ thư mục: chuột phải → Properties → Sharing. Máy in: chia sẻ từ PC hoặc dùng print server. Doanh nghiệp đặt dữ liệu trên <strong>file server</strong> thay vì chia sẻ từ máy cá nhân.</td></tr>
+      <tr><td class="port">Mapped drives</td><td>Gán ký tự ổ (ví dụ S:) cho thư mục chia sẻ: File Explorer → This PC → <strong>Map network drive</strong>, chọn "Reconnect at sign-in". Dòng lệnh: <code>net use</code> (Bài 13).</td></tr>
+      <tr><td class="port">Network paths</td><td>Mở trực tiếp thư mục chia sẻ bằng đường dẫn UNC <code>\\fileserver\sales</code> trên thanh địa chỉ File Explorer, hoặc mục Network ở khung bên trái.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">2</span>Cấu hình mạng trên máy client (1.7)</h2>
+  <p>Ôn lại Core 1 (<a href="0004-thiet-bi-ip-ket-noi-cong-cu.html">Bài 04</a>): bốn thông số để một máy ra được Internet là IP, subnet mask, gateway, DNS.</p>
+  <table>
+    <tbody>
+      <tr><td class="port">Dynamic</td><td>Nhận tự động từ <strong>DHCP</strong>. Mặc định cho máy trạm và laptop. Không nhận được thì máy tự đặt 169.254.x.x (APIPA).</td></tr>
+      <tr><td class="port">Static</td><td>Nhập tay IP, subnet mask, gateway, DNS. Dùng cho máy in, server, thiết bị mạng: những máy mà người khác cần tìm thấy ở <strong>một địa chỉ cố định</strong>. Sai gateway: không ra ngoài được; sai DNS: không vào được web bằng tên.</td></tr>
+      <tr><td class="port">Ở đâu</td><td>Settings → Network &amp; Internet → (Wi-Fi hoặc Ethernet) → IP assignment → Edit. Hoặc Control Panel → Network and Sharing Center → Change adapter settings → Properties → IPv4.</td></tr>
+    </tbody>
+  </table>
+  <h3>Kết nối và loại mạng</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">Wired</td><td>Cắm cáp là thường tự nhận IP. Lỗi thì xem đèn cổng, cáp, rồi ipconfig.</td></tr>
+      <tr><td class="port">Wireless</td><td>Chọn SSID, nhập mật khẩu. SSID ẩn thì vào "Manage known networks → Add network" và nhập tay tên, kiểu bảo mật.</td></tr>
+      <tr><td class="port">VPN</td><td>Đường hầm mã hoá từ ngoài về mạng công ty: Settings → Network &amp; Internet → <strong>VPN → Add VPN</strong>, nhập địa chỉ server và kiểu đăng nhập (hoặc cài ứng dụng VPN của công ty).</td></tr>
+      <tr><td class="port">WWAN / cellular</td><td>Ra Internet qua nhà mạng di động bằng SIM hoặc eSIM trong laptop (hoặc thiết bị USB). Thường tính tiền theo dung lượng.</td></tr>
+      <tr><td class="port">Proxy settings</td><td>Settings → Network &amp; Internet → <strong>Proxy</strong>: dùng script cấu hình tự động, hoặc nhập tay địa chỉ và cổng proxy, kèm danh sách địa chỉ không đi qua proxy. Sai proxy: có mạng nhưng không mở được web.</td></tr>
+      <tr><td class="port">Public network</td><td>Mạng lạ (quán cà phê, sân bay): <strong>tắt network discovery và chia sẻ file</strong>, máy không hiện cho người khác thấy. Nên chọn khi không chắc.</td></tr>
+      <tr><td class="port">Private network</td><td>Mạng tin cậy (nhà, văn phòng): bật network discovery để thấy máy in, thư mục chia sẻ.</td></tr>
+      <tr><td class="port">Metered connection</td><td>Đánh dấu kết nối tính theo dung lượng: Windows <strong>hạn chế tải nền</strong> (một số bản cập nhật, đồng bộ). Dùng cho hotspot điện thoại, WWAN.</td></tr>
+    </tbody>
+  </table>
+  <h3>Tường lửa của Windows (1.7)</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">Application exceptions</td><td>Ứng dụng không nhận được kết nối → Windows Defender Firewall → <strong>Allow an app through Windows Defender Firewall</strong>, chọn Private/Public.</td></tr>
+      <tr><td class="port">Configuration</td><td>Advanced settings (<code>wf.msc</code>): tạo quy tắc inbound/outbound theo <strong>cổng</strong>, theo chương trình, theo loại mạng (Domain, Private, Public). Bật tắt tường lửa riêng cho từng loại mạng.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">3</span>macOS (1.8)</h2>
+  <h3>Cài và gỡ ứng dụng</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">.dmg</td><td>Disk image: mở ra như một ổ đĩa, <strong>kéo ứng dụng vào thư mục Applications</strong>, rồi eject.</td></tr>
+      <tr><td class="port">.pkg</td><td>Installer package: chạy trình cài nhiều bước (giống trình cài trên Windows), dùng khi phải cài thêm thành phần hệ thống.</td></tr>
+      <tr><td class="port">.app</td><td>Chính ứng dụng (thật ra là một thư mục đóng gói). Nằm trong /Applications.</td></tr>
+      <tr><td class="port">App Store</td><td>Cài từ cửa hàng của Apple, cần Apple ID. Ứng dụng được Apple kiểm duyệt, tự cập nhật.</td></tr>
+      <tr><td class="port">Uninstall</td><td><strong>Kéo .app vào Trash</strong> rồi dọn Trash. Một số ứng dụng có trình gỡ riêng; file cài đặt thừa có thể còn trong thư mục Library của người dùng.</td></tr>
+    </tbody>
+  </table>
+  <h3>Thư mục hệ thống</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">/Applications</td><td>Ứng dụng cho mọi người dùng.</td></tr>
+      <tr><td class="port">/Users</td><td>Thư mục home của từng người dùng (Desktop, Documents, Downloads…).</td></tr>
+      <tr><td class="port">/Library</td><td>Tài nguyên dùng chung cho mọi người dùng: font, cài đặt, plug-in.</td></tr>
+      <tr><td class="port">/System</td><td>File của hệ điều hành, được bảo vệ, không nên sửa.</td></tr>
+      <tr><td class="port">/Users/(tên)/Library</td><td>Cài đặt và dữ liệu ứng dụng <strong>của riêng một người dùng</strong>. Bị ẩn mặc định.</td></tr>
+    </tbody>
+  </table>
+  <h3>Công cụ macOS và tương đương bên Windows</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">System Settings</td><td>Bản cũ gọi là System Preferences (đề cương dùng tên này). Gồm Displays, Network, Printers &amp; Scanners, Privacy &amp; Security, Accessibility, Time Machine. ≈ Settings.</td></tr>
+      <tr><td class="port">Finder</td><td>Trình quản lý file. ≈ File Explorer.</td></tr>
+      <tr><td class="port">Dock</td><td>Thanh ứng dụng ở cạnh màn hình. ≈ taskbar.</td></tr>
+      <tr><td class="port">Spotlight</td><td><strong>Command + Space</strong>: tìm file, ứng dụng, cài đặt. ≈ ô tìm kiếm Start.</td></tr>
+      <tr><td class="port">Mission Control</td><td>Xem mọi cửa sổ và các desktop cùng lúc. <strong>Multiple desktops</strong> (Spaces): nhiều màn hình làm việc ảo.</td></tr>
+      <tr><td class="port">Gestures</td><td>Thao tác nhiều ngón trên trackpad: vuốt chuyển desktop, mở Mission Control.</td></tr>
+      <tr><td class="port">Keychain</td><td>Kho mật khẩu, chứng chỉ, khoá Wi-Fi. ≈ Credential Manager.</td></tr>
+      <tr><td class="port">iCloud</td><td>Dịch vụ cloud của Apple: iCloud Drive (lưu file), iMessage (nhắn tin), FaceTime (gọi video), đồng bộ ảnh, danh bạ.</td></tr>
+      <tr><td class="port">Continuity</td><td>Làm việc liền mạch giữa các thiết bị Apple: Handoff, copy trên iPhone dán trên Mac, AirDrop.</td></tr>
+      <tr><td class="port">Disk Utility</td><td>First Aid sửa lỗi ổ, xoá (format), chia phân vùng. ≈ Disk Management + chkdsk.</td></tr>
+      <tr><td class="port">FileVault</td><td>Mã hoá toàn bộ ổ khởi động. ≈ BitLocker.</td></tr>
+      <tr><td class="port">Terminal</td><td>Dòng lệnh (shell zsh). ≈ Command Prompt / Terminal.</td></tr>
+      <tr><td class="port">Force Quit</td><td><strong>Command + Option + Esc</strong>: tắt ứng dụng bị treo. ≈ Task Manager → End task.</td></tr>
+      <tr><td class="port">Time Machine</td><td>Tự động sao lưu cả máy ra ổ ngoài, khôi phục được bản cũ của file. ≈ File History.</td></tr>
+    </tbody>
+  </table>
+  <h3>Apple ID và thực hành tốt</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">Apple ID</td><td>Tài khoản cho App Store, iCloud. Máy công ty thường bị <strong>giới hạn</strong> qua MDM: chặn đăng nhập Apple ID cá nhân, chặn iCloud Drive để dữ liệu công ty không ra ngoài.</td></tr>
+      <tr><td class="port">Backups</td><td>Time Machine hoặc giải pháp sao lưu của công ty.</td></tr>
+      <tr><td class="port">Antivirus</td><td>macOS có lớp bảo vệ malware tích hợp, nhưng công ty vẫn có thể yêu cầu phần mềm diệt virus riêng.</td></tr>
+      <tr><td class="port">Updates · RSR</td><td>Cài bản cập nhật trong Software Update. <strong>Rapid Security Response</strong>: bản vá bảo mật nhỏ, cài nhanh giữa các bản macOS lớn.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: CompTIA 220-1202 V15 Exam Objectives 1.7–1.8; tài liệu hỗ trợ của Microsoft và Apple; <a href="https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/220-1202-training-course/">Professor Messer 220-1202</a>.</p>
+
+  <h2><span class="num">4</span>Luyện nhớ: gõ ra, đừng nhìn</h2>
+  <p>Hai bộ thẻ: Windows networking và macOS.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="drill"></div>
+
+  <h2><span class="num">5</span>Tình huống kiểu đề thi</h2>
+  <p>Đọc kỹ chữ in hoa: FIRST, MOST likely, BEST. Câu 5 và 6 dùng lại gateway, DNS của Core 1.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget quiz">
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">1. A company with 80 employees wants each user to sign in to any office PC with one account and wants to manage settings centrally. Which of the following should be configured?</span>
+        <span class="vi-t">Công ty 80 nhân viên muốn mỗi người đăng nhập máy nào trong văn phòng cũng bằng một tài khoản, và muốn quản lý cài đặt tập trung. Nên cấu hình gì?</span></p>
+      <ol class="opts"><li>A workgroup with matching local accounts</li><li>A public network profile on every PC</li><li>An Active Directory domain</li><li>A metered connection</li><li>A mapped drive on every PC</li></ol>
+      <p class="why">Domain: tài khoản tập trung trên Active Directory, quản lý bằng Group Policy. Workgroup phải tạo tài khoản trên từng máy.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">2. A user needs the sales share on the file server to appear as drive S: every time they sign in. Which of the following should the technician do?</span>
+        <span class="vi-t">Người dùng cần thư mục sales trên file server luôn hiện thành ổ S: mỗi lần đăng nhập. Kỹ thuật viên nên làm gì?</span></p>
+      <ol class="opts"><li>Map a network drive and select "Reconnect at sign-in"</li><li>Change the network profile to Public</li><li>Set the connection as metered</li><li>Add the server to the proxy exceptions</li><li>Create a metered connection to the server</li></ol>
+      <p class="why">Map network drive gán ký tự ổ; "Reconnect at sign-in" giữ lại sau mỗi lần đăng nhập.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">3. A user connects a laptop to free Wi-Fi at an airport. Which network profile should be selected to keep the laptop hidden from other devices?</span>
+        <span class="vi-t">Người dùng nối laptop vào Wi-Fi miễn phí ở sân bay. Nên chọn loại mạng nào để laptop không hiện cho thiết bị khác thấy?</span></p>
+      <ol class="opts"><li>Private</li><li>Domain</li><li>Metered</li><li>Public</li><li>Workgroup</li></ol>
+      <p class="why">Public tắt network discovery và chia sẻ file. Private chỉ dùng cho mạng tin cậy.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">4. A new network printer keeps getting a different IP address, and users lose their connection to it every few days. Which of the following is the BEST fix?</span>
+        <span class="vi-t">Máy in mạng mới cứ nhận địa chỉ IP khác nhau, vài ngày người dùng lại mất kết nối tới nó. Cách khắc phục TỐT NHẤT?</span></p>
+      <ol class="opts"><li>Set the printer's network profile to Public</li><li>Assign the printer a static IP address or a DHCP reservation</li><li>Mark the printer's connection as metered</li><li>Install the printer on a VPN</li><li>Change the printer's name every week</li></ol>
+      <p class="why">Máy in cần địa chỉ cố định: IP tĩnh hoặc DHCP reservation.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">5. A PC was given a static IP address. It can reach other PCs on the same subnet but nothing outside it. Which setting is MOST likely wrong?</span>
+        <span class="vi-t">Một PC được đặt IP tĩnh. Nó tới được các PC cùng subnet nhưng không ra ngoài được. Cài đặt nào MOST likely bị sai?</span></p>
+      <ol class="opts"><li>DNS server</li><li>Network profile</li><li>Default gateway</li><li>Proxy exceptions</li><li>Computer name</li></ol>
+      <p class="why">Ra khỏi subnet phải qua gateway. Sai DNS thì vẫn ra được bằng IP, chỉ không phân giải được tên.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">6. After a static IP configuration, a PC can ping 8.8.8.8 but cannot open any website by name. Which setting should the technician check?</span>
+        <span class="vi-t">Sau khi đặt IP tĩnh, PC ping được 8.8.8.8 nhưng không mở được website nào bằng tên. Kỹ thuật viên nên kiểm tra cài đặt nào?</span></p>
+      <ol class="opts"><li>DNS server address</li><li>Subnet mask</li><li>Default gateway</li><li>Metered connection</li><li>Network profile</li></ol>
+      <p class="why">IP ra được Internet, tên thì không → DNS.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">7. On a new office PC, the network works and internal sites open, but all external websites fail. Other PCs in the office browse through a company proxy server. Which of the following should the technician configure?</span>
+        <span class="vi-t">Trên PC mới ở văn phòng, mạng vẫn chạy và trang nội bộ mở được, nhưng mọi website bên ngoài đều lỗi. Các PC khác trong văn phòng duyệt web qua proxy server của công ty. Kỹ thuật viên nên cấu hình gì?</span></p>
+      <ol class="opts"><li>The subnet mask</li><li>The network profile</li><li>A mapped drive</li><li>The proxy settings</li><li>The computer name</li></ol>
+      <p class="why">Công ty bắt buộc đi qua proxy; PC mới chưa có cấu hình proxy → nhập trong Settings → Network &amp; Internet → Proxy.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">8. A laptop with a built-in cellular modem uses a limited data plan. The user wants Windows to avoid large background downloads on that connection. Which of the following should be enabled?</span>
+        <span class="vi-t">Laptop có modem di động tích hợp, gói dữ liệu có giới hạn. Người dùng muốn Windows tránh tải nền dung lượng lớn trên kết nối đó. Nên bật gì?</span></p>
+      <ol class="opts"><li>Public network profile</li><li>Metered connection</li><li>Network discovery</li><li>Proxy auto-detection</li><li>A static IP address</li></ol>
+      <p class="why">Metered connection hạn chế tải nền, ví dụ một số bản cập nhật.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">9. A remote employee must reach the company's internal file server securely from home. Which of the following should be configured on the employee's laptop?</span>
+        <span class="vi-t">Nhân viên làm từ xa cần vào file server nội bộ của công ty một cách an toàn từ nhà. Nên cấu hình gì trên laptop?</span></p>
+      <ol class="opts"><li>A metered connection</li><li>A private network profile</li><li>A VPN connection</li><li>A static IP address</li><li>A mapped drive without a VPN</li></ol>
+      <p class="why">VPN tạo đường hầm mã hoá về mạng công ty.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">10. A custom application must accept incoming connections on TCP port 8443. Which of the following should the technician create?</span>
+        <span class="vi-t">Một ứng dụng riêng phải nhận kết nối đến trên cổng TCP 8443. Kỹ thuật viên nên tạo gì?</span></p>
+      <ol class="opts"><li>An inbound rule in Windows Defender Firewall with Advanced Security</li><li>An outbound proxy exception</li><li>A mapped network drive</li><li>A metered connection setting</li><li>A public network profile</li></ol>
+      <p class="why">Kết nối đến theo cổng → quy tắc inbound trong Advanced settings (wf.msc).</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">11. A user downloads an application for a Mac as a .dmg file and opens it. What should the user do NEXT to install the application?</span>
+        <span class="vi-t">Người dùng tải ứng dụng cho Mac dạng file .dmg và mở ra. Bước TIẾP THEO để cài ứng dụng là gì?</span></p>
+      <ol class="opts"><li>Run it in Terminal with sudo</li><li>Open Disk Utility and run First Aid</li><li>Copy it to /System</li><li>Drag the .app into the Applications folder</li><li>Rename the .dmg file to .pkg</li></ol>
+      <p class="why">.dmg là ảnh đĩa: kéo ứng dụng vào Applications rồi eject. Không đụng vào /System.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">12. A Mac user wants to remove an application that was installed by dragging it into the Applications folder. Which of the following is the correct method?</span>
+        <span class="vi-t">Người dùng Mac muốn gỡ một ứng dụng đã cài bằng cách kéo vào thư mục Applications. Cách đúng là gì?</span></p>
+      <ol class="opts"><li>Use Programs and Features</li><li>Drag the application to the Trash</li><li>Delete the user's home folder</li><li>Run Disk Utility First Aid</li><li>Turn off FileVault</li></ol>
+      <p class="why">Ứng dụng kiểu .app gỡ bằng cách kéo vào Trash. Programs and Features là của Windows.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">13. Company policy requires the startup disk of every laptop to be encrypted. Which feature should be enabled on the company's MacBooks?</span>
+        <span class="vi-t">Chính sách công ty yêu cầu mã hoá ổ khởi động của mọi laptop. Nên bật tính năng nào trên các MacBook của công ty?</span></p>
+      <ol class="opts"><li>Time Machine</li><li>Keychain</li><li>FileVault</li><li>Spotlight</li><li>Continuity</li></ol>
+      <p class="why">FileVault mã hoá toàn bộ ổ khởi động, tương đương BitLocker.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">14. A Mac user deleted an important document yesterday and needs yesterday morning's version back. The Mac backs up to an external drive every hour. Which feature should be used?</span>
+        <span class="vi-t">Người dùng Mac xoá nhầm tài liệu quan trọng hôm qua, cần lấy lại bản sáng hôm qua. Máy Mac sao lưu ra ổ ngoài mỗi giờ. Dùng tính năng nào?</span></p>
+      <ol class="opts"><li>Time Machine</li><li>Mission Control</li><li>Continuity</li><li>Force Quit</li><li>Spotlight</li></ol>
+      <p class="why">Time Machine sao lưu theo giờ và khôi phục được bản cũ của file.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">15. An application on a Mac has stopped responding and the user cannot close its window. Which of the following should the technician use?</span>
+        <span class="vi-t">Một ứng dụng trên Mac không phản hồi, người dùng không đóng được cửa sổ. Kỹ thuật viên nên dùng gì?</span></p>
+      <ol class="opts"><li>Spotlight</li><li>Keychain Access</li><li>Disk Utility</li><li>Force Quit (Command + Option + Esc)</li><li>Mission Control</li></ol>
+      <p class="why">Force Quit tắt ứng dụng bị treo, giống End task trong Task Manager.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">16. A company's Macs are enrolled in MDM. Management wants to stop employees from storing company files in their personal cloud storage. Which of the following should be restricted?</span>
+        <span class="vi-t">Máy Mac của công ty đã đăng ký MDM. Ban quản lý muốn ngăn nhân viên lưu file công ty lên cloud cá nhân. Nên hạn chế gì?</span></p>
+      <ol class="opts"><li>Mission Control</li><li>Personal Apple ID and iCloud Drive</li><li>Disk Utility</li><li>Gestures</li><li>Spotlight</li></ol>
+      <p class="why">Corporate restrictions: chặn Apple ID cá nhân và iCloud Drive để dữ liệu công ty không ra ngoài.</p>
+    </div>
+  </div>
+
+  <div class="callout ok">
+    <p><strong>Bạn đã thắng khi:</strong> làm hết hai bộ thẻ, quiz đúng ≥ 14/16.
+    Bài sau (theo <a href="../reference/lo-trinh-30-ngay.html">lộ trình</a>): Linux và lệnh Linux, cài ứng dụng, công cụ cloud (1.9 – 1.11), là bài cuối của domain Operating Systems.</p>
+  </div>
+
+  <div class="results-export"></div>
+
+  <h2><span class="num">6</span>Nguồn chính nên xem</h2>
+  <p>
+    Professor Messer, các video 1.7 – 1.8 trong <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/220-1202-training-course/">220-1202 Training Course</a></strong>
+    (mạng trên Windows, tường lửa Windows, macOS). Xem video trước, rồi làm phần thẻ và quiz.
+  </p>
+
+  <div class="ask">
+    💬 <strong>Có chỗ nào chưa rõ?</strong> Hỏi lại thầy (Claude) ngay trong cuộc trò chuyện. Ví dụ: "khi nào chọn Public, khi nào Private?",
+    ".dmg khác .pkg thế nào?".
+  </div>
+
+  <nav class="nav-foot">
+    <a href="0013-cong-cu-windows-dong-lenh.html">← Bài 13 · Công cụ Windows, dòng lệnh</a>
+    <a href="../reference/mang-windows-macos.html">Bảng tra Bài 14 →</a>
+    <a href="0015-linux-cai-ung-dung-cloud.html">Bài 15 · Linux, cài ứng dụng, cloud →</a>
+  </nav>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+
+<script src="../assets/results.js?v=8"></script>
+<script src="../assets/quiz.js?v=7"></script>
+<script src="../assets/data-weak.js?v=34"></script>
+<script src="../assets/data-os-install.js?v=1"></script>
+<script src="../assets/data-win-tools.js?v=2"></script>
+<script src="../assets/data-win-net-macos.js?v=1"></script>
+<script src="../assets/drill.js?v=11"></script>
+<script src="../assets/figures.js?v=35"></script>
+<script>
+  const RAID_CARDS = WEAK_CARDS.filter((c) => /RAID/.test(c.q));
+  Drill.mount(document.getElementById("warmup"), { modes: { "Review · Core 1 + Bài 12, 13": Drill.mix([
+    [{ raid: RAID_CARDS }, 3], [{ weak: WEAK_CARDS.filter((c) => !RAID_CARDS.includes(c)) }, 3], [OS_INSTALL_DECKS, 3], [WIN_TOOLS_DECKS, 3]
+  ]) } });
+  Drill.mount(document.getElementById("drill"), { modes: WIN_NET_MACOS_DECKS });
+</script>
+<script src="../assets/data-notebook.js?v=9"></script>
+<script src="../assets/notebook.js?v=2"></script>
+<script src="../assets/data-scenes-2.js?v=1"></script>
+<script src="../assets/scene.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

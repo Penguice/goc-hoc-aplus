@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thực hành lệnh Windows và Linux — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<script src="../assets/lang.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+  <p class="kicker">Thực hành · Core 2 (220-1202) · Objectives 1.5, 1.9</p>
+  <h1>Thực hành lệnh: tự gõ vào terminal như đang xử lý ticket</h1>
+  <p class="lede">Hai terminal mô phỏng: Windows (cmd) và server Ubuntu. Mỗi tình huống là một việc helpdesk thật. Bạn tự gõ lệnh, terminal in ra kết quả giống máy thật,
+    và kết quả đó dẫn sang tình huống tiếp theo. Không có lệnh nào chạy trên máy bạn.</p>
+
+  <div class="callout">
+    <p><strong>Cách làm:</strong> bấm vào ô đen, gõ lệnh rồi nhấn <kbd>Enter</kbd>. <kbd>↑</kbd> gọi lại lệnh vừa gõ; <code>cls</code> (Windows) hoặc <code>clear</code> (Linux) xoá màn hình.
+    Lệnh đầu tiên bạn gõ cho mỗi tình huống quyết định đúng hay sai, giống trong phòng thi. Gõ sai vẫn được thử tiếp để làm cho xong. Bấm 💡 Gợi ý hoặc 👁 Xem đáp án thì tình huống đó tính là sai.</p>
+    <p><strong>Lưu ý:</strong> Windows không phân biệt chữ hoa, chữ thường (<code>IPCONFIG /ALL</code> cũng được). Linux thì có phân biệt: phải gõ <code>ls</code>, không phải <code>LS</code>.
+    Mỗi việc thường có vài cách gõ đúng (ví dụ <code>netstat -ano</code> hay <code>netstat -a -n -o</code>), và terminal chấp nhận các cách phổ biến.</p>
+    <p><strong>Thời gian:</strong> khoảng 20 phút cho mỗi terminal. Làm được trên giấy chưa chắc đã gõ được. Phần này luyện đúng chỗ đó, cũng là kỹ năng dùng hằng ngày ở vị trí helpdesk.</p>
+  </div>
+  <div class="lang-toggle"></div>
+
+  <h2><span class="num">1</span>Windows: một buổi sáng ở helpdesk (16 tình huống)</h2>
+  <p>Mạng (ipconfig, ping, nslookup, tracert, netstat), tiến trình, Group Policy, ổ mạng, tài khoản, sửa file hệ thống, ổ đĩa, sao chép, tắt máy.</p>
+  <div id="win"></div>
+
+  <h2><span class="num">2</span>Linux: server Ubuntu đầy ổ (16 tình huống)</h2>
+  <p>Thư mục, quyền và chủ sở hữu, log, dung lượng ổ, tiến trình lạ, IP, DNS, cài gói, soạn file, đọc hướng dẫn.</p>
+  <div id="nix"></div>
+
+  <div class="results-export"></div>
+
+  <div class="ask">
+    💬 <strong>Không cần sao chép kết quả.</strong> Câu sai tự vào <a href="../reference/on-diem-yeu.html">Ôn điểm yếu</a>, điểm tự vào <a href="../reference/lo-trinh-30-ngay.html">Lộ trình</a>.
+  </div>
+
+  <nav class="nav-foot">
+    <a href="pbq-core2.html">🧩 Luyện PBQ Core 2</a>
+    <a href="de-thi-thu-core2.html">🎯 Đề thi thử Core 2</a>
+    <a href="../reference/on-diem-yeu.html">🔁 Ôn điểm yếu →</a>
+  </nav>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+
+<script src="../assets/results.js?v=8"></script>
+<script src="../assets/data-term.js?v=1"></script>
+<script src="../assets/terminal.js?v=4"></script>
+<script>
+  Terminal.mount(document.getElementById("win"), { key: "win", label: "Windows", shell: "cmd", user: "an", tasks: TERM_WIN });
+  Terminal.mount(document.getElementById("nix"), { key: "nix", label: "Linux", shell: "bash", user: "an", host: "ubuntu", tasks: TERM_NIX });
+</script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

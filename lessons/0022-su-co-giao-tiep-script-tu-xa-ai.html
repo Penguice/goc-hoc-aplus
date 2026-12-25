@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 22 · Ứng phó sự cố, giao tiếp, scripting, truy cập từ xa, AI — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/scene.css?v=3">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<script src="../assets/lang.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+
+  <p class="kicker">Bài 22 · Core 2 (220-1202) · Objectives 4.6 – 4.10 · Domain 4.0 Operational Procedures (21%) · ~75 phút · bài cuối của Core 2</p>
+  <h1>Giữ bằng chứng, nói chuyện với khách, viết script, hỗ trợ từ xa và dùng AI cho đúng</h1>
+  <p class="lede">Bài cuối của Core 2 gom năm chủ đề nhỏ. Điểm chung: đề hỏi <strong>cách hành xử đúng</strong> nhiều hơn là kiến thức kỹ thuật.
+    Gặp nội dung cấm thì làm gì, khách nổi giận thì nói gì, file .ps1 là gì, nên dùng RDP hay Remote Assistance, và vì sao không dán dữ liệu khách hàng vào chatbot công cộng.</p>
+  <div class="meta">
+    <span>Kỹ năng: xử lý khi phát hiện nội dung cấm (chain of custody); phân biệt giấy phép cá nhân, doanh nghiệp, open-source, EULA, DRM; nhận ra dữ liệu được quản lý; chọn cách giao tiếp chuyên nghiệp; nhận ra phần mở rộng script và rủi ro; chọn công cụ truy cập từ xa và cổng; nêu giới hạn của AI</span>
+    <span><a href="../reference/su-co-giao-tiep-script-tu-xa-ai.html">Bảng tra Bài 22</a></span>
+    <span><a href="../reference/lo-trinh-30-ngay.html">Lộ trình</a></span>
+  </div>
+
+  <div class="callout">
+    <p><strong>🧠 Đáp án đúng của domain 4.0 gần như luôn là cách cẩn thận nhất:</strong> báo quản lý thay vì tự xử lý, ghi lại thay vì nhớ, nghe hết thay vì ngắt lời, thử trong sandbox thay vì chạy thẳng, đặt RDP sau VPN thay vì mở ra internet, và kiểm tra lại câu trả lời của AI.</p>
+  </div>
+
+  <h2><span class="num">0</span>Khởi động: thẻ đang yếu (5 phút)</h2>
+  <p>12 thẻ trộn, ưu tiên những thẻ bạn đang yếu. Gõ từ trí nhớ, đừng mở lại bài cũ.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="warmup"></div>
+
+  <h2><span class="num">1</span>Ứng phó sự cố, giấy phép, dữ liệu được quản lý (4.6)</h2>
+  <div class="fig-row">
+    <div class="fig" data-fig="custody" data-caption="Phát hiện nội dung cấm trên máy người dùng: làm theo thứ tự này"></div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td class="port">Incident response</td><td>Dừng tay, <strong>không xoá</strong>, không tự điều tra · <strong>báo quản lý</strong> (quản lý báo cơ quan pháp luật nếu cần) · <strong>copy ổ</strong> để giữ nguyên bản gốc (data integrity and preservation) · <strong>documentation</strong>.</td></tr>
+      <tr><td class="port">Chain of custody</td><td>Ghi <strong>ai</strong> giữ bằng chứng, <strong>lúc nào</strong>, <strong>vì sao</strong>, mỗi lần chuyển tay. Đứt chuỗi thì bằng chứng có thể mất giá trị.</td></tr>
+      <tr><td class="port">Licensing</td><td>Giấy phép phải <strong>valid</strong> (hợp lệ) và <strong>non-expired</strong> (còn hạn) · <strong>personal use ≠ corporate use</strong> · <strong>open-source</strong>: xem và sửa mã nguồn, vẫn có điều kiện.</td></tr>
+      <tr><td class="port">EULA · DRM</td><td><strong>EULA</strong>: thoả thuận người dùng chấp nhận khi cài · <strong>DRM</strong>: công nghệ chặn sao chép nhạc, phim, sách.</td></tr>
+      <tr><td class="port">Regulated data</td><td>Thông tin <strong>thẻ thanh toán</strong> · <strong>giấy tờ do nhà nước cấp</strong> (căn cước, hộ chiếu) · <strong>PII</strong> · <strong>dữ liệu y tế</strong> · <strong>data retention</strong> (giữ bao lâu, khi nào xoá).</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">2</span>Giao tiếp và tác phong (4.7)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Ngôn ngữ</td><td>Tránh <strong>thuật ngữ, từ viết tắt, tiếng lóng</strong> · thái độ tích cực, tự tin · tôn trọng văn hoá, dùng <strong>chức danh</strong> phù hợp.</td></tr>
+      <tr><td class="port">Lắng nghe</td><td><strong>Active listening</strong>, ghi chú, <strong>không ngắt lời</strong>.</td></tr>
+      <tr><td class="port">Làm rõ</td><td>Hỏi <strong>open-ended questions</strong> để khoanh vùng → <strong>restate the issue</strong> (nhắc lại) để xác nhận hiểu đúng.</td></tr>
+      <tr><td class="port">Đúng giờ · tập trung</td><td>Trễ thì <strong>báo khách trước</strong> · không nghe điện thoại cá nhân, nhắn tin, lướt mạng xã hội khi làm việc.</td></tr>
+      <tr><td class="port">Khách khó tính</td><td><strong>Không cãi, không phòng thủ</strong>, không coi nhẹ vấn đề, không phán xét · <strong>không kể lên mạng xã hội</strong>.</td></tr>
+      <tr><td class="port">Kỳ vọng</td><td>Hẹn <strong>timeline</strong> và giữ đúng, báo tình trạng · đưa lựa chọn sửa hoặc thay · <strong>documentation</strong> dịch vụ đã làm · <strong>follow up</strong> sau đó.</td></tr>
+      <tr><td class="port">Tài liệu riêng tư</td><td>Giấy tờ, file trên máy tính, desktop, máy in của khách: <strong>không đọc, không chạm, không kể</strong>.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">3</span>Scripting (4.8)</h2>
+  <div class="fig-row">
+    <div class="fig" data-fig="scripttypes" data-caption="Sáu phần mở rộng script cần nhận ra ngay"></div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td class="port">Use cases</td><td>Tự động hoá việc lặp lại · khởi động lại máy · <strong>remap ổ mạng</strong> · cài ứng dụng · <strong>backup tự động</strong> · <strong>thu thập thông tin</strong> (serial, dung lượng) · chạy update.</td></tr>
+      <tr><td class="port">Rủi ro</td><td>Vô tình đưa <strong>malware</strong> vào (script chép trên mạng) · vô tình <strong>đổi cài đặt hệ thống</strong> · trình duyệt hoặc máy <strong>crash</strong> vì dùng tài nguyên sai (vòng lặp vô hạn ăn hết RAM).</td></tr>
+      <tr><td class="port">Cách làm an toàn</td><td>Chỉ chạy script đã hiểu, từ nguồn tin cậy · <strong>thử trong sandbox</strong> trước · đi qua quản lý thay đổi (Bài 21).</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">4</span>Truy cập từ xa (4.9)</h2>
+  <div class="scene wide" data-scene="remote"></div>
+  <div class="fig-row">
+    <div class="fig" data-fig="remoteaccess" data-caption="Công cụ từ xa: dùng làm gì, cổng nào, bảo vệ thế nào"></div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td class="port">RDP</td><td>Phiên desktop Windows đầy đủ, <strong>3389</strong>. Không mở thẳng ra internet: đặt sau <strong>VPN</strong>, bật MFA, NLA.</td></tr>
+      <tr><td class="port">VNC</td><td>Chia sẻ màn hình <strong>đa nền tảng</strong>, thường <strong>5900</strong>. Mã hoá yếu → chạy qua VPN hoặc SSH.</td></tr>
+      <tr><td class="port">SSH</td><td>Dòng lệnh mã hoá, <strong>22</strong>, cho Linux và thiết bị mạng. Thay Telnet (23).</td></tr>
+      <tr><td class="port">VPN</td><td>Đường hầm mã hoá vào mạng nội bộ; RDP, chia sẻ file chạy bên trong.</td></tr>
+      <tr><td class="port">MSRA · Quick Assist</td><td>Microsoft Remote Assistance: <strong>người dùng gửi lời mời</strong>, đang ngồi tại máy, xem cùng màn hình. Khác RDP (đăng nhập phiên riêng).</td></tr>
+      <tr><td class="port">RMM</td><td>Remote monitoring and management: nhà cung cấp dịch vụ IT (MSP) giám sát, vá, sửa nhiều máy. Tài khoản RMM bị lộ thì mất tất cả.</td></tr>
+      <tr><td class="port">SPICE</td><td>Giao thức hiển thị <strong>máy ảo</strong> (KVM/QEMU).</td></tr>
+      <tr><td class="port">Third-party tools</td><td>Chia sẻ màn hình, họp video, truyền file, quản lý desktop. Hợp pháp nhưng hay bị <strong>kẻ lừa đảo</strong> bảo nạn nhân cài.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">5</span>AI cơ bản (4.10)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Application integration</td><td>AI gắn vào ứng dụng có sẵn: trợ lý viết email, tóm tắt ticket, gợi ý cách sửa.</td></tr>
+      <tr><td class="port">Policy</td><td><strong>Appropriate use</strong> (được dùng vào việc gì) · <strong>plagiarism</strong> (nộp bài AI viết như của mình).</td></tr>
+      <tr><td class="port">Limitations</td><td><strong>Hallucination</strong> (bịa ra, nói rất tự tin) · <strong>bias</strong> (lệch do dữ liệu huấn luyện) · <strong>accuracy</strong> (có thể sai, cũ) → luôn kiểm tra lại.</td></tr>
+      <tr><td class="port">Private vs public</td><td><strong>Public</strong>: dữ liệu bạn dán vào có thể bị lưu, dùng để huấn luyện → không dán dữ liệu khách hàng, mật khẩu. <strong>Private</strong>: chạy trong công ty, dữ liệu không ra ngoài. Cân nhắc data security, data source, data privacy.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: CompTIA 220-1202 V15 Exam Objectives 4.6–4.10; NIST SP 800-86; tài liệu Microsoft (Remote Desktop, Remote Assistance, Quick Assist, PowerShell); <a href="https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/220-1202-training-course/">Professor Messer 220-1202</a>.</p>
+
+  <h2><span class="num">6</span>Luyện nhớ: gõ ra, đừng nhìn</h2>
+  <p>Bốn bộ thẻ: Sự cố · giấy phép · dữ liệu (11), Giao tiếp (12), Scripting (11), Truy cập từ xa · AI (13). Mỗi lần làm một bộ cũng được.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="drill"></div>
+
+  <h2><span class="num">7</span>Tình huống kiểu đề thi</h2>
+  <p>Chọn cách <strong>cẩn thận, chuyên nghiệp, đúng quy trình</strong>, kể cả khi có đáp án nhanh hơn.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget quiz">
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">1. While replacing a hard drive, a technician notices files on the user's PC that appear to be illegal. What should the technician do FIRST?</span>
+        <span class="vi-t">Khi đang thay ổ cứng, kỹ thuật viên thấy trên PC người dùng có các file trông như phạm pháp. Kỹ thuật viên nên làm gì TRƯỚC?</span></p>
+      <ol class="opts"><li>Delete the files and finish the repair</li><li>Stop and report it to management according to policy</li><li>Ask the user to explain the files</li><li>Copy the files to a USB drive to show coworkers</li><li>Email the files to a personal account as evidence</li></ol>
+      <p class="why">Không xoá, không tự điều tra, không kể. Báo quản lý theo chính sách.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">2. A seized laptop passed from the technician to a manager and then to the police. Which document records each of these hand-offs?</span>
+        <span class="vi-t">Một laptop bị thu giữ được chuyển từ kỹ thuật viên sang quản lý rồi sang cảnh sát. Tài liệu nào ghi lại từng lần chuyển tay này?</span></p>
+      <ol class="opts"><li>EULA</li><li>SLA</li><li>Change request</li><li>Chain of custody</li><li>Knowledge base article</li></ol>
+      <p class="why">Chain of custody: ai giữ, lúc nào, vì sao.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">3. An investigator must examine a suspect's drive without changing any data on it. What should be done?</span>
+        <span class="vi-t">Người điều tra phải xem ổ của nghi phạm mà không làm thay đổi dữ liệu trên đó. Nên làm gì?</span></p>
+      <ol class="opts"><li>Make a copy of the drive and examine the copy</li><li>Boot the suspect's PC and browse the files</li><li>Run Disk Cleanup first</li><li>Defragment the drive</li><li>Format the drive and reinstall the OS</li></ol>
+      <p class="why">Copy of drive giữ nguyên bản gốc (data integrity and preservation).</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">4. A small company installed a photo editor licensed "for personal, non-commercial use" on all office PCs. What is the issue?</span>
+        <span class="vi-t">Một công ty nhỏ cài phần mềm chỉnh ảnh có giấy phép "cho cá nhân, phi thương mại" lên mọi PC văn phòng. Vấn đề là gì?</span></p>
+      <ol class="opts"><li>The license has expired</li><li>The software is open-source</li><li>A personal-use license is being used for corporate use</li><li>DRM blocks the installation</li><li>The editor needs a newer version of Windows</li></ol>
+      <p class="why">Personal use ≠ corporate use → cần mua giấy phép doanh nghiệp.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">5. Which of the following is an example of regulated data that requires special protection?</span>
+        <span class="vi-t">Trường hợp nào dưới đây là dữ liệu được quản lý, cần bảo vệ đặc biệt?</span></p>
+      <ol class="opts"><li>The company's public price list</li><li>Customers' credit card numbers</li><li>The office Wi-Fi guest network name</li><li>A product brochure</li><li>The company's public phone number</li></ol>
+      <p class="why">Thông tin thẻ thanh toán là regulated data, giống PII, giấy tờ nhà nước cấp, dữ liệu y tế.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">6. A user explains a long problem with their email. What is the BEST way for the technician to confirm understanding?</span>
+        <span class="vi-t">Người dùng giải thích dài dòng về sự cố email. Cách TỐT NHẤT để kỹ thuật viên xác nhận mình hiểu đúng là gì?</span></p>
+      <ol class="opts"><li>Start fixing immediately</li><li>Interrupt to ask about the PC model</li><li>Tell the user that the problem is common</li><li>Restate the issue back to the user</li><li>Ask the user to write a formal report</li></ol>
+      <p class="why">Nghe hết, rồi nhắc lại (restate) để xác nhận.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">7. A customer shouts that this is the third time their PC has failed and blames the technician. What should the technician do?</span>
+        <span class="vi-t">Khách hàng quát rằng đây là lần thứ ba PC hỏng và đổ lỗi cho kỹ thuật viên. Kỹ thuật viên nên làm gì?</span></p>
+      <ol class="opts"><li>Stay calm, listen without arguing, and focus on fixing the problem</li><li>Explain that it is the customer's fault</li><li>Leave and send someone else without telling the customer</li><li>Post about the customer on social media later</li><li>Tell the customer to calm down and stop shouting</li></ol>
+      <p class="why">Không cãi, không phòng thủ, không kể lên mạng. Tập trung vào vấn đề.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">8. A technician is running 30 minutes late for an appointment at a customer's office. What should the technician do?</span>
+        <span class="vi-t">Kỹ thuật viên sẽ tới văn phòng khách trễ 30 phút. Nên làm gì?</span></p>
+      <ol class="opts"><li>Arrive late without saying anything</li><li>Skip the appointment and reschedule by email next week</li><li>Contact the customer before the appointment time</li><li>Ask the customer to fix it themselves</li><li>Send a text message after the job is finished</li></ol>
+      <p class="why">Be on time; trễ thì báo trước.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">9. Which file extension identifies a PowerShell script?</span>
+        <span class="vi-t">Phần mở rộng nào là script PowerShell?</span></p>
+      <ol class="opts"><li>.bat</li><li>.ps1</li><li>.sh</li><li>.vbs</li><li>.py</li></ol>
+      <p class="why">.ps1 = PowerShell · .bat = cmd · .sh = Linux shell · .vbs = VBScript.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">10. A technician wants every user's H: drive to point to their home folder on the file server each time they sign in. What should be used?</span>
+        <span class="vi-t">Kỹ thuật viên muốn ổ H: của mọi người dùng trỏ tới thư mục riêng trên file server mỗi lần đăng nhập. Nên dùng gì?</span></p>
+      <ol class="opts"><li>A DRM policy</li><li>An SLA</li><li>The chain of custody</li><li>A sign-in script that remaps network drives</li><li>A safety data sheet</li></ol>
+      <p class="why">Remapping network drives là use case kinh điển của script.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">11. A technician downloads a cleanup script from a forum and runs it on all PCs. Several PCs lose their network settings. Which risk did this show?</span>
+        <span class="vi-t">Kỹ thuật viên tải một script dọn dẹp từ diễn đàn và chạy trên mọi PC. Vài PC mất cài đặt mạng. Điều này cho thấy rủi ro nào?</span></p>
+      <ol class="opts"><li>Inadvertently changing system settings</li><li>Plagiarism</li><li>Hallucination</li><li>Time drift</li><li>Bias</li></ol>
+      <p class="why">Script lạ có thể đổi cài đặt hệ thống hoặc mang malware. Thử trong sandbox trước.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">12. A user is on the phone and wants a helpdesk technician to see their screen while they keep working. The user will send an invitation. Which tool fits BEST?</span>
+        <span class="vi-t">Người dùng đang gọi điện và muốn kỹ thuật viên helpdesk thấy màn hình của mình trong khi họ vẫn đang làm việc. Người dùng sẽ gửi lời mời. Công cụ nào phù hợp NHẤT?</span></p>
+      <ol class="opts"><li>SSH</li><li>SPICE</li><li>Microsoft Remote Assistance</li><li>A VPN only</li><li>Telnet</li></ol>
+      <p class="why">MSRA/Quick Assist: người dùng mời và cùng xem màn hình. RDP thì đăng nhập phiên riêng.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">13. An administrator needs encrypted command-line access to a Linux web server. Which should be used?</span>
+        <span class="vi-t">Quản trị viên cần truy cập dòng lệnh có mã hoá vào một web server Linux. Nên dùng gì?</span></p>
+      <ol class="opts"><li>Telnet on port 23</li><li>SSH on port 22</li><li>RDP on port 3389</li><li>VNC on port 5900</li><li>FTP on port 21</li></ol>
+      <p class="why">SSH (22) mã hoá. Telnet không mã hoá. RDP và VNC là giao diện đồ hoạ.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">14. A company's file server has RDP open directly to the internet and logs show thousands of failed sign-ins. What is the BEST fix?</span>
+        <span class="vi-t">File server của công ty mở RDP thẳng ra internet và log cho thấy hàng nghìn lần đăng nhập thất bại. Cách sửa TỐT NHẤT là gì?</span></p>
+      <ol class="opts"><li>Change the RDP port to 3390</li><li>Disable the firewall</li><li>Install VNC instead</li><li>Allow RDP only through a VPN and require MFA</li><li>Turn off logging to reduce the number of alerts</li></ol>
+      <p class="why">Đổi cổng chỉ làm chậm kẻ tấn công. Đặt RDP sau VPN và bật MFA.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">15. An AI assistant suggests a registry key that does not exist in any version of Windows. Which AI limitation is this?</span>
+        <span class="vi-t">Trợ lý AI gợi ý một khoá registry không tồn tại trong bất kỳ phiên bản Windows nào. Đây là giới hạn nào của AI?</span></p>
+      <ol class="opts"><li>Hallucination</li><li>Bias</li><li>Plagiarism</li><li>Data retention</li><li>Application integration</li></ol>
+      <p class="why">Hallucination: AI bịa ra thông tin nhưng nói rất tự tin. Luôn kiểm tra lại.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">16. A technician wants AI help summarizing tickets that contain customer names and phone numbers. Which option BEST protects the data?</span>
+        <span class="vi-t">Kỹ thuật viên muốn AI giúp tóm tắt các ticket có tên và số điện thoại khách hàng. Lựa chọn nào bảo vệ dữ liệu TỐT NHẤT?</span></p>
+      <ol class="opts"><li>Paste the tickets into a free public chatbot</li><li>Email the tickets to a personal account and use AI at home</li><li>Use the company's approved private AI tool</li><li>Post the tickets in an online forum and ask for help</li><li>Remove only the ticket numbers and use a public chatbot</li></ol>
+      <p class="why">Public AI có thể lưu và dùng dữ liệu. Dùng công cụ private đã được công ty duyệt.</p>
+    </div>
+  </div>
+
+  <div class="callout ok">
+    <p><strong>Bạn đã thắng khi:</strong> làm hết bốn bộ thẻ, quiz đúng ≥ 14/16.
+    Đây là <strong>bài học cuối cùng của Core 2</strong>. Bước tiếp theo (theo <a href="../reference/lo-trinh-30-ngay.html">lộ trình</a>): <a href="../tests/c2-4-operational-procedures.html"><strong>kiểm tra chương Operational Procedures</strong></a> (Bài 21–22), rồi đề thi thử Core 2.</p>
+  </div>
+
+  <div class="results-export"></div>
+
+  <h2><span class="num">8</span>Nguồn chính nên xem</h2>
+  <p>
+    Professor Messer, các video 4.6 – 4.10 trong <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/220-1202-training-course/">220-1202 Training Course</a></strong>
+    (incident response, licensing, communication, scripting, remote access, AI). Xem video trước, rồi làm phần thẻ và quiz.
+  </p>
+
+  <div class="ask">
+    💬 <strong>Có chỗ nào chưa rõ?</strong> Hỏi lại thầy (Claude) ngay trong cuộc trò chuyện. Ví dụ: "Remote Assistance khác RDP thế nào?",
+    "vì sao đổi cổng RDP không đủ?", "open-source có được dùng cho công ty không?".
+  </div>
+
+  <nav class="nav-foot">
+    <a href="../lessons/0021-ticket-thay-doi-backup-an-toan.html">← Bài 21 · Ticket, thay đổi, backup, an toàn</a>
+    <a href="../reference/su-co-giao-tiep-script-tu-xa-ai.html">Bảng tra Bài 22 →</a>
+    <a href="../tests/c2-4-operational-procedures.html">📝 Kiểm tra chương Operational Procedures →</a>
+  </nav>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+
+<script src="../assets/results.js?v=8"></script>
+<script src="../assets/quiz.js?v=7"></script>
+<script src="../assets/data-weak.js?v=34"></script>
+<script src="../assets/data-ops-people.js?v=2"></script>
+<script src="../assets/drill.js?v=11"></script>
+<script src="../assets/figures.js?v=35"></script>
+<script>
+  const OPEN = WEAK_CARDS.filter((c) => !c.once);
+  const REPEAT = OPEN.filter((c) => /booting a workstation from their own USB|roaming profile|keeps Documents on the server|which step is done LAST/.test(c.q));
+  Drill.mount(document.getElementById("warmup"), { modes: { "Review · Bài 21, kiểm tra Software Troubleshooting, thẻ sai nhiều lần, Bài 20": Drill.mix([
+    [{ w21: OPEN.filter((c) => c.w21) }, 3], [{ swt: OPEN.filter((c) => c.swt && !REPEAT.includes(c)) }, 3], [{ rep: REPEAT }, 3], [{ w20: OPEN.filter((c) => c.w20) }, 3]
+  ]) } });
+  Drill.mount(document.getElementById("drill"), { modes: OPS_PEOPLE_DECKS });
+</script>
+<script src="../assets/data-notebook.js?v=9"></script>
+<script src="../assets/notebook.js?v=2"></script>
+<script src="../assets/data-scenes-2.js?v=1"></script>
+<script src="../assets/scene.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

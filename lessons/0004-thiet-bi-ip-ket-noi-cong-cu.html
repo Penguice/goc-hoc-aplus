@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 04 · Thiết bị, IP, kết nối, công cụ — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/scene.css?v=3">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<script src="../assets/lang.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+
+  <p class="kicker">Bài 04 · Core 1 (220-1201) · Objectives 2.5 – 2.8 · ~45 phút</p>
+  <h1>Thiết bị, địa chỉ IP, đường truyền và đồ nghề: khép lại phần Networking</h1>
+  <p class="lede">Máy báo 169.254.x.x, camera PoE không lên, cần dò sợi cáp không nhãn trong tủ mạng: đây là những việc helpdesk làm hằng tuần, và cũng là phần cuối của domain chiếm 23% đề Core 1.</p>
+  <div class="meta">
+    <span>Kỹ năng: nhận ra thiết bị/công cụ theo mô tả; đọc một địa chỉ IP và chẩn đoán</span>
+    <span><a href="../reference/thiet-bi-ip.html">Bảng tra Bài 04</a></span>
+    <span><a href="../reference/lo-trinh-30-ngay.html">Lộ trình</a></span>
+  </div>
+
+  <h2><span class="num">0</span>Khởi động: ôn Bài 01–03 (5 phút)</h2>
+  <p>12 thẻ trộn, ưu tiên những thẻ bạn đang yếu. Gõ từ trí nhớ, đừng mở lại bài cũ.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="warmup"></div>
+
+  <h2><span class="num">1</span>Thiết bị mạng (2.5)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Router</td><td>Chuyển gói giữa các <strong>subnet IP</strong> theo bảng định tuyến (layer 3). Muốn hai VLAN nói chuyện cần router — Bài 02.</td></tr>
+      <tr><td class="port">Switch</td><td>Chuyển frame theo <strong>địa chỉ MAC</strong> đích. <em>Unmanaged</em>: cắm là chạy, cả switch là một VLAN, không cấu hình. <em>Managed</em>: VLAN từng cổng, ưu tiên lưu lượng, SNMP, port mirroring.</td></tr>
+      <tr><td class="port">Access point</td><td>Nối mạng có dây ↔ không dây, chuyển theo MAC, <strong>không định tuyến</strong>.</td></tr>
+      <tr><td class="port">Patch panel</td><td>Điểm kết thúc của cáp cố định từ bàn làm việc (mặt sau punch-down, mặt trước RJ45). Đổi cổng switch chỉ cần đổi dây patch ngắn.</td></tr>
+      <tr><td class="port">Firewall</td><td>Truyền thống: lọc theo <strong>số cổng</strong> TCP/UDP. Next-generation: lọc theo <strong>ứng dụng</strong>. Thường kiêm VPN concentrator và router.</td></tr>
+      <tr><td class="port">Cable modem</td><td>Internet qua cáp đồng trục truyền hình (chuẩn <strong>DOCSIS</strong>), đầu ra Ethernet.</td></tr>
+      <tr><td class="port">DSL modem</td><td>Internet qua đôi dây điện thoại.</td></tr>
+      <tr><td class="port">ONT</td><td><em>Optical network terminal</em>: chuyển cáp quang của nhà mạng sang cáp đồng trong nhà; là ranh giới trách nhiệm giữa nhà mạng và khách.</td></tr>
+      <tr><td class="port">NIC · MAC</td><td>Card mạng phải khớp loại mạng (tốc độ, đồng hay quang). Mỗi cổng có một <strong>MAC address</strong> riêng.</td></tr>
+    </tbody>
+  </table>
+
+  <p>Ngoài đời chúng trông thế này:</p>
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/rack-switch-patch-panel.jpg"><img src="../assets/img/rack-switch-patch-panel.jpg" alt="Patch panel + switch trong tủ rack — Trên: các patch panel (cáp cố định từ bàn làm việc) · dưới: switch, nối bằng dây patch ngắn." loading="lazy"></a><figcaption><strong>Patch panel + switch trong tủ rack</strong>Trên: các patch panel (cáp cố định từ bàn làm việc) · dưới: switch, nối bằng dây patch ngắn.<span class="credit">Ảnh: Dsimic · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:19-inch_rackmount_Ethernet_switches_and_patch_panels.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/access-point.jpg"><img src="../assets/img/access-point.jpg" alt="Wireless access point — Nối mạng có dây ↔ không dây, không định tuyến." loading="lazy"></a><figcaption><strong>Wireless access point</strong>Nối mạng có dây ↔ không dây, không định tuyến.<span class="credit">Ảnh: Rodrigo César · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Access-point-wireless.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/cable-modem.jpg"><img src="../assets/img/cable-modem.jpg" alt="Cable modem — Internet qua cáp đồng trục truyền hình (DOCSIS), ra cổng Ethernet." loading="lazy"></a><figcaption><strong>Cable modem</strong>Internet qua cáp đồng trục truyền hình (DOCSIS), ra cổng Ethernet.<span class="credit">Ảnh: VulcanSphere · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:ARRIS_CM820B_DOCSIS_Cable_Modem.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/ont.jpg"><img src="../assets/img/ont.jpg" alt="ONT (bên trong) — Cáp quang vào → ra RJ45 (data), RJ11 (voice), đầu F đồng trục (video)." loading="lazy"></a><figcaption><strong>ONT (bên trong)</strong>Cáp quang vào → ra RJ45 (data), RJ11 (voice), đầu F đồng trục (video).<span class="credit">Ảnh: Zuzu · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Tellabs_ONT611_close-up.jpeg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+
+  <h3>PoE — cấp điện qua dây mạng</h3>
+  <p>
+    Nguồn PoE đến từ <strong>switch có PoE</strong> (endspan) hoặc <strong>PoE injector</strong> đặt giữa switch thường và thiết bị (midspan).
+    Chuẩn mới tương thích ngược với thiết bị cũ, nhưng thiết bị cần PoE++ sẽ <em>không</em> chạy trên cổng PoE/PoE+.
+    <span class="side">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/network-devices-220-1201/">Network Devices – 220-1201 (2.5)</a>.</span>
+  </p>
+  <table>
+    <tbody>
+      <tr><td class="port">PoE</td><td>802.3af</td><td><strong>15.4 W</strong> · 350 mA</td></tr>
+      <tr><td class="port">PoE+</td><td>802.3at</td><td><strong>25.5 W</strong> · 600 mA</td></tr>
+      <tr><td class="port">PoE++</td><td>802.3bt</td><td><strong>51 W</strong> (600 mA) hoặc <strong>71.3 W</strong> (960 mA)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/poe-injector.jpg"><img src="../assets/img/poe-injector.jpg" alt="PoE injector — Đặt giữa switch thường và thiết bị để cấp điện qua dây mạng (midspan)." loading="lazy"></a><figcaption><strong>PoE injector</strong>Đặt giữa switch thường và thiết bị để cấp điện qua dây mạng (midspan).<span class="credit">Ảnh: deavmi · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Power_over_Ethernet_injector.jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+
+  <h2><span class="num">2</span>Địa chỉ IP trong mạng SOHO (2.6)</h2>
+  <div class="scene wide" data-scene="nat"></div>
+  <p>
+    <strong>IPv4</strong>: 32 bit, bốn octet thập phân 0–255 (ví dụ <code>192.168.1.131</code>).
+    <strong>IPv6</strong>: 128 bit, các nhóm hex 16 bit ngăn bởi dấu hai chấm; subnet mặc định là <code>/64</code>.
+    <span class="side">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/ipv4-and-ipv6-220-1201/">IPv4 and IPv6 – 220-1201 (2.6)</a>.</span>
+  </p>
+  <h3>Ba dải private — phải thuộc nguyên văn</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">10.x.x.x</td><td><code>10.0.0.0 – 10.255.255.255</code></td></tr>
+      <tr><td class="port">172.16–31</td><td><code>172.16.0.0 – 172.31.255.255</code> — <strong>bẫy</strong>: 172.32.x.x là public</td></tr>
+      <tr><td class="port">192.168</td><td><code>192.168.0.0 – 192.168.255.255</code></td></tr>
+    </tbody>
+  </table>
+  <p>
+    Địa chỉ private chỉ dùng trong mạng nội bộ; ra Internet phải qua <strong>NAT</strong> để nhiều máy dùng chung một địa chỉ <strong>public</strong>.
+  </p>
+  <h3>Bốn thiết lập của một máy, và khi nào chúng sai</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">IP address</td><td>Duy nhất trong mạng. <em>Static</em> (đặt tay hoặc DHCP reservation) hay <em>dynamic</em> (DHCP cấp).</td></tr>
+      <tr><td class="port">Subnet mask</td><td>Cùng với IP cho biết máy thuộc subnet nào (ví dụ <code>255.255.255.0</code>).</td></tr>
+      <tr><td class="port">Gateway</td><td>IP của router để đi ra ngoài subnet (ví dụ <code>192.168.1.1</code>). Sai gateway → trong LAN vẫn chạy, ra ngoài thì không.</td></tr>
+      <tr><td class="port">DNS server</td><td>Sai DNS → vào bằng IP được, bằng tên không được (Bài 02).</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <p><strong>APIPA = 169.254.x.x.</strong> Khi không nhận được phản hồi DHCP, hệ điều hành tự chọn ngẫu nhiên một địa chỉ trong
+    <code>169.254.1.0 – 169.254.254.255</code> (kiểm tra trùng bằng ARP). Chỉ nói chuyện được trong subnet, không ra Internet.
+    <strong>Thấy 169.254 → nghĩ ngay "máy không liên lạc được DHCP server".</strong></p>
+  </div>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/assigning-ip-addresses-220-1201/">Assigning IP Addresses – 220-1201 (2.6)</a>.</p>
+
+  <h2><span class="num">3</span>Kiểu kết nối Internet và kiểu mạng (2.7)</h2>
+  <table>
+    <thead><tr><th>Kết nối</th><th>Đặc điểm để nhận ra trong đề</th></tr></thead>
+    <tbody>
+      <tr><td class="port">Satellite</td><td>Vùng xa xôi; cần tầm nhìn thẳng; mưa to gây <em>rain fade</em>; độ trễ cao (~0.5 s khứ hồi), vệ tinh quỹ đạo thấp như Starlink 25–60 ms.</td></tr>
+      <tr><td class="port">Fiber</td><td>Ánh sáng qua cáp quang; băng thông lớn, xa; đắt hơn cáp đồng.</td></tr>
+      <tr><td class="port">Cable</td><td>Cáp đồng trục truyền hình, DOCSIS; thường 50 Mbps – 1 Gbps+.</td></tr>
+      <tr><td class="port">DSL</td><td>Dây điện thoại; <strong>bất đối xứng</strong> (ADSL: tải xuống nhanh hơn); xa tổng đài thì chậm, giới hạn ~10,000 feet.</td></tr>
+      <tr><td class="port">Cellular</td><td>Mạng di động. <em>Tethering</em> = chia cho một máy; <em>hotspot</em> = cho nhiều máy.</td></tr>
+      <tr><td class="port">WISP</td><td>Nhà mạng không dây cho vùng không có cáp/điện thoại; cần <strong>ăng-ten ngoài trời</strong>.</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>Mạng</th><th>Phạm vi</th></tr></thead>
+    <tbody>
+      <tr><td class="port">PAN</td><td>Quanh một người: Bluetooth, NFC, đồng hồ.</td></tr>
+      <tr><td class="port">LAN · WLAN</td><td>Một tầng / tòa nhà / cụm tòa nhà; WLAN là LAN không dây 802.11.</td></tr>
+      <tr><td class="port">MAN</td><td>Một thành phố, nằm giữa LAN và WAN (Metro Ethernet).</td></tr>
+      <tr><td class="port">WAN</td><td>Giữa thành phố, quốc gia, châu lục.</td></tr>
+      <tr><td class="port">SAN</td><td>Mạng lưu trữ tốc độ cao, truy cập ở mức <strong>block</strong>; máy thấy như ổ đĩa cục bộ.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/internet-connection-types-220-1201/">Internet Connection Types</a>, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/network-types-220-1201/">Network Types</a> – 220-1201 (2.7).</p>
+
+  <h2><span class="num">4</span>Đồ nghề mạng (2.8)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Cable stripper</td><td>Tuốt vỏ ngoài dây cáp.</td></tr>
+      <tr><td class="port">Crimper</td><td>Bấm đầu RJ45 vào dây.</td></tr>
+      <tr><td class="port">Punchdown tool</td><td>Nhấn và cắt dây vào punch-down block / mặt sau patch panel.</td></tr>
+      <tr><td class="port">Cable tester</td><td>Kiểm thông mạch: chân 1 nối chân 1… Phát hiện dây đứt/đấu chéo; không kiểm chất lượng tín hiệu.</td></tr>
+      <tr><td class="port">Toner probe</td><td>Máy phát tone ở một đầu + đầu dò cảm ứng → <strong>tìm đầu kia</strong> của sợi cáp không nhãn.</td></tr>
+      <tr><td class="port">Loopback plug</td><td>Nối chân phát về chân nhận để kiểm tra <strong>chính cổng mạng</strong>, không phải dây.</td></tr>
+      <tr><td class="port">Wi-Fi analyzer</td><td>Xem kênh đang dùng, cường độ tín hiệu, nhiễu từ mạng lân cận.</td></tr>
+      <tr><td class="port">Network tap</td><td>Chèn vào đường truyền để <strong>sao chép lưu lượng</strong> cho bắt gói. Thay thế: port mirroring trên managed switch.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/network-tools-220-1201/">Network Tools – 220-1201 (2.8)</a>.</p>
+  <div class="callout">
+    <p><strong>Thứ tự làm một sợi cáp:</strong> stripper (tuốt vỏ) → crimper (bấm đầu) → cable tester (kiểm tra).
+    Đầu kia gắn vào patch panel thì dùng punchdown tool thay cho crimper.</p>
+  </div>
+
+  <p>Đồ nghề thật — nhìn kỹ hình dạng, đề có thể cho ảnh rồi hỏi "Which tool is shown?":</p>
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/tools-kit.jpg"><img src="../assets/img/tools-kit.jpg" alt="Bộ đồ nghề mạng — Từ trái: cable stripper, cable tester (2 khối: master + remote), punchdown tool, crimper RJ45." loading="lazy"></a><figcaption><strong>Bộ đồ nghề mạng</strong>Từ trái: cable stripper, cable tester (2 khối: master + remote), punchdown tool, crimper RJ45.<span class="credit">Ảnh: www.heimnetzwerke.net · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Cable_stripper,_cable_tester_(RJ45,_RJ11),_LSA-Tool_and_crimping_tool.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/crimper.jpg"><img src="../assets/img/crimper.jpg" alt="Crimper — Kìm bấm đầu RJ45/RJ11 — ép tiếp điểm xuyên qua vỏ dây." loading="lazy"></a><figcaption><strong>Crimper</strong>Kìm bấm đầu RJ45/RJ11 — ép tiếp điểm xuyên qua vỏ dây.<span class="credit">Ảnh: Adamantios · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Crimping-pliers-pro-RJ-0a.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/punchdown-tool.jpg"><img src="../assets/img/punchdown-tool.jpg" alt="Punchdown tool — Nhấn dây vào punch-down block / mặt sau patch panel và cắt phần thừa." loading="lazy"></a><figcaption><strong>Punchdown tool</strong>Nhấn dây vào punch-down block / mặt sau patch panel và cắt phần thừa.<span class="credit">Ảnh: Adamantios · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Punch-down-tool-Krone-and-110-0a.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/toner-probe.jpg"><img src="../assets/img/toner-probe.jpg" alt="Toner probe — Trái: đầu dò (probe) · phải: máy phát tone kẹp vào một đầu dây." loading="lazy"></a><figcaption><strong>Toner probe</strong>Trái: đầu dò (probe) · phải: máy phát tone kẹp vào một đầu dây.<span class="credit">Ảnh: Adamantios · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Tone-generator-and-wire-tracker-0a.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/cable-tester.jpg"><img src="../assets/img/cable-tester.jpg" alt="Cable tester — Kiểm thông mạch từng chân giữa hai đầu cáp." loading="lazy"></a><figcaption><strong>Cable tester</strong>Kiểm thông mạch từng chân giữa hai đầu cáp.<span class="credit">Ảnh: Smial (talk) · FAL · <a href="https://commons.wikimedia.org/wiki/File:Network_cable_tester_IMGP1639_smial_wp.jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+
+  <h2><span class="num">5</span>Luyện nhớ: gõ ra, đừng nhìn</h2>
+  <p>Bốn bộ thẻ. Bộ "IP addressing" có các câu private/public — làm kỹ, đây là chỗ đề hay gài bẫy.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="drill"></div>
+
+  <h2><span class="num">6</span>Tình huống kiểu đề thi</h2>
+  <p>Ba câu cuối trộn kiến thức Bài 01–03.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget quiz">
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">1. A user's laptop shows an IP address of 169.254.12.88 and cannot reach the internet. Which of the following is the MOST likely cause?</span>
+        <span class="vi-t">Laptop có IP 169.254.12.88 và không ra được Internet. Nguyên nhân nhiều khả năng nhất?</span></p>
+      <ol class="opts">
+        <li>The DHCP server could not be reached</li>
+        <li>The DNS server returned the wrong record</li>
+        <li>The default gateway address is set incorrectly</li>
+        <li>The switch port has PoE power disabled</li><li>The Wi-Fi password was entered twice</li>
+      </ol>
+      <p class="why">169.254.x.x là APIPA — máy không nhận được phản hồi từ DHCP server.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">2. Which of the following IP addresses is a public address?</span>
+        <span class="vi-t">Địa chỉ nào dưới đây là public?</span></p>
+      <ol class="opts"><li>10.172.16.1</li><li>172.16.40.2</li><li>172.40.16.2</li><li>192.168.0.1</li><li>10.0.0.1</li></ol>
+      <p class="why">172.40.x.x nằm ngoài dải 172.16–172.31 nên là public. Ba địa chỉ còn lại đều private.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">3. A user can access file servers on the local subnet but cannot reach any website, even by IP address. Other users are unaffected. Which setting on the user's computer should be checked FIRST?</span>
+        <span class="vi-t">Người dùng vào được file server trong cùng subnet nhưng không vào được website nào, kể cả bằng IP. Người khác bình thường. Nên kiểm tra thiết lập nào TRƯỚC TIÊN trên máy này?</span></p>
+      <ol class="opts"><li>DNS server</li><li>Default gateway</li><li>Subnet prefix</li><li>MAC address</li><li>Host name</li></ol>
+      <p class="why">Trong subnet chạy, ra ngoài (kể cả bằng IP) không chạy → gateway. Nếu chỉ lỗi khi dùng tên thì mới là DNS.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">4. A new IP camera requires 25 W of power. The switch does not support PoE. Which of the following should the technician install?</span>
+        <span class="vi-t">Camera IP mới cần 25 W. Switch không hỗ trợ PoE. Kỹ thuật viên nên lắp gì?</span></p>
+      <ol class="opts"><li>A loopback plug</li><li>A patch panel</li><li>A network tap</li><li>A PoE+ injector</li><li>A cable tester</li></ol>
+      <p class="why">25 W vượt PoE gốc (15.4 W), nằm trong PoE+ (25.5 W). Switch không có PoE → dùng injector.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">5. A technician needs to configure VLANs on individual ports and mirror traffic to a monitoring tool. Which type of switch is required?</span>
+        <span class="vi-t">Kỹ thuật viên cần cấu hình VLAN cho từng cổng và mirror lưu lượng sang công cụ giám sát. Cần loại switch nào?</span></p>
+      <ol class="opts"><li>Managed switch</li><li>Unmanaged switch</li><li>Patch panel</li><li>Access point</li><li>Hub</li></ol>
+      <p class="why">Chỉ managed switch có VLAN từng cổng, SNMP, port mirroring.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">6. A farmhouse has no cable or telephone service. The owner wants home internet with low latency and installs an outdoor antenna pointed at a nearby tower. Which connection type is this?</span>
+        <span class="vi-t">Trang trại không có cáp hay điện thoại. Chủ nhà muốn Internet độ trễ thấp và lắp ăng-ten ngoài trời hướng về trạm phát gần đó. Đây là loại kết nối nào?</span></p>
+      <ol class="opts"><li>DSL</li><li>WISP</li><li>Cable</li><li>Fiber</li><li>Satellite</li></ol>
+      <p class="why">WISP: nhà mạng không dây cho vùng không có hạ tầng cáp/điện thoại, cần ăng-ten ngoài trời.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">7. A customer's internet becomes unusable during heavy storms, and online games always feel delayed. Which connection type is the customer MOST likely using?</span>
+        <span class="vi-t">Internet của khách gần như mất khi mưa bão lớn, và chơi game online luôn bị trễ. Khách nhiều khả năng đang dùng loại kết nối nào?</span></p>
+      <ol class="opts"><li>Fiber</li><li>Cable</li><li>Satellite</li><li>DSL</li><li>Dial-up</li></ol>
+      <p class="why">Rain fade + độ trễ cao là dấu hiệu của satellite.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">8. A technician must find which port on the patch panel connects to an unlabeled wall jack in a conference room. Which tool should be used?</span>
+        <span class="vi-t">Kỹ thuật viên cần tìm cổng nào trên patch panel nối tới ổ mạng chưa dán nhãn trong phòng họp. Dùng công cụ nào?</span></p>
+      <ol class="opts"><li>Cable tester</li><li>Loopback plug</li><li>Wi-Fi analyzer</li><li>Toner probe</li><li>Crimper</li></ol>
+      <p class="why">Toner probe: phát tone ở ổ tường, dò bằng đầu dò tại patch panel.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">9. A technician suspects a desktop's built-in network port is faulty rather than the cable. Which tool tests the port itself?</span>
+        <span class="vi-t">Kỹ thuật viên nghi cổng mạng trên bo mạch bị hỏng chứ không phải dây. Công cụ nào kiểm tra chính cổng đó?</span></p>
+      <ol class="opts"><li>Cable tester</li><li>Loopback plug</li><li>Toner probe</li><li>Punchdown tool</li><li>Wi-Fi analyzer</li></ol>
+      <p class="why">Loopback plug đưa tín hiệu phát quay về chân nhận của chính cổng.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">10. Which of the following networks would MOST likely connect a smartwatch and wireless earbuds to a phone?</span>
+        <span class="vi-t">Mạng nào nhiều khả năng nhất nối đồng hồ thông minh và tai nghe không dây với điện thoại?</span></p>
+      <ol class="opts"><li>PAN</li><li>MAN</li><li>SAN</li><li>WAN</li><li>WLAN mesh</li></ol>
+      <p class="why">PAN — mạng cá nhân, thường là Bluetooth (~10 m, Bài 03).</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">11. Several new laptops cannot obtain an IP address. The technician confirms the DHCP server is running. Which port must be open between the clients and the server?</span>
+        <span class="vi-t">Một số laptop mới không xin được IP. Kỹ thuật viên xác nhận DHCP server vẫn chạy. Cổng nào phải thông giữa client và server?</span></p>
+      <ol class="opts"><li>TCP 53</li><li>TCP 67</li><li>UDP 67</li><li>UDP 53</li><li>TCP 80</li></ol>
+      <p class="why">DHCP dùng UDP: server 67, client 68 (Bài 01, 02). Không có DHCP → client rơi vào APIPA.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">12. A company runs its online store on several identical web servers and wants customer requests spread evenly across them. Which of the following should be deployed?</span>
+        <span class="vi-t">Công ty chạy cửa hàng online trên nhiều web server giống nhau và muốn chia đều yêu cầu của khách. Nên triển khai gì?</span></p>
+      <ol class="opts"><li>Proxy server</li><li>Syslog server</li><li>Network tap</li><li>Load balancer</li><li>SIEM</li></ol>
+      <p class="why">Load balancer đứng phía máy chủ để chia tải. Proxy đứng phía người dùng (Bài 03).</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">13. A security analyst wants alerts when failed logins on many different servers are combined into a single suspected attack. Which of the following provides this?</span>
+        <span class="vi-t">Chuyên viên bảo mật muốn nhận cảnh báo khi các lần đăng nhập sai trên nhiều server được ghép thành một cuộc tấn công nghi vấn. Thứ gì làm được việc này?</span></p>
+      <ol class="opts"><li>SIEM</li><li>NTP</li><li>UTM</li><li>NAT</li><li>DHCP</li></ol>
+      <p class="why">SIEM tương quan log từ nhiều nguồn. Syslog chỉ thu thập (Bài 03).</p>
+    </div>
+  </div>
+
+  <div class="callout ok">
+    <p><strong>Bạn đã thắng khi:</strong> làm hết bốn bộ thẻ, quiz đúng ≥ 11/13, và nhìn bất kỳ địa chỉ IPv4 nào cũng nói ngay được:
+    private, public hay APIPA.</p>
+  </div>
+
+  <h2><span class="num">7</span>Nguồn chính nên xem</h2>
+  <p>
+    Professor Messer, 2.5 – 2.8:
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/network-devices-220-1201/">Network Devices (18:01)</a>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/ipv4-and-ipv6-220-1201/">IPv4 and IPv6 (8:45)</a>,
+    <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/assigning-ip-addresses-220-1201/">Assigning IP Addresses (8:26)</a></strong>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/internet-connection-types-220-1201/">Internet Connection Types (7:33)</a>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/network-types-220-1201/">Network Types (4:46)</a>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/network-tools-220-1201/">Network Tools (11:48)</a>.
+    Tổng ~60 phút: nếu thiếu thời gian, ưu tiên <em>Assigning IP Addresses</em> và <em>Network Devices</em>.
+  </p>
+
+  <div class="ask">
+    💬 <strong>Có chỗ nào chưa rõ?</strong> Hỏi lại thầy (Claude) ngay trong cuộc trò chuyện — ví dụ: "subnet mask hoạt động thế nào?",
+    "NAT khác proxy ra sao?".
+  </div>
+
+  <nav class="nav-foot">
+    <a href="0003-wifi-va-dich-vu-mang.html">← Bài 03 · Wi-Fi &amp; dịch vụ mạng</a>
+    <a href="../reference/thiet-bi-ip.html">Bảng tra Bài 04</a>
+    <a href="../tests/c1-2-networking.html">📝 Kiểm tra chương Networking</a>
+    <a href="0005-man-hinh-va-cap.html">Bài 05 · Màn hình, cáp, đầu nối →</a>
+  </nav>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+
+<script src="../assets/results.js?v=8"></script>
+<script src="../assets/quiz.js?v=7"></script>
+<script src="../assets/data-ports.js"></script>
+<script src="../assets/data-netconfig.js"></script>
+<script src="../assets/data-wireless-services.js"></script>
+<script src="../assets/data-devices-ip.js"></script>
+<script src="../assets/drill.js?v=11"></script>
+<script>
+  Drill.mount(document.getElementById("warmup"), { modes: { "Review · Bài 01–03 (mixed)": Drill.mix([
+    [CONFUSABLE_CARDS, 4], [PORT_DECKS, 2], [NETCONFIG_DECKS, 3], [WIRELESS_SERVICES_DECKS, 3]
+  ]) } });
+  Drill.mount(document.getElementById("drill"), { modes: DEVICES_IP_DECKS });
+</script>
+<script src="../assets/data-notebook.js?v=9"></script>
+<script src="../assets/notebook.js?v=2"></script>
+<script src="../assets/data-scenes-1.js?v=1"></script>
+<script src="../assets/scene.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng tra DNS, DHCP, VLAN, VPN — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+  <p class="kicker">Tra cứu · Core 1 Objective 2.4</p>
+  <h1>DNS · DHCP · VLAN · VPN</h1>
+  <p class="lede">Học ở <a href="../lessons/0002-dns-dhcp-vlan-vpn.html">Bài 02</a>. Cổng liên quan: DNS 53 (UDP), DHCP 67/68 (UDP), SMTP 25.</p>
+
+  <h2>Bản ghi DNS</h2>
+  <table>
+    <thead><tr><th>Bản ghi</th><th>Trỏ</th><th>Ghi nhớ</th></tr></thead>
+    <tbody>
+      <tr><td class="port">A</td><td>tên → IPv4</td><td>Address</td></tr>
+      <tr><td class="port">AAAA</td><td>tên → IPv6</td><td>"quad A", 4× độ dài IPv4</td></tr>
+      <tr><td class="port">CNAME</td><td>tên → tên</td><td>Bí danh; đổi đích là mọi bí danh đổi theo</td></tr>
+      <tr><td class="port">MX</td><td>tên miền → mail server</td><td>Mail eXchanger; sau đó gửi bằng SMTP 25</td></tr>
+      <tr><td class="port">TXT</td><td>tên → văn bản</td><td>Xác minh tên miền; chứa SPF / DKIM / DMARC</td></tr>
+      <tr><td class="port">TTL</td><td colspan="2">Thời gian cache một bản ghi trước khi hỏi lại · Công cụ: <code>nslookup</code> (Windows), <code>dig</code> (Linux/macOS)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Chống thư giả mạo (đều là TXT)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">SPF</td><td>Kiểm <strong>máy chủ</strong> gửi: danh sách server được phép gửi.</td></tr>
+      <tr><td class="port">DKIM</td><td>Kiểm <strong>chữ ký</strong>: private key ký, public key trong DNS.</td></tr>
+      <tr><td class="port">DMARC</td><td><strong>Chính sách + báo cáo</strong>: accept / quarantine / reject khi trượt.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>DHCP</h2>
+  <p><strong>DORA</strong>: Discover (client broadcast, 0.0.0.0:68 → 255.255.255.255:67) → Offer → Request → Acknowledge.</p>
+  <table>
+    <tbody>
+      <tr><td class="port">Scope</td><td>Cấu hình cho một mạng: pool, subnet mask, gateway, DNS, lease, tuỳ chọn khác.</td></tr>
+      <tr><td class="port">Exclusion</td><td>Loại khỏi pool — DHCP <strong>không bao giờ</strong> cấp (thiết bị đặt tĩnh).</td></tr>
+      <tr><td class="port">Reservation</td><td>MAC → IP cố định — DHCP <strong>luôn</strong> cấp đúng IP đó cho đúng máy.</td></tr>
+      <tr><td class="port">Lease</td><td>Thời hạn client giữ địa chỉ.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>VLAN vs VPN</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">VLAN</td><td>Tách một switch thành nhiều broadcast domain. Liên VLAN cần router.</td></tr>
+      <tr><td class="port">VPN</td><td>Mã hoá qua Internet. VPN concentrator ở biên mạng (thường trong firewall). Client-to-site = một người dùng từ xa; site-to-site = nối hai mạng qua firewall.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:2rem 0 0">Nguồn: CompTIA 220-1201 V15 Exam Objectives (2.4); Professor Messer —
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/dns-configuration-220-1201/">DNS Configuration</a>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/dhcp-220-1201/">DHCP</a>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/vlans-and-vpns-220-1201/">VLANs and VPNs</a>.</p>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

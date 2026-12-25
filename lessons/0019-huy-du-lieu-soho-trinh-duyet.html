@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 19 · Huỷ dữ liệu, bảo mật mạng SOHO, trình duyệt — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/scene.css?v=3">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<script src="../assets/lang.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+
+  <p class="kicker">Bài 19 · Core 2 (220-1202) · Objectives 2.9 – 2.11 · ~60 phút</p>
+  <h1>Bỏ ổ cũ đúng cách, khoá router văn phòng nhỏ, và dùng trình duyệt an toàn</h1>
+  <p class="lede">Đây là bài cuối của domain 2.0 Security. Bài có ba phần ngắn, và phần nào cũng là việc helpdesk thật sự làm:
+    thanh lý máy cũ mà không lộ dữ liệu, cài một router mới cho văn phòng, xử lý trình duyệt hiện cảnh báo hoặc bị tiện ích lạ.</p>
+  <div class="meta">
+    <span>Kỹ năng: chọn cách huỷ hoặc xoá ổ theo loại ổ và mục đích; cấu hình bảo mật router SOHO, Wi-Fi, tường lửa; chọn cài đặt trình duyệt phù hợp (hash, extension, chứng chỉ, cache, private mode, secure DNS)</span>
+    <span><a href="../reference/huy-du-lieu-soho-trinh-duyet.html">Bảng tra Bài 19</a></span>
+    <span><a href="../reference/lo-trinh-30-ngay.html">Lộ trình</a></span>
+  </div>
+
+  <h2><span class="num">0</span>Khởi động: thẻ đang yếu (5 phút)</h2>
+  <p>12 thẻ trộn, ưu tiên những thẻ bạn đang yếu. Gõ từ trí nhớ, đừng mở lại bài cũ.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="warmup"></div>
+
+  <h2><span class="num">1</span>Huỷ và thanh lý dữ liệu (2.9)</h2>
+  <p>Hỏi đúng một câu trước: <strong>ổ này còn dùng lại không?</strong> Còn dùng lại thì xoá sạch (wipe). Không dùng lại thì phá huỷ vật lý.</p>
+  <div class="fig-row">
+    <div class="fig" data-fig="datadestroy" data-caption="Trái: dùng lại ổ. Phải: phá huỷ ổ"></div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td class="port">Standard formatting</td><td>Format thường (quick format) chỉ xoá <strong>bảng file</strong>; dữ liệu <strong>vẫn khôi phục được</strong>. Không đủ để tặng, bán máy.</td></tr>
+      <tr><td class="port">Low-level formatting</td><td>Ghi lại ổ ở mức sâu nhất, kỹ hơn format thường. Ổ hiện đại thường do hãng làm, hoặc dùng công cụ của hãng.</td></tr>
+      <tr><td class="port">Erasing/wiping</td><td><strong>Ghi đè mọi sector</strong> (SSD: dùng lệnh secure erase của hãng) → ổ <strong>dùng lại được</strong>, dữ liệu cũ không khôi phục được.</td></tr>
+      <tr><td class="port">Drilling</td><td>Khoan lỗ xuyên đĩa. Nhanh, rẻ, nhưng phần đĩa còn lại vẫn có thể đọc một phần.</td></tr>
+      <tr><td class="port">Shredding</td><td>Máy xé ổ thành mảnh nhỏ. <strong>Dùng được cho cả SSD.</strong></td></tr>
+      <tr><td class="port">Degaussing</td><td>Từ trường cực mạnh xoá ổ <strong>từ tính</strong> (HDD, băng từ), ổ hỏng luôn. <strong>Vô tác dụng với SSD</strong> (chip flash). 🧠 de-gauss = khử từ.</td></tr>
+      <tr><td class="port">Incineration</td><td>Đốt thành tro: triệt để nhất.</td></tr>
+      <tr><td class="port">Third-party vendor</td><td>Thuê công ty chuyên huỷ hoặc tái chế.</td></tr>
+      <tr><td class="port">Certificate of destruction</td><td>Giấy <strong>chứng nhận đã huỷ/tái chế</strong> từ bên thứ ba: bằng chứng cho kiểm toán. Thuê ngoài là phải đòi giấy này.</td></tr>
+      <tr><td class="port">Regulatory · environmental</td><td>Luật bảo vệ dữ liệu (thời gian lưu, cách huỷ) và luật môi trường (pin, màn hình là rác điện tử, không vứt thùng rác thường).</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">2</span>Bảo mật router và Wi-Fi SOHO (2.10)</h2>
+  <div class="scene wide" data-scene="soho"></div>
+  <div class="fig-row">
+    <div class="fig" data-fig="sohorouter" data-caption="Ba vùng cần cấu hình: phía Internet, chính router, Wi-Fi"></div>
+  </div>
+  <h3>Cài đặt router</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">Change default passwords</td><td><strong>Việc đầu tiên</strong> với router mới: mật khẩu mặc định (admin/admin) tra được trên mạng.</td></tr>
+      <tr><td class="port">Firmware updates</td><td>Cập nhật firmware để vá lỗ hổng của chính router.</td></tr>
+      <tr><td class="port">IP filtering</td><td>Cho phép hoặc chặn theo <strong>địa chỉ IP</strong>.</td></tr>
+      <tr><td class="port">Content filtering</td><td>Chặn theo <strong>nội dung, nhóm trang web</strong> (cờ bạc, người lớn) cho cả mạng.</td></tr>
+      <tr><td class="port">Physical placement</td><td>Đặt router ở <strong>chỗ có khoá</strong>: ai chạm được vào router thì có thể bấm reset về mặc định.</td></tr>
+      <tr><td class="port">UPnP</td><td>Universal Plug and Play: ứng dụng <strong>tự mở cổng</strong> trên router. Tiện, nhưng malware cũng làm được → <strong>tắt</strong>.</td></tr>
+      <tr><td class="port">Screened subnet</td><td>Vùng riêng cho server công khai (web, mail), tách khỏi LAN. Tên cũ: <strong>DMZ</strong>.</td></tr>
+      <tr><td class="port">Secure management access</td><td>Trang quản trị chỉ mở <strong>từ mạng trong</strong>, qua <strong>HTTPS</strong>; tắt quản trị từ Internet.</td></tr>
+    </tbody>
+  </table>
+  <h3>Wi-Fi</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">Changing the SSID</td><td>Đổi tên mặc định (ví dụ "Linksys") vì nó <strong>lộ hãng router</strong>. Không đặt tên lộ thông tin cá nhân.</td></tr>
+      <tr><td class="port">Disabling SSID broadcast</td><td>Ẩn tên mạng khỏi danh sách. <strong>Không phải bảo mật thật</strong>: công cụ quét vẫn thấy.</td></tr>
+      <tr><td class="port">Encryption settings</td><td><strong>WPA3</strong>, hoặc WPA2 với AES nếu thiết bị cũ. Tránh TKIP, WEP, mạng mở (Bài 16).</td></tr>
+      <tr><td class="port">Guest access</td><td>Mạng <strong>riêng cho khách</strong>: chỉ ra Internet, không thấy máy trong công ty.</td></tr>
+    </tbody>
+  </table>
+  <h3>Tường lửa</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">Disabling unused ports</td><td>Đóng mọi cổng không cần (trên tường lửa, và tắt cổng switch không dùng).</td></tr>
+      <tr><td class="port">Port forwarding/mapping</td><td>Chuyển lưu lượng tới <strong>một cổng bên ngoài</strong> sang <strong>IP:cổng của một máy bên trong</strong>, ví dụ camera, game server. Máy đó cần <strong>IP tĩnh hoặc DHCP reservation</strong> (Bài 02).</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">3</span>Bảo mật trình duyệt (2.11)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Trusted sources · hashing</td><td>Tải trình duyệt, phần mềm từ <strong>trang chính thức</strong>; so <strong>hash</strong> (ví dụ SHA-256) của file với giá trị hãng công bố: khớp là file không bị sửa.</td></tr>
+      <tr><td class="port">Untrusted sources</td><td>Trang tải lậu, quảng cáo "download": dễ dính Trojan, PUP (Bài 17).</td></tr>
+      <tr><td class="port">Browser patching</td><td>Cập nhật trình duyệt thường xuyên: trình duyệt là phần mềm bị tấn công nhiều nhất.</td></tr>
+      <tr><td class="port">Extensions · plug-ins</td><td>Chỉ cài từ <strong>store chính thức</strong>; extension lạ đọc được mọi trang bạn mở. Gỡ cái không dùng.</td></tr>
+      <tr><td class="port">Password managers</td><td>Lưu, tự điền mật khẩu mạnh và khác nhau (Bài 18).</td></tr>
+      <tr><td class="port">Valid certificates</td><td><strong>HTTPS + ổ khoá + chứng chỉ hợp lệ</strong>. Cảnh báo chứng chỉ (hết hạn, sai tên, không tin cậy) → không nhập mật khẩu, thẻ.</td></tr>
+      <tr><td class="port">Pop-up blocker · ad blocker</td><td>Chặn cửa sổ tự bật · chặn quảng cáo trong trang (quảng cáo cũng có thể chứa malware).</td></tr>
+      <tr><td class="port">Clearing cache · browsing data</td><td>Trang hiện bản cũ, lỗi lạ → <strong>xoá cache</strong>. Xoá browsing data: lịch sử, cookie, mật khẩu đã lưu (máy dùng chung).</td></tr>
+      <tr><td class="port">Private-browsing mode</td><td>Incognito, InPrivate: <strong>không lưu trên máy</strong> lịch sử, cookie. <strong>Không ẩn danh</strong> với nhà mạng, công ty, website.</td></tr>
+      <tr><td class="port">Sign-in · data sync</td><td>Đăng nhập trình duyệt để đồng bộ bookmark, mật khẩu giữa các máy. Máy công ty có thể cấm.</td></tr>
+      <tr><td class="port">Proxy</td><td>Đi web qua server proxy của công ty (Bài 14).</td></tr>
+      <tr><td class="port">Secure DNS</td><td><strong>DNS over HTTPS</strong>: mã hoá truy vấn DNS.</td></tr>
+      <tr><td class="port">Feature management</td><td>Bật/tắt plug-in, extension, tính năng. Trình duyệt hỏng sau khi cài tiện ích → <strong>tắt tiện ích đó trước</strong>.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: CompTIA 220-1202 V15 Exam Objectives 2.9–2.11; NIST SP 800-88 (huỷ dữ liệu trên phương tiện lưu trữ); hướng dẫn của các hãng router; trợ giúp Microsoft Edge, Google Chrome, Mozilla Firefox; <a href="https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/220-1202-training-course/">Professor Messer 220-1202</a>.</p>
+
+  <h2><span class="num">4</span>Luyện nhớ: gõ ra, đừng nhìn</h2>
+  <p>Ba bộ thẻ: Huỷ dữ liệu (10), Router · Wi-Fi SOHO (13), Trình duyệt (11).</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="drill"></div>
+
+  <h2><span class="num">5</span>Tình huống kiểu đề thi</h2>
+  <p>Câu về huỷ dữ liệu: đọc kỹ đề xem ổ là <strong>HDD hay SSD</strong>, và có <strong>dùng lại</strong> hay không.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget quiz">
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">1. A company will donate 30 old PCs to a school, and the hard drives must stay in the PCs. Which method should be used on the drives?</span>
+        <span class="vi-t">Công ty tặng 30 PC cũ cho trường học, và ổ cứng phải để lại trong máy. Nên dùng cách nào cho các ổ?</span></p>
+      <ol class="opts"><li>Standard formatting</li><li>Degaussing</li><li>Erasing/wiping</li><li>Drilling</li><li>Incineration</li></ol>
+      <p class="why">Ổ còn được dùng tiếp → wipe. Format thường còn khôi phục được; degauss hay khoan thì làm hỏng ổ.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">2. A technician must destroy several failed SSDs that held patient records. Which method is NOT effective?</span>
+        <span class="vi-t">Kỹ thuật viên phải huỷ vài SSD hỏng từng chứa hồ sơ bệnh nhân. Cách nào KHÔNG có tác dụng?</span></p>
+      <ol class="opts"><li>Degaussing</li><li>Shredding</li><li>Incineration</li><li>Drilling through the memory chips</li><li>Pulverizing</li></ol>
+      <p class="why">SSD dùng chip flash, không có từ tính → degauss vô tác dụng.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">3. A company pays a recycling vendor to destroy its old drives. What should the company request from the vendor?</span>
+        <span class="vi-t">Công ty thuê một đơn vị tái chế huỷ ổ cũ. Công ty nên yêu cầu đơn vị đó cung cấp gì?</span></p>
+      <ol class="opts"><li>A list of the files on each drive</li><li>The drives' original packaging</li><li>A low-level format report</li><li>A certificate of destruction</li><li>A warranty card for each drive</li></ol>
+      <p class="why">Certificate of destruction là bằng chứng đã huỷ, dùng cho kiểm toán.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">4. A user quick-formatted a USB drive before giving it to a friend. The friend recovered the old photos with free software. Why?</span>
+        <span class="vi-t">Người dùng quick format USB trước khi đưa cho bạn. Người bạn khôi phục được ảnh cũ bằng phần mềm miễn phí. Vì sao?</span></p>
+      <ol class="opts"><li>The drive was degaussed</li><li>A standard format removes only the file table, not the data</li><li>USB drives cannot be formatted</li><li>Private browsing was enabled</li><li>The USB drive was write-protected</li></ol>
+      <p class="why">Format thường chỉ xoá bảng file; dữ liệu vẫn nằm trên ổ.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">5. A technician is setting up a new SOHO router. Which should be done FIRST?</span>
+        <span class="vi-t">Kỹ thuật viên đang cài router SOHO mới. Nên làm việc nào TRƯỚC?</span></p>
+      <ol class="opts"><li>Enable port forwarding</li><li>Disable SSID broadcast</li><li>Change the default administrator password</li><li>Configure content filtering</li><li>Enable UPnP</li></ol>
+      <p class="why">Mật khẩu mặc định tra được trên mạng, nên phải đổi trước tiên.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">6. A security scan shows that ports on the office router were opened automatically by an application, without anyone configuring them. Which setting should be disabled?</span>
+        <span class="vi-t">Kết quả quét bảo mật cho thấy các cổng trên router văn phòng bị một ứng dụng tự mở, không ai cấu hình. Nên tắt cài đặt nào?</span></p>
+      <ol class="opts"><li>UPnP</li><li>Guest access</li><li>Firmware updates</li><li>Secure DNS</li><li>WPA3</li></ol>
+      <p class="why">UPnP cho ứng dụng tự mở cổng.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">7. A small business hosts a public web server and wants to keep it separate from the internal office network. Where should the server be placed?</span>
+        <span class="vi-t">Doanh nghiệp nhỏ có web server công khai và muốn tách nó khỏi mạng nội bộ văn phòng. Nên đặt server ở đâu?</span></p>
+      <ol class="opts"><li>On the guest Wi-Fi network</li><li>On the same switch as the accounting PCs</li><li>Behind UPnP</li><li>In a screened subnet</li><li>On a laptop connected through a VPN client</li></ol>
+      <p class="why">Screened subnet (DMZ): server bị chiếm cũng không vào thẳng LAN được.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">8. A security camera at 192.168.1.50 must be viewable from the internet on port 8443. It sometimes gets a different IP address, and then remote viewing stops working. Which settings are needed?</span>
+        <span class="vi-t">Camera an ninh tại 192.168.1.50 phải xem được từ Internet qua cổng 8443. Đôi khi camera nhận IP khác và lúc đó xem từ xa không được. Cần những cài đặt nào?</span></p>
+      <ol class="opts"><li>UPnP and SSID broadcast</li><li>Port forwarding to the camera and a DHCP reservation for it</li><li>Content filtering and a guest network</li><li>IP filtering and private browsing</li><li>A hidden SSID and WPA3</li></ol>
+      <p class="why">Forward cổng 8443 vào camera; camera cần IP cố định để forward không bị lạc.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">9. A user says their home Wi-Fi is secure because they hid the SSID. What should the technician recommend?</span>
+        <span class="vi-t">Người dùng nói Wi-Fi nhà họ an toàn vì đã ẩn SSID. Kỹ thuật viên nên khuyên gì?</span></p>
+      <ol class="opts"><li>Nothing, because a hidden SSID cannot be found</li><li>Rename the SSID to the router's model name</li><li>Use WPA3 encryption, because a hidden SSID can still be discovered</li><li>Enable UPnP</li><li>Turn off encryption to improve speed</li></ol>
+      <p class="why">Ẩn SSID không phải bảo mật thật. Mã hoá WPA3 mới là bảo vệ.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">10. Visitors to a dental office need internet access, but must not see the office PCs or printers. What should be configured?</span>
+        <span class="vi-t">Khách tới phòng khám nha khoa cần vào Internet nhưng không được thấy PC, máy in của phòng khám. Nên cấu hình gì?</span></p>
+      <ol class="opts"><li>A guest wireless network</li><li>Port forwarding</li><li>Disabling SSID broadcast</li><li>A screened subnet for the visitors' phones</li><li>UPnP for the visitors' phones</li></ol>
+      <p class="why">Guest network: tách riêng, chỉ ra Internet.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">11. A user downloads a browser installer from a mirror site. How can the technician confirm the file has not been altered?</span>
+        <span class="vi-t">Người dùng tải trình cài trình duyệt từ một trang mirror. Làm sao kỹ thuật viên xác nhận file không bị sửa?</span></p>
+      <ol class="opts"><li>Open it in private-browsing mode</li><li>Check that the file name matches</li><li>Clear the browser cache</li><li>Compare its hash with the hash published by the vendor</li><li>Check how long the download took</li></ol>
+      <p class="why">Hash khớp với giá trị của hãng → file nguyên vẹn. Tên file thì ai cũng đổi được.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">12. After installing a "free coupon" extension, a user's searches are redirected to an unknown site. What should the technician do FIRST?</span>
+        <span class="vi-t">Sau khi cài tiện ích "mã giảm giá miễn phí", tìm kiếm của người dùng bị chuyển sang một trang lạ. Kỹ thuật viên nên làm gì TRƯỚC?</span></p>
+      <ol class="opts"><li>Reinstall Windows</li><li>Disable and remove the extension</li><li>Enable the pop-up blocker</li><li>Turn on browser data sync</li><li>Replace the network cable</li></ol>
+      <p class="why">Extension lạ gây ra → tắt và gỡ nó trước, rồi quét malware.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">13. A banking site shows a browser warning that its certificate is not valid. What should the user do?</span>
+        <span class="vi-t">Trang ngân hàng hiện cảnh báo của trình duyệt rằng chứng chỉ không hợp lệ. Người dùng nên làm gì?</span></p>
+      <ol class="opts"><li>Click through the warning and sign in</li><li>Switch to private-browsing mode and sign in</li><li>Not enter credentials and report the issue</li><li>Disable the pop-up blocker</li><li>Set the PC's clock back one year</li></ol>
+      <p class="why">Chứng chỉ không hợp lệ có thể là trang giả hoặc on-path → không nhập thông tin.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">14. A developer updated the company intranet page, but one user still sees the old version. Other users see the new page. What should the technician try FIRST?</span>
+        <span class="vi-t">Lập trình viên đã cập nhật trang intranet, nhưng một người dùng vẫn thấy bản cũ. Người khác thấy trang mới. Kỹ thuật viên nên thử gì TRƯỚC?</span></p>
+      <ol class="opts"><li>Clear the browser cache</li><li>Change the proxy settings</li><li>Enable secure DNS</li><li>Reimage the PC</li><li>Disable the firewall</li></ol>
+      <p class="why">Chỉ một máy thấy bản cũ → bản lưu tạm (cache) trên máy đó.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">15. A user believes private-browsing mode hides their activity from the company. What is TRUE about private browsing?</span>
+        <span class="vi-t">Người dùng tin chế độ duyệt riêng tư che giấu hoạt động của họ với công ty. Điều nào ĐÚNG về private browsing?</span></p>
+      <ol class="opts"><li>It encrypts all traffic like a VPN</li><li>It blocks the company proxy</li><li>It hides the user's IP address from websites</li><li>It only stops history and cookies from being saved on the local computer</li><li>It removes malware from downloaded files</li></ol>
+      <p class="why">Private browsing chỉ không lưu dữ liệu trên máy; mạng công ty vẫn thấy.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">16. A company wants DNS lookups from the browser to be encrypted so that others on public Wi-Fi cannot see which sites are being resolved. Which browser setting should be enabled?</span>
+        <span class="vi-t">Công ty muốn truy vấn DNS từ trình duyệt được mã hoá để người khác trên Wi-Fi công cộng không thấy đang phân giải trang nào. Nên bật cài đặt trình duyệt nào?</span></p>
+      <ol class="opts"><li>Pop-up blocker</li><li>Secure DNS</li><li>Ad blocker</li><li>Clearing browsing data</li><li>Password manager</li></ol>
+      <p class="why">Secure DNS (DNS over HTTPS) mã hoá truy vấn DNS.</p>
+    </div>
+  </div>
+
+  <div class="callout ok">
+    <p><strong>Bạn đã thắng khi:</strong> làm hết ba bộ thẻ, quiz đúng ≥ 14/16.
+    Đây là bài cuối của domain 2.0. Bước tiếp theo (theo <a href="../reference/lo-trinh-30-ngay.html">lộ trình</a>): <a href="../tests/c2-2-security.html"><strong>kiểm tra chương Security</strong></a> với toàn bộ câu hỏi của Bài 16–19.
+    Trước đó nên ôn lần lượt các chế độ "Bài 16", "Bài 17", "Bài 18" trên <a href="../reference/on-diem-yeu.html">Ôn điểm yếu</a>.</p>
+  </div>
+
+  <div class="results-export"></div>
+
+  <h2><span class="num">6</span>Nguồn chính nên xem</h2>
+  <p>
+    Professor Messer, các video 2.9 – 2.11 trong <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/220-1202-training-course/">220-1202 Training Course</a></strong>
+    (huỷ dữ liệu, bảo mật mạng SOHO, bảo mật trình duyệt). Xem video trước, rồi làm phần thẻ và quiz.
+  </p>
+
+  <div class="ask">
+    💬 <strong>Có chỗ nào chưa rõ?</strong> Hỏi lại thầy (Claude) ngay trong cuộc trò chuyện. Ví dụ: "vì sao degauss không xoá được SSD?",
+    "port forwarding khác UPnP thế nào?", "hash là gì, so sánh ra sao?".
+  </div>
+
+  <nav class="nav-foot">
+    <a href="0018-go-malware-hardening-di-dong.html">← Bài 18 · Gỡ malware, hardening</a>
+    <a href="../reference/huy-du-lieu-soho-trinh-duyet.html">Bảng tra Bài 19 →</a>
+    <a href="../tests/c2-2-security.html">📝 Kiểm tra chương Security →</a>
+    <a href="0020-xu-ly-su-co-phan-mem.html">Bài 20 · Xử lý sự cố phần mềm →</a>
+  </nav>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+
+<script src="../assets/results.js?v=8"></script>
+<script src="../assets/quiz.js?v=7"></script>
+<script src="../assets/data-weak.js?v=34"></script>
+<script src="../assets/data-destroy-soho-browser.js?v=2"></script>
+<script src="../assets/drill.js?v=11"></script>
+<script src="../assets/figures.js?v=35"></script>
+<script>
+  const OPEN = WEAK_CARDS.filter((c) => !c.once);
+  Drill.mount(document.getElementById("warmup"), { modes: { "Review · Bài 16–18, kiểm tra OS": Drill.mix([
+    [{ w18: OPEN.filter((c) => c.w18) }, 3], [{ w17: OPEN.filter((c) => c.w17) }, 3], [{ w16: OPEN.filter((c) => c.w16) }, 3], [{ os: OPEN.filter((c) => c.os) }, 3]
+  ]) } });
+  Drill.mount(document.getElementById("drill"), { modes: DESTROY_SOHO_BROWSER_DECKS });
+</script>
+<script src="../assets/data-notebook.js?v=9"></script>
+<script src="../assets/notebook.js?v=2"></script>
+<script src="../assets/data-scenes-2.js?v=1"></script>
+<script src="../assets/scene.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

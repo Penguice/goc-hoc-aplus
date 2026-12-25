@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đề thi thử Core 1 · 220-1201 — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<script src="../assets/lang.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+  <p class="kicker">Đề thi thử · Core 1 (220-1201) · cả 5 domain</p>
+  <h1>Đề thi thử Core 1: 90 câu, 90 phút</h1>
+  <p class="lede">Rút 90 câu từ toàn bộ ngân hàng 232 câu của bốn bài kiểm tra chương, chia theo đúng tỉ trọng đề thật:
+    Mobile Devices 13% · Networking 23% · Hardware 25% · Virtualization &amp; Cloud 11% · Troubleshooting 28%.
+    Mỗi lần tải lại trang là một đề khác.</p>
+
+  <div class="callout">
+    <p><strong>Làm như ngày thi:</strong> một mạch 90 phút, không nghỉ, không mở bài học hay bảng tra, tắt điện thoại.
+    Đề thật có tối đa 90 câu trong 90 phút, gồm cả câu performance-based (kéo-thả, mô phỏng). Đề này chỉ có câu trắc nghiệm,
+    nên hãy để dư thời gian: cố xong trong khoảng <strong>75 phút</strong>.</p>
+    <p><strong>Điểm đỗ:</strong> 675/900 theo thang điểm quy đổi. CompTIA không công bố cách đổi sang phần trăm; mốc tham khảo thường dùng
+    là khoảng 75% số câu đúng. Mục tiêu: <strong>≥ 85%</strong> (77/90), để có khoảng dư cho câu PBQ và áp lực phòng thi.</p>
+  </div>
+  <p style="font-family:var(--sans);font-size:.85rem;color:var(--ink-soft)">Lưu ý: câu hỏi lấy từ cùng ngân hàng với các bài kiểm tra chương, nên có thể gặp lại câu đã làm. Một đề thi thử từ nguồn khác vẫn cần để đo đúng sức.
+    Muốn khó như phòng thi, chọn "Chỉ English" trước khi bắt đầu.</p>
+  <div class="lang-toggle"></div>
+
+  <div id="test"></div>
+
+  <div class="results-export"></div>
+
+  <div class="ask">
+    💬 <strong>Không cần sao chép kết quả.</strong> Câu sai tự vào <a href="../reference/on-diem-yeu.html">Ôn điểm yếu</a>, điểm tự vào <a href="../reference/lo-trinh-30-ngay.html">Lộ trình</a>.
+  </div>
+
+  <nav class="nav-foot">
+    <a href="c1-5-troubleshoot.html">← Kiểm tra chương Troubleshooting</a>
+    <a href="../reference/lo-trinh-30-ngay.html">Lộ trình →</a>
+    <a href="../reference/ket-qua.html">Kết quả học tập →</a>
+  </nav>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+
+<script src="../assets/results.js?v=8"></script>
+<script src="../assets/bank-c1-mobile-cloud.js?v=5"></script>
+<script src="../assets/bank-c1-networking.js?v=5"></script>
+<script src="../assets/bank-c1-hardware.js?v=5"></script>
+<script src="../assets/bank-c1-troubleshoot.js?v=5"></script>
+<script src="../assets/figures.js?v=35"></script>
+<script src="../assets/test.js?v=13"></script>
+<script>
+  Test.mount(document.getElementById("test"), {
+    bank: [].concat(BANK_C1_MOBILE_CLOUD, BANK_C1_NETWORKING, BANK_C1_HARDWARE, BANK_C1_TROUBLESHOOT),
+    objectives: Object.assign({}, OBJ_C1_MOBILE_CLOUD, OBJ_C1_NETWORKING, OBJ_C1_HARDWARE, OBJ_C1_TROUBLESHOOT, { "2.8": "Network tools" }),
+    quota: { "1": 12, "2": 21, "3": 22, "4": 10, "5": 25 },
+    domains: { "1": "Mobile Devices", "2": "Networking", "3": "Hardware", "4": "Virtualization & Cloud", "5": "Troubleshooting" },
+    minutes: 90, target: 85
+  });
+</script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

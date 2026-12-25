@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng tra thiết bị, IP, kết nối — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+  <p class="kicker">Tra cứu · Core 1 Objectives 2.5 – 2.8</p>
+  <h1>Thiết bị · IP · Kết nối · Công cụ</h1>
+  <p class="lede">Học ở <a href="../lessons/0004-thiet-bi-ip-ket-noi-cong-cu.html">Bài 04</a>.</p>
+
+  <h2>Địa chỉ IP</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">IPv4</td><td>32 bit · 4 octet 0–255</td></tr>
+      <tr><td class="port">IPv6</td><td>128 bit · hex, nhóm 16 bit, dấu : · subnet mặc định /64</td></tr>
+      <tr><td class="port">Private</td><td><code>10.0.0.0–10.255.255.255</code> · <code>172.16.0.0–172.31.255.255</code> · <code>192.168.0.0–192.168.255.255</code></td></tr>
+      <tr><td class="port">NAT</td><td>Nhiều địa chỉ private dùng chung một địa chỉ public</td></tr>
+      <tr><td class="port">APIPA</td><td><code>169.254.x.x</code> → không liên lạc được DHCP · chỉ chạy trong subnet</td></tr>
+      <tr><td class="port">Gateway sai</td><td>Trong subnet chạy, ra ngoài không chạy (kể cả bằng IP)</td></tr>
+      <tr><td class="port">DNS sai</td><td>Bằng IP chạy, bằng tên không chạy</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Thiết bị</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Router</td><td>Giữa các subnet, theo IP</td></tr>
+      <tr><td class="port">Switch</td><td>Theo MAC · managed: VLAN, SNMP, port mirroring · unmanaged: không cấu hình</td></tr>
+      <tr><td class="port">Access point</td><td>Có dây ↔ không dây, không định tuyến</td></tr>
+      <tr><td class="port">Patch panel</td><td>Kết thúc cáp cố định; đổi dây patch ngắn</td></tr>
+      <tr><td class="port">Firewall</td><td>Lọc theo cổng (truyền thống) / ứng dụng (NGFW)</td></tr>
+      <tr><td class="port">Modem</td><td>Cable (coax, DOCSIS) · DSL (dây điện thoại) · ONT (quang → đồng)</td></tr>
+      <tr><td class="port">PoE</td><td>af 15.4 W · at (PoE+) 25.5 W · bt (PoE++) 51 / 71.3 W · switch PoE hoặc injector</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Kết nối Internet</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Satellite</td><td>Vùng xa · rain fade · trễ cao (LEO thấp hơn)</td></tr>
+      <tr><td class="port">Fiber</td><td>Nhanh, xa, đắt</td></tr>
+      <tr><td class="port">Cable</td><td>Coax, DOCSIS</td></tr>
+      <tr><td class="port">DSL</td><td>Dây điện thoại · bất đối xứng · xa tổng đài thì chậm</td></tr>
+      <tr><td class="port">Cellular</td><td>Tethering (1 máy) · hotspot (nhiều máy)</td></tr>
+      <tr><td class="port">WISP</td><td>Không dây cho vùng không có cáp · ăng-ten ngoài trời</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Kiểu mạng</h2>
+  <p>PAN (quanh một người) &lt; LAN/WLAN (tòa nhà) &lt; MAN (thành phố) &lt; WAN (quốc gia, châu lục) · SAN = mạng lưu trữ, truy cập mức block.</p>
+
+  <h2>Đồ nghề</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Stripper → Crimper → Tester</td><td>Tuốt vỏ → bấm RJ45 → kiểm thông mạch</td></tr>
+      <tr><td class="port">Punchdown</td><td>Nhấn dây vào block / patch panel</td></tr>
+      <tr><td class="port">Toner probe</td><td>Tìm đầu kia của cáp</td></tr>
+      <tr><td class="port">Loopback</td><td>Kiểm chính cổng mạng</td></tr>
+      <tr><td class="port">Wi-Fi analyzer</td><td>Kênh, tín hiệu, nhiễu</td></tr>
+      <tr><td class="port">Network tap</td><td>Sao chép lưu lượng (hoặc port mirroring)</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:2rem 0 0">Nguồn: CompTIA 220-1201 V15 Exam Objectives (2.5–2.8); Professor Messer 220-1201 videos 2.5–2.8. Tên chuẩn IEEE của PoE (af/at/bt) bổ sung theo kiến thức chung.</p>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

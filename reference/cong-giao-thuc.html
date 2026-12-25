@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng tra cổng & giao thức — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+  <p class="kicker">Tra cứu · Core 1 Objective 2.1</p>
+  <h1>Cổng &amp; giao thức</h1>
+  <p class="lede">14 mục trong đề cương 220-1201 V15. Học ở <a href="../lessons/0001-cong-va-giao-thuc.html">Bài 01</a>.</p>
+
+  <table class="wide" id="tbl">
+    <thead><tr><th>Cổng</th><th>Giao thức</th><th>TCP/UDP</th><th>Dùng để</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <h2>TCP vs UDP</h2>
+  <table>
+    <thead><tr><th>TCP</th><th>UDP</th></tr></thead>
+    <tbody>
+      <tr><td>Connection-oriented</td><td>Connectionless</td></tr>
+      <tr><td>Reliable: xác nhận, gửi lại</td><td>Unreliable: không xác nhận</td></tr>
+      <tr><td>Có flow control</td><td>Không flow control</td></tr>
+      <tr><td>Web, mail, file, SSH, RDP</td><td>DNS, DHCP, thoại/video thời gian thực</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Móc nhớ</h2>
+  <ul>
+    <li><strong>23 → 22</strong>: Telnet lùi một số thành SSH an toàn. <strong>80 → 443</strong>: HTTP thành HTTPS.</li>
+    <li><strong>Mail</strong>: 25 gửi (SMTP) · 110 tải về (POP3) · 143 đồng bộ (IMAP).</li>
+    <li><strong>UDP chỉ có</strong>: DNS 53, DHCP 67/68, NetBIOS 137/138.</li>
+    <li><strong>Windows</strong>: 445 chia sẻ (SMB) · 389 thư mục (LDAP) · 3389 màn hình từ xa (RDP).</li>
+  </ul>
+  <p class="side" style="float:none;width:auto;margin:2rem 0 0">Nguồn: CompTIA 220-1201 V15 Exam Objectives (2.1); Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/common-ports-220-1201/">Common Ports</a>.</p>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+<script src="../assets/data-ports.js"></script>
+<script>
+  const tag = (t) => t.includes("/") ? '<span class="tag both">' + t + '</span>' : '<span class="tag ' + t.toLowerCase() + '">' + t + '</span>';
+  document.querySelector("#tbl tbody").innerHTML = PORTS.map((p) =>
+    `<tr><td class="port">${p.port}</td><td><strong>${p.proto}</strong><br><span class="en">${p.full}</span></td><td>${tag(p.t)}</td><td>${p.vi}</td></tr>`
+  ).join("");
+</script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

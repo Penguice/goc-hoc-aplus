@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 15 · Linux, cài ứng dụng, công cụ cloud — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/scene.css?v=3">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<script src="../assets/lang.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+
+  <p class="kicker">Bài 15 · Core 2 (220-1202) · Objectives 1.9 – 1.11 · ~70 phút</p>
+  <h1>Gõ lệnh trên Linux, cài ứng dụng đúng yêu cầu, và cấp công cụ cloud cho người dùng</h1>
+  <p class="lede">Bài cuối của domain 1.0 Operating Systems. Phần Linux nặng nhất: khoảng 25 lệnh và 5 file cấu hình, đề hay hỏi "lệnh nào làm việc này".
+    Hai phần sau ngắn hơn và gần với việc helpdesk hằng ngày: máy có đủ cấu hình chạy ứng dụng không, và vì sao nhân viên mới có tài khoản mà chưa có Outlook.</p>
+  <div class="meta">
+    <span>Kỹ năng: chọn đúng lệnh Linux cho việc cần làm; đọc và đặt quyền file; biết 5 file trong /etc; kiểm tra yêu cầu của ứng dụng; chọn cách phân phối; cấu hình đồng bộ, đồng bộ danh tính, gán license</span>
+    <span><a href="../reference/linux-cai-ung-dung-cloud.html">Bảng tra Bài 15</a></span>
+    <span><a href="../reference/lo-trinh-30-ngay.html">Lộ trình</a></span>
+  </div>
+
+  <div class="callout">
+    <p><strong>Cách học bài này:</strong> nhận ra một lệnh thì dễ, tự gõ ra thì khó. Mỗi dòng bên dưới có một <strong>🧠 móc nhớ</strong>: thường là tên lệnh viết đầy đủ. Đọc to móc nhớ một lần trước khi sang dòng tiếp theo.</p>
+  </div>
+
+  <h2><span class="num">0</span>Khởi động: thẻ đang yếu (5 phút)</h2>
+  <p>12 thẻ trộn, ưu tiên những thẻ bạn đang yếu. Gõ từ trí nhớ, đừng mở lại bài cũ.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="warmup"></div>
+
+  <h2><span class="num">1</span>Linux: thư mục và file cấu hình (1.9)</h2>
+  <p>Linux không có ổ C:. Mọi thứ nằm dưới một thư mục gốc <code>/</code>; ổ khác được <strong>mount</strong> (gắn) vào một thư mục con.
+    Đề cương hỏi 5 file, cả 5 đều nằm trong <code>/etc</code> (cấu hình).</p>
+  <div class="fig-row">
+    <div class="fig" data-fig="linuxfs" data-caption="Năm file cấu hình của đề cương đều ở /etc"></div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td class="port">/etc/passwd</td><td>Danh sách tài khoản (tên, UID, thư mục home, shell). Ai cũng đọc được, <strong>không chứa mật khẩu thật</strong>. 🧠 tên gây hiểu nhầm: "passwd" nhưng mật khẩu không ở đây.</td></tr>
+      <tr><td class="port">/etc/shadow</td><td>Mật khẩu <strong>đã băm</strong>, chỉ root đọc được. 🧠 mật khẩu giấu trong bóng tối (shadow).</td></tr>
+      <tr><td class="port">/etc/hosts</td><td>Ánh xạ tên → IP ngay trên máy, được xét <strong>trước DNS</strong>. Một máy vào sai trang trong khi máy khác vẫn đúng → xem file này. Windows cũng có file hosts.</td></tr>
+      <tr><td class="port">/etc/fstab</td><td>Danh sách ổ, phân vùng được <strong>tự mount khi khởi động</strong>. 🧠 fstab = file system table.</td></tr>
+      <tr><td class="port">/etc/resolv.conf</td><td>Địa chỉ <strong>DNS server</strong> (dòng <code>nameserver</code>). 🧠 resolve = phân giải tên.</td></tr>
+    </tbody>
+  </table>
+  <h3>Thành phần hệ điều hành và tài khoản root</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">Bootloader</td><td>Chạy đầu tiên sau UEFI/BIOS, nạp kernel. Phổ biến nhất là <strong>GRUB</strong>. Cho chọn giữa Linux và Windows khi dual boot.</td></tr>
+      <tr><td class="port">Kernel</td><td><strong>Lõi</strong> của hệ điều hành: làm việc trực tiếp với CPU, RAM, ổ đĩa, driver. "Linux" theo nghĩa hẹp chính là kernel.</td></tr>
+      <tr><td class="port">systemd</td><td>Chương trình đầu tiên kernel chạy; khởi động và quản lý dịch vụ. Điều khiển bằng <code>systemctl</code> (ví dụ <code>systemctl restart ssh</code>). ≈ Services của Windows. 🧠 thứ tự: bootloader → kernel → systemd.</td></tr>
+      <tr><td class="port">Root account</td><td>Tài khoản toàn quyền (≈ Administrator). <strong>Không dùng root làm việc hằng ngày</strong>; khi cần quyền thì dùng <code>sudo</code> cho từng lệnh.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">2</span>Lệnh Linux (1.9)</h2>
+  <div class="scene wide" data-scene="linuxperm"></div>
+  <p>Cột phải ghi lệnh Windows tương đương (Bài 13) khi có, để bạn móc vào cái đã biết.</p>
+  <h3>Quản lý file</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">ls</td><td>Liệt kê file. <code>ls -l</code> thêm quyền, chủ, kích thước; <code>ls -a</code> hiện cả file ẩn (tên bắt đầu bằng dấu chấm). ≈ <code>dir</code>. 🧠 ls = list.</td></tr>
+      <tr><td class="port">pwd</td><td>Hiện thư mục đang đứng. 🧠 print working directory.</td></tr>
+      <tr><td class="port">mv</td><td>Di chuyển <strong>hoặc đổi tên</strong>: <code>mv old.txt new.txt</code>. ≈ <code>move</code>, <code>ren</code>. 🧠 move.</td></tr>
+      <tr><td class="port">cp</td><td>Sao chép: <code>cp a.txt /tmp/</code>, thêm <code>-r</code> để chép cả thư mục. ≈ <code>copy</code>. 🧠 copy.</td></tr>
+      <tr><td class="port">rm</td><td>Xoá file; <code>rm -r</code> xoá thư mục. <strong>Không có Thùng rác</strong>, xoá là mất. ≈ <code>del</code>. 🧠 remove.</td></tr>
+      <tr><td class="port">chmod</td><td>Đổi <strong>quyền</strong> đọc, ghi, chạy. <code>chmod +x script.sh</code> cho phép chạy; <code>chmod 754 file</code> đặt bằng số (xem hình). 🧠 change mode.</td></tr>
+      <tr><td class="port">chown</td><td>Đổi <strong>chủ sở hữu</strong>: <code>chown alice file</code>. 🧠 change owner. chmod = quyền, chown = chủ.</td></tr>
+      <tr><td class="port">grep</td><td>Tìm <strong>chữ bên trong file</strong>: <code>grep error /var/log/syslog</code>. ≈ <code>findstr</code>. 🧠 grep lọc nội dung.</td></tr>
+      <tr><td class="port">find</td><td>Tìm <strong>file</strong> theo tên, kích thước, ngày: <code>find / -name report.txt</code>. 🧠 find tìm file, grep tìm chữ.</td></tr>
+    </tbody>
+  </table>
+  <div class="fig-row">
+    <div class="fig" data-fig="chmodbits" data-caption="Đọc quyền theo ba nhóm: chủ, nhóm, người khác. Cộng 4, 2, 1 trong mỗi nhóm để ra số"></div>
+  </div>
+  <h3>File system, quyền quản trị, cài phần mềm</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">fsck</td><td>Kiểm tra và sửa file system, chạy khi phân vùng <strong>chưa mount</strong>. ≈ <code>chkdsk</code>. 🧠 file system check.</td></tr>
+      <tr><td class="port">mount</td><td>Gắn ổ vào thư mục: <code>mount /dev/sdb1 /mnt/usb</code>. Muốn tự gắn khi khởi động → ghi vào <code>/etc/fstab</code>.</td></tr>
+      <tr><td class="port">sudo</td><td>Chạy <strong>một lệnh</strong> với quyền root, hỏi <strong>mật khẩu của bạn</strong>: <code>sudo apt install nano</code>. ≈ Run as administrator. 🧠 superuser do.</td></tr>
+      <tr><td class="port">su</td><td><strong>Chuyển hẳn</strong> sang tài khoản khác (mặc định root), hỏi mật khẩu của tài khoản đó. 🧠 switch user.</td></tr>
+      <tr><td class="port">apt</td><td>Trình quản lý gói của <strong>Debian, Ubuntu</strong>: <code>sudo apt update</code>, <code>sudo apt install</code>. 🧠 Ubuntu → apt.</td></tr>
+      <tr><td class="port">dnf</td><td>Trình quản lý gói của <strong>Red Hat, Fedora</strong> (tên cũ: yum): <code>sudo dnf install</code>. 🧠 Fedora → dnf.</td></tr>
+    </tbody>
+  </table>
+  <h3>Mạng</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">ip</td><td>Xem, đặt địa chỉ IP: <code>ip a</code>. ≈ <code>ipconfig</code>. Lệnh cũ là <code>ifconfig</code>.</td></tr>
+      <tr><td class="port">ping</td><td>Như Windows, nhưng chạy <strong>mãi không dừng</strong> cho tới khi bấm Ctrl + C (hoặc thêm <code>-c 4</code>).</td></tr>
+      <tr><td class="port">curl</td><td>Tải nội dung từ một URL ngay trong terminal: kiểm tra web server, API có trả lời không. 🧠 "see URL".</td></tr>
+      <tr><td class="port">dig</td><td>Hỏi DNS server: <code>dig example.com</code>. ≈ <code>nslookup</code>. 🧠 dig = đào thông tin DNS.</td></tr>
+      <tr><td class="port">traceroute</td><td>Liệt kê từng chặng router. ≈ <code>tracert</code> (Windows viết tắt, Linux viết đủ).</td></tr>
+    </tbody>
+  </table>
+  <h3>Xem thông tin, soạn văn bản</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">man</td><td>Trang hướng dẫn: <code>man chmod</code>. ≈ <code>lệnh /?</code>. 🧠 manual.</td></tr>
+      <tr><td class="port">cat</td><td>In nội dung file ra màn hình: <code>cat /etc/hosts</code>. ≈ <code>type</code>. 🧠 concatenate (nối file).</td></tr>
+      <tr><td class="port">top</td><td>Tiến trình, CPU, RAM, <strong>cập nhật liên tục</strong>. ≈ Task Manager. 🧠 top = ai đang đứng đầu về tài nguyên.</td></tr>
+      <tr><td class="port">ps</td><td>Danh sách tiến trình <strong>một lần</strong> (<code>ps aux</code>), để tìm PID rồi <code>kill</code>. ≈ <code>tasklist</code>. 🧠 process status.</td></tr>
+      <tr><td class="port">df</td><td>Dung lượng trống của <strong>từng ổ</strong> (<code>df -h</code>). 🧠 disk free.</td></tr>
+      <tr><td class="port">du</td><td>Dung lượng <strong>một thư mục</strong> đang chiếm (<code>du -sh /home/*</code>): tìm ai làm đầy ổ. 🧠 disk usage.</td></tr>
+      <tr><td class="port">nano</td><td>Trình soạn văn bản trong terminal, phím tắt hiện ở cuối màn hình: Ctrl + O lưu, Ctrl + X thoát. Sửa file /etc cần <code>sudo nano</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">3</span>Cài ứng dụng theo yêu cầu (1.10)</h2>
+  <h3>Máy có chạy được không?</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">32-bit · 64-bit</td><td>Ứng dụng 64-bit <strong>cần OS 64-bit</strong>. Ứng dụng 32-bit thường vẫn chạy trên OS 64-bit (Windows lưu trong Program Files (x86)). Kiểm tra: Settings → System → About → System type.</td></tr>
+      <tr><td class="port">Dedicated · integrated</td><td>Card đồ hoạ rời (dedicated) có <strong>VRAM</strong> riêng: cần cho CAD, dựng video, 3D. Đồ hoạ tích hợp (integrated) nằm trong CPU, dùng chung RAM.</td></tr>
+      <tr><td class="port">VRAM · RAM · CPU</td><td>So yêu cầu tối thiểu của ứng dụng với máy: VRAM của card, RAM hệ thống, đời và số nhân CPU.</td></tr>
+      <tr><td class="port">External hardware token</td><td>Thiết bị (thường là USB) phải cắm vào thì ứng dụng mới chạy hoặc mới đăng nhập được: khoá bản quyền, khoá bảo mật.</td></tr>
+      <tr><td class="port">Storage</td><td>Đủ dung lượng trống cho cả bản cài, file tạm và dữ liệu sau này. Có ứng dụng yêu cầu SSD.</td></tr>
+      <tr><td class="port">App ↔ OS compatibility</td><td>Ứng dụng có hỗ trợ phiên bản Windows hoặc macOS đó không. Ứng dụng cũ có thể cần Compatibility mode (chuột phải → Properties → Compatibility).</td></tr>
+    </tbody>
+  </table>
+  <h3>Cách phân phối</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">Physical media</td><td>Đĩa DVD, USB. Máy không có ổ đĩa → dùng file ISO.</td></tr>
+      <tr><td class="port">Mountable ISO</td><td>File ảnh đĩa: chuột phải → <strong>Mount</strong>, Windows tạo ổ DVD ảo, chạy trình cài như đĩa thật.</td></tr>
+      <tr><td class="port">Downloadable package</td><td>Tải trình cài (.exe, .msi trên Windows; .dmg, .pkg trên Mac; gói apt, dnf trên Linux) từ nguồn chính thức.</td></tr>
+      <tr><td class="port">Image deployment</td><td>Chuẩn bị một bản OS + ứng dụng, rồi <strong>đẩy cùng lúc lên nhiều máy</strong> (Bài 12). Nhanh, đồng nhất cho cả công ty.</td></tr>
+    </tbody>
+  </table>
+  <h3>Ảnh hưởng của ứng dụng mới</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">Device</td><td>Máy có chậm đi, có xung đột với phần mềm khác, có cần nâng cấp phần cứng không.</td></tr>
+      <tr><td class="port">Network</td><td>Ứng dụng có tốn <strong>băng thông</strong> không (đồng bộ, cập nhật), có cần mở cổng tường lửa không.</td></tr>
+      <tr><td class="port">Operation</td><td>Việc hằng ngày thay đổi ra sao: đào tạo người dùng, helpdesk phải hỗ trợ thêm gì.</td></tr>
+      <tr><td class="port">Business</td><td>Chi phí license, quy trình của công ty, ảnh hưởng nếu ứng dụng ngừng chạy.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">4</span>Công cụ năng suất trên cloud (1.11)</h2>
+  <p>Ví dụ quen thuộc: Microsoft 365 (Outlook, OneDrive, Teams, Word, Excel, PowerPoint) và Google Workspace (Gmail, Drive, Meet, Docs, Sheets, Slides).</p>
+  <table>
+    <tbody>
+      <tr><td class="port">Email systems</td><td>Hộp thư trên cloud (Exchange Online, Gmail). Cấu hình trên máy: thêm tài khoản vào Outlook hoặc dùng bản web; điện thoại thêm tài khoản bằng email công ty.</td></tr>
+      <tr><td class="port">Storage · sync</td><td>OneDrive, Google Drive <strong>đồng bộ</strong> thư mục trên máy với cloud. Folder settings: chọn thư mục nào đồng bộ; để file "chỉ online" (Files On-Demand) khi ổ laptop đầy.</td></tr>
+      <tr><td class="port">Collaboration tools</td><td>Spreadsheets (Excel, Sheets) · videoconferencing (Teams, Zoom, Meet) · presentation (PowerPoint, Slides) · word processing (Word, Docs) · instant messaging (Teams chat, Slack). Nhiều người <strong>cùng sửa một file</strong> trực tuyến.</td></tr>
+      <tr><td class="port">Identity synchronization</td><td>Đồng bộ tài khoản từ Active Directory tại công ty <strong>lên cloud</strong> (Microsoft Entra Connect), để người dùng dùng một tài khoản, một mật khẩu cho cả hai.</td></tr>
+      <tr><td class="port">Licensing assignment</td><td>Có tài khoản chưa đủ: phải <strong>gán license</strong> thì mới có Outlook, Teams, Office. Nhân viên nghỉ việc → gỡ license để không tốn tiền.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: CompTIA 220-1202 V15 Exam Objectives 1.9–1.11; Linux man pages; tài liệu quản trị Microsoft 365 và Google Workspace; <a href="https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/220-1202-training-course/">Professor Messer 220-1202</a>.</p>
+
+  <h2><span class="num">5</span>Luyện nhớ: gõ ra, đừng nhìn</h2>
+  <p>Ba bộ thẻ: Linux commands (26), Linux files · system (10), Ứng dụng · cloud (12). Lệnh Linux ngắn nên phải gõ đúng từng chữ.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="drill"></div>
+
+  <h2><span class="num">6</span>Tình huống kiểu đề thi</h2>
+  <p>Đọc kỹ chữ in hoa: FIRST, MOST likely, BEST. Câu 6 và 7 là cặp df/du hay bị hỏi chung.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget quiz">
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">1. A Linux web server writes thousands of lines to its log each hour. A technician needs to see only the lines that contain the word "failed". Which command should be used?</span>
+        <span class="vi-t">Web server Linux ghi hàng nghìn dòng log mỗi giờ. Kỹ thuật viên chỉ cần xem các dòng có chữ "failed". Dùng lệnh nào?</span></p>
+      <ol class="opts"><li>find</li><li>cat</li><li>grep</li><li>ps</li><li>df</li></ol>
+      <p class="why">grep lọc dòng theo nội dung. find tìm file theo tên; cat in cả file, không lọc.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">2. A user on Ubuntu runs "apt install vlc" and gets a permission error. The user should not sign in as root. Which of the following should the user do?</span>
+        <span class="vi-t">Người dùng Ubuntu chạy "apt install vlc" và bị lỗi quyền. Không nên đăng nhập bằng root. Người dùng nên làm gì?</span></p>
+      <ol class="opts"><li>Run the command again with sudo</li><li>Run chown on the apt command</li><li>Use dnf instead of apt</li><li>Edit /etc/passwd</li><li>Reinstall Ubuntu</li></ol>
+      <p class="why">sudo chạy một lệnh với quyền root bằng mật khẩu của chính người dùng. Ubuntu dùng apt, không phải dnf.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">3. A technician needs to install a package on a Fedora workstation. Which package manager should be used?</span>
+        <span class="vi-t">Kỹ thuật viên cần cài một gói trên máy trạm Fedora. Dùng trình quản lý gói nào?</span></p>
+      <ol class="opts"><li>apt</li><li>msiexec</li><li>brew</li><li>dnf</li><li>pacman</li></ol>
+      <p class="why">Red Hat, Fedora → dnf. Debian, Ubuntu → apt.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">4. A user tries to run ./backup.sh and receives "Permission denied". The user owns the file. Which command will fix this?</span>
+        <span class="vi-t">Người dùng chạy ./backup.sh và nhận "Permission denied". Người dùng là chủ của file. Lệnh nào sửa được?</span></p>
+      <ol class="opts"><li>chown backup.sh</li><li>chmod +x backup.sh</li><li>mv backup.sh /root</li><li>fsck backup.sh</li><li>pwd backup.sh</li></ol>
+      <p class="why">File chưa có quyền chạy (x). chmod đổi quyền; chown đổi chủ, mà người dùng đã là chủ rồi.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">5. A script must be readable, writable, and executable by its owner, readable and executable by the group, and readable only by others. Which permission value should be set?</span>
+        <span class="vi-t">Script phải cho chủ đọc, ghi, chạy; cho nhóm đọc và chạy; người khác chỉ đọc. Đặt giá trị quyền nào?</span></p>
+      <ol class="opts"><li>777</li><li>644</li><li>754</li><li>457</li><li>600</li></ol>
+      <p class="why">Owner 4+2+1 = 7, group 4+1 = 5, others 4. Thứ tự luôn là owner, group, others.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">6. Users report that a Linux file server is out of space. Which command shows the free space remaining on each mounted file system?</span>
+        <span class="vi-t">Người dùng báo file server Linux hết chỗ. Lệnh nào hiện dung lượng còn trống trên từng file system đã mount?</span></p>
+      <ol class="opts"><li>df</li><li>du</li><li>top</li><li>ls</li><li>ps</li></ol>
+      <p class="why">df = disk free, theo từng ổ. du = disk usage, theo từng thư mục.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">7. The /home file system is almost full. The technician wants to find which user's folder is using the most space. Which command should be used?</span>
+        <span class="vi-t">File system /home gần đầy. Kỹ thuật viên muốn tìm thư mục người dùng nào chiếm nhiều chỗ nhất. Dùng lệnh nào?</span></p>
+      <ol class="opts"><li>df</li><li>pwd</li><li>mount</li><li>du</li><li>grep</li></ol>
+      <p class="why">du tính dung lượng từng thư mục (du -sh /home/*). df chỉ cho biết cả ổ còn bao nhiêu.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">8. A new data drive must be attached to /data automatically every time a Linux server starts. Which file should be edited?</span>
+        <span class="vi-t">Ổ dữ liệu mới phải tự gắn vào /data mỗi lần server Linux khởi động. Sửa file nào?</span></p>
+      <ol class="opts"><li>/etc/hosts</li><li>/etc/fstab</li><li>/etc/resolv.conf</li><li>/etc/shadow</li><li>/etc/passwd</li></ol>
+      <p class="why">fstab = file system table: danh sách ổ tự mount khi khởi động.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">9. A Linux PC can ping 8.8.8.8 but cannot resolve any website names. Other PCs on the network work normally. Which file should the technician check FIRST?</span>
+        <span class="vi-t">PC Linux ping được 8.8.8.8 nhưng không phân giải được tên website nào. Các PC khác trong mạng vẫn bình thường. Kỹ thuật viên nên kiểm tra file nào TRƯỚC?</span></p>
+      <ol class="opts"><li>/etc/passwd</li><li>/etc/fstab</li><li>/etc/resolv.conf</li><li>/etc/shadow</li><li>/etc/group</li></ol>
+      <p class="why">IP ra được, tên thì không → DNS. Địa chỉ DNS server của Linux nằm trong /etc/resolv.conf.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">10. A Linux workstation is very slow. The technician wants a live view of which processes are using the most CPU and memory. Which command should be used?</span>
+        <span class="vi-t">Máy trạm Linux rất chậm. Kỹ thuật viên muốn xem trực tiếp tiến trình nào đang dùng nhiều CPU và RAM nhất. Dùng lệnh nào?</span></p>
+      <ol class="opts"><li>top</li><li>ps</li><li>man</li><li>dig</li><li>df</li></ol>
+      <p class="why">top cập nhật liên tục, giống Task Manager. ps chỉ chụp danh sách một lần.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">11. An installer stops with a message that the application requires a 64-bit operating system. The PC has a 64-bit CPU and 8 GB of RAM. Which of the following is the MOST likely cause?</span>
+        <span class="vi-t">Trình cài dừng lại với thông báo ứng dụng cần hệ điều hành 64-bit. PC có CPU 64-bit và 8 GB RAM. Nguyên nhân MOST likely là gì?</span></p>
+      <ol class="opts"><li>The PC needs more RAM</li><li>The graphics card is integrated</li><li>The installer is a mountable ISO</li><li>A 32-bit version of Windows is installed</li><li>The PC has no optical drive</li></ol>
+      <p class="why">CPU 64-bit vẫn có thể đang chạy Windows 32-bit. Ứng dụng 64-bit cần OS 64-bit: cài lại bản 64-bit.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">12. A CAD application requires 4 GB of VRAM. The user's laptop has only integrated graphics. Which of the following is the BEST solution?</span>
+        <span class="vi-t">Ứng dụng CAD cần 4 GB VRAM. Laptop của người dùng chỉ có đồ hoạ tích hợp. Giải pháp TỐT NHẤT là gì?</span></p>
+      <ol class="opts"><li>Add more system RAM</li><li>Provide a computer with a dedicated graphics card</li><li>Install the 32-bit version of the application</li><li>Increase the virtual memory size</li><li>Install a larger SSD</li></ol>
+      <p class="why">VRAM nằm trên card đồ hoạ rời. Đồ hoạ tích hợp dùng chung RAM nên không đạt yêu cầu VRAM.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">13. A vendor sends software as an .iso file. The PC has no optical drive. Which of the following should the technician do?</span>
+        <span class="vi-t">Nhà cung cấp gửi phần mềm dạng file .iso. PC không có ổ đĩa quang. Kỹ thuật viên nên làm gì?</span></p>
+      <ol class="opts"><li>Mount the ISO file and run the installer</li><li>Burn the file to a DVD first</li><li>Rename the file to .exe</li><li>Use image deployment to install it</li><li>Format the hard drive first</li></ol>
+      <p class="why">Windows mount file ISO thành ổ DVD ảo, không cần đĩa thật.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">14. A new design application syncs large project files to the cloud all day. Before rollout, the IT team wants to know whether it will slow down the office internet link. Which impact consideration is this?</span>
+        <span class="vi-t">Ứng dụng thiết kế mới đồng bộ file dự án lớn lên cloud cả ngày. Trước khi triển khai, IT muốn biết nó có làm chậm đường Internet văn phòng không. Đây là xem xét ảnh hưởng loại nào?</span></p>
+      <ol class="opts"><li>Device</li><li>Business</li><li>Network</li><li>Operation</li><li>Licensing</li></ol>
+      <p class="why">Băng thông là ảnh hưởng tới network.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">15. A new employee can sign in to the Microsoft 365 portal, but Outlook and Teams say the account does not have access. Which of the following should the administrator do?</span>
+        <span class="vi-t">Nhân viên mới đăng nhập được cổng Microsoft 365, nhưng Outlook và Teams báo tài khoản không có quyền dùng. Quản trị viên nên làm gì?</span></p>
+      <ol class="opts"><li>Reset the user's password</li><li>Configure identity synchronization</li><li>Enable folder sync in OneDrive</li><li>Assign a license to the user</li><li>Reinstall Microsoft Office</li></ol>
+      <p class="why">Tài khoản đã có nên đăng nhập được; thiếu license nên chưa dùng được ứng dụng.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">16. A laptop's small SSD is filling up because OneDrive downloads every shared folder. The user still needs to see all of the files. Which of the following should the technician configure?</span>
+        <span class="vi-t">SSD nhỏ của laptop sắp đầy vì OneDrive tải về mọi thư mục chia sẻ. Người dùng vẫn cần thấy đủ các file. Kỹ thuật viên nên cấu hình gì?</span></p>
+      <ol class="opts"><li>Identity synchronization</li><li>Sync folder settings so files stay online-only until opened</li><li>A new license assignment</li><li>A metered connection</li><li>A password reset</li></ol>
+      <p class="why">Sync/folder settings: chọn thư mục đồng bộ, hoặc để file chỉ online (Files On-Demand), mở ra mới tải về.</p>
+    </div>
+  </div>
+
+  <div class="callout ok">
+    <p><strong>Bạn đã thắng khi:</strong> làm hết ba bộ thẻ, quiz đúng ≥ 14/16.
+    Đây là bài cuối của domain 1.0. Bước tiếp theo (theo <a href="../reference/lo-trinh-30-ngay.html">lộ trình</a>): <a href="../tests/c2-1-os.html">kiểm tra chương Operating Systems</a> với toàn bộ câu hỏi của Bài 12–15, rồi sang domain 2.0 Security.</p>
+  </div>
+
+  <div class="results-export"></div>
+
+  <h2><span class="num">7</span>Nguồn chính nên xem</h2>
+  <p>
+    Professor Messer, các video 1.9 – 1.11 trong <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/220-1202-training-course/">220-1202 Training Course</a></strong>
+    (Linux, cài ứng dụng, công cụ cloud). Nếu có máy, hãy thử gõ các lệnh Linux thật: Windows có WSL (<code>wsl --install</code>) để chạy Ubuntu ngay trong Windows.
+  </p>
+
+  <div class="ask">
+    💬 <strong>Có chỗ nào chưa rõ?</strong> Hỏi lại thầy (Claude) ngay trong cuộc trò chuyện. Ví dụ: "sudo khác su thế nào?",
+    "tại sao /etc/passwd không chứa mật khẩu?", "chmod 640 nghĩa là gì?".
+  </div>
+
+  <nav class="nav-foot">
+    <a href="0014-mang-windows-macos.html">← Bài 14 · Mạng trên Windows, macOS</a>
+    <a href="../reference/linux-cai-ung-dung-cloud.html">Bảng tra Bài 15 →</a>
+    <a href="../tests/c2-1-os.html">📝 Kiểm tra chương Operating Systems →</a>
+    <a href="0016-bao-mat-co-ban-windows-wifi.html">Bài 16 · Bảo mật cơ bản, Windows, Wi-Fi →</a>
+  </nav>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+
+<script src="../assets/results.js?v=8"></script>
+<script src="../assets/quiz.js?v=7"></script>
+<script src="../assets/data-weak.js?v=34"></script>
+<script src="../assets/data-linux-apps-cloud.js?v=2"></script>
+<script src="../assets/drill.js?v=11"></script>
+<script src="../assets/figures.js?v=35"></script>
+<script>
+  const RAID_CARDS = WEAK_CARDS.filter((c) => /RAID/.test(c.q));
+  const CORE1 = WEAK_CARDS.filter((c) => !RAID_CARDS.includes(c) && !c.w13 && !c.w14);
+  Drill.mount(document.getElementById("warmup"), { modes: { "Review · Bài 13, 14 + Core 1": Drill.mix([
+    [{ w13: WEAK_CARDS.filter((c) => c.w13) }, 3], [{ w14: WEAK_CARDS.filter((c) => c.w14) }, 3], [{ raid: RAID_CARDS }, 3], [{ core1: CORE1 }, 3]
+  ]) } });
+  Drill.mount(document.getElementById("drill"), { modes: LINUX_APPS_CLOUD_DECKS });
+</script>
+<script src="../assets/data-notebook.js?v=9"></script>
+<script src="../assets/notebook.js?v=2"></script>
+<script src="../assets/data-scenes-2.js?v=1"></script>
+<script src="../assets/scene.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

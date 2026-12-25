@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng tra công cụ Windows, dòng lệnh, Control Panel, Settings — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+  <p class="kicker">Tra cứu · Core 2 Objectives 1.4 – 1.6</p>
+  <h1>Công cụ Windows · dòng lệnh · Control Panel · Settings</h1>
+  <p class="lede">Học ở <a href="../lessons/0013-cong-cu-windows-dong-lenh.html">Bài 13</a>. Trước đó: <a href="he-dieu-hanh-cai-dat.html">Bài 12</a>.</p>
+
+  <h2>Task Manager (1.4) · Ctrl + Shift + Esc</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Processes</td><td>Tài nguyên từng ứng dụng · End task</td></tr>
+      <tr><td class="port">Performance</td><td>Biểu đồ CPU, RAM, ổ, mạng · mở Resource Monitor</td></tr>
+      <tr><td class="port">Startup</td><td>Tắt ứng dụng tự chạy khi đăng nhập → khởi động nhanh hơn</td></tr>
+      <tr><td class="port">Users</td><td>Ai đang đăng nhập · đăng xuất phiên khác</td></tr>
+      <tr><td class="port">Services</td><td>Start, stop, restart dịch vụ · chỉnh sâu: services.msc</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Snap-in MMC và công cụ khác (1.4)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">eventvwr.msc</td><td>Event Viewer · log Application, Security, System</td></tr>
+      <tr><td class="port">diskmgmt.msc</td><td>Disk Management · khởi tạo ổ, phân vùng, format, ký tự ổ</td></tr>
+      <tr><td class="port">taskschd.msc</td><td>Task Scheduler · chạy theo lịch hoặc sự kiện</td></tr>
+      <tr><td class="port">devmgmt.msc</td><td>Device Manager · driver, dấu vàng = lỗi, Roll Back Driver</td></tr>
+      <tr><td class="port">certmgr.msc</td><td>Certificate Manager · chứng chỉ của người dùng</td></tr>
+      <tr><td class="port">lusrmgr.msc</td><td>Local Users and Groups · tài khoản, nhóm cục bộ (không có trên Home)</td></tr>
+      <tr><td class="port">perfmon.msc</td><td>Performance Monitor · ghi số liệu lâu dài, báo cáo</td></tr>
+      <tr><td class="port">gpedit.msc</td><td>Group Policy Editor · chính sách cục bộ (không có trên Home)</td></tr>
+      <tr><td class="port">msinfo32.exe</td><td>System Information · phiên bản BIOS, RAM, model</td></tr>
+      <tr><td class="port">resmon.exe</td><td>Resource Monitor · chi tiết thời gian thực theo tiến trình</td></tr>
+      <tr><td class="port">msconfig.exe</td><td>System Configuration · Safe boot, tắt dịch vụ để khoanh vùng lỗi</td></tr>
+      <tr><td class="port">cleanmgr.exe</td><td>Disk Cleanup · xoá file tạm, file cập nhật cũ</td></tr>
+      <tr><td class="port">dfrgui.exe</td><td>Optimize Drives · chống phân mảnh HDD</td></tr>
+      <tr><td class="port">regedit.exe</td><td>Registry Editor · export trước khi sửa</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Dòng lệnh (1.5)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">cd · dir</td><td>Đổi thư mục · liệt kê file (/a: cả file ẩn)</td></tr>
+      <tr><td class="port">ipconfig</td><td>/all chi tiết · /release /renew xin lại IP · /flushdns</td></tr>
+      <tr><td class="port">ping · tracert</td><td>Đích có trả lời không · liệt kê chặng</td></tr>
+      <tr><td class="port">pathping</td><td>Tracert + % mất gói từng chặng</td></tr>
+      <tr><td class="port">netstat</td><td>Kết nối, cổng đang mở · -a -n -b</td></tr>
+      <tr><td class="port">nslookup</td><td>Hỏi trực tiếp DNS server</td></tr>
+      <tr><td class="port">net use</td><td>Ánh xạ ổ mạng: net use Z: \\server\share</td></tr>
+      <tr><td class="port">chkdsk</td><td>Lỗi file system · /f sửa · /r bad sector</td></tr>
+      <tr><td class="port">format · diskpart</td><td>Format phân vùng · quản lý ổ, phân vùng bằng dòng lệnh</td></tr>
+      <tr><td class="port">md · rmdir · robocopy</td><td>Tạo thư mục · xoá thư mục (/s cả nội dung) · chép tin cậy, chép tiếp khi rớt mạng (/mir sao y)</td></tr>
+      <tr><td class="port">hostname · whoami</td><td>Tên máy · người đang đăng nhập</td></tr>
+      <tr><td class="port">net user · winver</td><td>Quản lý tài khoản · phiên bản Windows</td></tr>
+      <tr><td class="port">gpupdate · gpresult</td><td>/force áp dụng chính sách ngay · /r xem chính sách đang áp dụng</td></tr>
+      <tr><td class="port">sfc</td><td>/scannow sửa file hệ thống Windows</td></tr>
+      <tr><td class="port">[lệnh] /?</td><td>Xem hướng dẫn của lệnh</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Control Panel (1.6)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Internet Options</td><td>Proxy, vùng bảo mật, lịch sử</td></tr>
+      <tr><td class="port">Devices and Printers</td><td>Máy in, máy in mặc định, thiết bị</td></tr>
+      <tr><td class="port">Programs and Features</td><td>Gỡ chương trình · bật tắt tính năng Windows</td></tr>
+      <tr><td class="port">Network and Sharing Center</td><td>Loại mạng · Change adapter settings</td></tr>
+      <tr><td class="port">System</td><td>Tên máy, domain, Remote settings</td></tr>
+      <tr><td class="port">Windows Defender Firewall</td><td>Cho phép ứng dụng đi qua tường lửa</td></tr>
+      <tr><td class="port">Mail · Sound</td><td>Profile Outlook · thiết bị phát mặc định</td></tr>
+      <tr><td class="port">User Accounts</td><td>Loại tài khoản, mật khẩu</td></tr>
+      <tr><td class="port">Indexing Options</td><td>Tìm file chậm → thêm vị trí, Rebuild</td></tr>
+      <tr><td class="port">Administrative Tools</td><td>Gom công cụ quản trị (Windows 11: Windows Tools)</td></tr>
+      <tr><td class="port">File Explorer Options</td><td>Show hidden files · bỏ Hide extensions · General, View</td></tr>
+      <tr><td class="port">Power Options</td><td>Sleep/standby: RAM có điện, mở nhanh · hibernate: lưu RAM xuống ổ, tắt hẳn · power plans · đóng nắp · fast startup · USB selective suspend</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Settings (1.6)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">System · Devices</td><td>Màn hình, âm thanh, nguồn, lưu trữ · Bluetooth, máy in</td></tr>
+      <tr><td class="port">Network and Internet</td><td>Wi-Fi, Ethernet, VPN, proxy</td></tr>
+      <tr><td class="port">Personalization · Apps</td><td>Hình nền, taskbar · gỡ ứng dụng, ứng dụng mặc định</td></tr>
+      <tr><td class="port">Accounts · Time and Language</td><td>Đăng nhập, PIN · ngày giờ, ngôn ngữ</td></tr>
+      <tr><td class="port">Gaming · Ease of Access</td><td>Game Mode · kính lúp, trình đọc màn hình (Windows 11: Accessibility)</td></tr>
+      <tr><td class="port">Privacy · Update and Security</td><td>Quyền camera, micro · Windows Update, sao lưu, khôi phục</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:2rem 0 0">Nguồn: CompTIA 220-1202 V15 Exam Objectives (1.4–1.6); tài liệu của Microsoft; Professor Messer 220-1202 videos 1.4–1.6.</p>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

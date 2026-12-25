@@ -1,0 +1,79 @@
+# Nguồn ảnh (assets/img)
+
+Tất cả ảnh lấy từ Wikimedia Commons, giấy phép tự do; đã thu nhỏ còn 800 px. Ghi nguồn cũng hiện dưới mỗi ảnh trong bài.
+
+- `tools-kit.jpg` — Cable stripper, cable tester (RJ45, RJ11), LSA-Tool and crimping tool.jpg · www.heimnetzwerke.net · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Cable_stripper,_cable_tester_(RJ45,_RJ11),_LSA-Tool_and_crimping_tool.jpg
+- `crimper.jpg` — Crimping-pliers-pro-RJ-0a.jpg · Adamantios · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Crimping-pliers-pro-RJ-0a.jpg
+- `toner-probe.jpg` — Tone-generator-and-wire-tracker-0a.jpg · Adamantios · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Tone-generator-and-wire-tracker-0a.jpg
+- `punchdown-tool.jpg` — Punch-down-tool-Krone-and-110-0a.jpg · Adamantios · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Punch-down-tool-Krone-and-110-0a.jpg
+- `cable-tester.jpg` — Network cable tester IMGP1639 smial wp.jpg · Smial (talk) · FAL · https://commons.wikimedia.org/wiki/File:Network_cable_tester_IMGP1639_smial_wp.jpg
+- `rack-switch-patch-panel.jpg` — 19-inch rackmount Ethernet switches and patch panels.jpg · Dsimic · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:19-inch_rackmount_Ethernet_switches_and_patch_panels.jpg
+- `access-point.jpg` — Access-point-wireless.jpg · Rodrigo César · Public domain · https://commons.wikimedia.org/wiki/File:Access-point-wireless.jpg
+- `poe-injector.jpg` — Power over Ethernet injector.jpg · deavmi · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Power_over_Ethernet_injector.jpg
+- `ont.jpg` — Tellabs ONT611 close-up.jpeg · Zuzu · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Tellabs_ONT611_close-up.jpeg
+- `cable-modem.jpg` — ARRIS CM820B DOCSIS Cable Modem.jpg · VulcanSphere · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:ARRIS_CM820B_DOCSIS_Cable_Modem.jpg
+- `fiber-lc.jpg` — LC-optical-fiber-connector-hdr-0a.jpg · Adamantios · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:LC-optical-fiber-connector-hdr-0a.jpg
+- `fiber-sc.jpg` — SC-optical-fiber-connector-hdr-0a.jpg · Adamantios · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:SC-optical-fiber-connector-hdr-0a.jpg
+- `fiber-st-sc.jpg` — St-sc-fiber-connectors.jpg · Poil 23:10, 26 Apr 2005 (UTC) · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:St-sc-fiber-connectors.jpg
+- `rj45-plug.jpg` — 8P8C modular plug.JPG · CyberXRef · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:8P8C_modular_plug.JPG
+- `molex.jpg` — Molexddpcsfamily.jpg · Inaxeon · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Molexddpcsfamily.jpg
+- `f-connector.jpg` — F Connector.jpg · Andux at English Wikipedia · Public domain · https://commons.wikimedia.org/wiki/File:F_Connector.jpg
+- `serial-db9.jpg` — Serial Cable.jpg · David Marsh · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Serial_Cable.jpg
+- `ram-ddr4-dimm.jpg` — RAM Module (SDRAM-DDR4).jpg · ElooKoN · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:RAM_Module_(SDRAM-DDR4).jpg
+- `dimm-vs-sodimm.jpg` — Sodimm and dimm.jpg · MaxVT · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Sodimm_and_dimm.jpg
+- `hdd-35-vs-25.jpg` — Comparison of 3.5 and 2.5 inch hard drives.jpg · MaxVT · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Comparison_of_3.5_and_2.5_inch_hard_drives.jpg
+- `hdd-open.jpg` — Open hard-drive.jpg · Zzubnik · Public domain · https://commons.wikimedia.org/wiki/File:Open_hard-drive.jpg
+- `m2-vs-msata.jpg` — M.2 and mSATA SSDs comparison.jpg · Anand Lal Shimpi, anandtech.com · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:M.2_and_mSATA_SSDs_comparison.jpg
+- `nvme-m2-slot.jpg` — Samsung 960 EVO in M.2 slot 01.jpg · Ilya Plekhanov · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Samsung_960_EVO_in_M.2_slot_01.jpg
+- `ssd-sata-25.jpg` — SAMSUNG SATA SSD 870 QVO 2TB FRONT.jpg · Dinkun Chen · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:SAMSUNG_SATA_SSD_870_QVO_2TB_FRONT.jpg
+- `m2-sata-ssd.jpg` — SAMSUNG M.2 SATA SSD PM871a 256GB.jpg · Dinkun Chen · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:SAMSUNG_M.2_SATA_SSD_PM871a_256GB.jpg
+- `sd-microsd.jpg` — Size comparison of SD card, microSD card, and dime.jpg · Nashucks · CC0 · https://commons.wikimedia.org/wiki/File:Size_comparison_of_SD_card,_microSD_card,_and_dime.jpg
+- `usb-flash.jpg` — Kingston Technology DataTraveler G4 USB flash drive USB 3.0 32 Gb.jpg · Dmitry Makeev · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Kingston_Technology_DataTraveler_G4_USB_flash_drive_USB_3.0_32_Gb.jpg
+- `mb-atx.jpg` — Asus-ROG-Strix-Z390-F-Gaming-Motherboard 20201120 DSC6025.jpg · PantheraLeo1359531 · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Asus-ROG-Strix-Z390-F-Gaming-Motherboard_20201120_DSC6025.jpg
+- `mb-form-factors.jpg` — VIA Mini-ITX Form Factor Comparison.jpg · VIA Gallery from Hsintien, Taiwan · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:VIA_Mini-ITX_Form_Factor_Comparison.jpg
+- `mb-microatx.jpg` — Gigabyte GA-H87M-D3H motherboard µATX with Intel Socket 1150.jpg · Smial (talk) · FAL · https://commons.wikimedia.org/wiki/File:Gigabyte_GA-H87M-D3H_motherboard_%C2%B5ATX_with_Intel_Socket_1150.jpg
+- `slots-pci-pcie.jpg` — PCI-E & PCI slots on DFI LanParty nF4 SLI-DR 20050531.jpg · w:user:snickerdo · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:PCI-E_%26_PCI_slots_on_DFI_LanParty_nF4_SLI-DR_20050531.jpg
+- `socket-intel-lga.jpg` — Intel Socket 1150 IMGP8593 smial wp.jpg · Smial (talk) · FAL · https://commons.wikimedia.org/wiki/File:Intel_Socket_1150_IMGP8593_smial_wp.jpg
+- `socket-amd-am4.jpg` — Socket AM4.jpg · Darklanlan · CC0 · https://commons.wikimedia.org/wiki/File:Socket_AM4.jpg
+- `cpu-intel-bottom.jpg` — Intel CPU Celeron G3930 Kaby Lake bottom.jpg · Eric Gaba (Sting - fr:Sting) · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Intel_CPU_Celeron_G3930_Kaby_Lake_bottom.jpg
+- `cpu-cooler.jpg` — Prozessorkuehler komponenten IMGP5332 wp.jpg · smial (talk) · FAL · https://commons.wikimedia.org/wiki/File:Prozessorkuehler_komponenten_IMGP5332_wp.jpg
+- `thermal-paste.jpg` — Thermal grease.jpg · Wikimedia Commons contributor · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Thermal_grease.jpg
+- `tpm-module.jpg` — TPM Asus.jpg · FxJ · Public domain · https://commons.wikimedia.org/wiki/File:TPM_Asus.jpg
+- `atx-24pin.jpg` — 2023 Złącze zasilania ATX.jpg · Jacek Halicki · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:2023_Z%C5%82%C4%85cze_zasilania_ATX.jpg
+- `sound-card.jpg` — Sound card.jpg · Usamasaad · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Sound_card.jpg
+- `capture-card.jpg` — KONA LHi video processing card IMGP6071 wp.jpg · Smial · FAL · https://commons.wikimedia.org/wiki/File:KONA_LHi_video_processing_card_IMGP6071_wp.jpg
+- `video-card.png` — PNY GeForce 210 (512 MiB DDR3, PCIe 2.0) 20240807 HOF4752 RAW-Export.png · PantheraLeo1359531 · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:PNY_GeForce_210_(512_MiB_DDR3,_PCIe_2.0)_20240807_HOF4752_RAW-Export.png
+- `impact-printhead.jpg` — 9 nadel druckkopf-star nl10--hinnerk ruemenapf vs01-p50.jpg · Hinnerk R (Hinnerk Rümenapf) · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:9_nadel_druckkopf-star_nl10--hinnerk_ruemenapf_vs01-p50.jpg
+- `psu-atx.jpg` — ATX Computer power supply unit.jpg · Dmitry Makeev · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:ATX_Computer_power_supply_unit.jpg
+- `inkjet-open.jpg` — Canon S520 ink jet printer - opened (cropped).jpg · André Karwath aka Aka · CC BY-SA 2.5 · https://commons.wikimedia.org/wiki/File:Canon_S520_ink_jet_printer_-_opened_(cropped).jpg
+- `impact-printer.jpg` — EPSON IMPACT DOT MATRIX RECEIPT PRINTER.jpg · Dinkun Chen · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:EPSON_IMPACT_DOT_MATRIX_RECEIPT_PRINTER.jpg
+- `tractor-paper.jpg` — Endlospapier fan-fold paper.jpg · Kungfuman · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Endlospapier_fan-fold_paper.jpg
+- `inkjet-cartridges.jpg` — Epson ink cartridges.JPG · DragonLord · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Epson_ink_cartridges.JPG
+- `laser-toner.jpg` — Four Samsung laser toner cartridges front view.jpg · W.carter · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Four_Samsung_laser_toner_cartridges_front_view.jpg
+- `psu-modular-vs-fixed.jpg` — Modular vs non-modular PSU.JPG · Ni-sama · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Modular_vs_non-modular_PSU.JPG
+- `mfd-office.jpg` — Xerox WorkCentre 6605 -7610.jpg · Raimond Spekking · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Xerox_WorkCentre_6605_-7610.jpg
+- `mfd-adf.jpg` — Xerox WorkCentre 6605 - ADF unit-0102.jpg · Raimond Spekking · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Xerox_WorkCentre_6605_-_ADF_unit-0102.jpg
+- `thermal-label-printer.jpg` — Zebra LP 2824 Plus Printer.jpg · TaurusEmerald · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Zebra_LP_2824_Plus_Printer.jpg
+- `laptop-internals.jpg` — Framework Laptop 13 - 2023 AMD Ryzen - Internal motherboard and component view.jpg · Ogidya · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Framework_Laptop_13_-_2023_AMD_Ryzen_-_Internal_motherboard_and_component_view.jpg
+- `laptop-wifi-module.jpg` — Laptop internals and Wi-Fi module.jpg · Daniel Aleksandersen · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:Laptop_internals_and_Wi-Fi_module.jpg
+- `laptop-battery.jpg` — Acer AC10D31 Li-ion battery pack-3588.jpg · Raimond Spekking · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Acer_AC10D31_Li-ion_battery_pack-3588.jpg
+- `laptop-lcd-assembly.jpg` — Disassembled LCD screen assembly of a Lenovo ThinkPad X220.jpg · Siarhei Besarab · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Disassembled_LCD_screen_assembly_of_a_Lenovo_ThinkPad_X220.jpg
+- `fingerprint-reader.jpg` — Lenovo ThinkPad X220 Fingerprint Reader LMP-3 - external side.jpg · Siarhei Besarab · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Lenovo_ThinkPad_X220_Fingerprint_Reader_LMP-3_-_external_side.jpg
+- `docking-station.jpg` — Thinkpad docking station with T61 laptop.JPG · Ximeg · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Thinkpad_docking_station_with_T61_laptop.JPG
+- `usb-mini-micro-lightning.jpg` — Lighting, Mini, Micro, & USB 3.0 plugs.jpg · Algr · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Lighting,_Mini,_Micro,_%26_USB_3.0_plugs.jpg
+- `pointing-stick.jpg` — Pointing stick.JPG · Thinkmania · Public domain · https://commons.wikimedia.org/wiki/File:Pointing_stick.JPG
+- `drawing-tablet.jpg` — Stylus on a graphics tablet (Unsplash).jpg · Glenn Carstens-Peters glenncarstenspeters · CC0 · https://commons.wikimedia.org/wiki/File:Stylus_on_a_graphics_tablet_(Unsplash).jpg
+- `sim-card.jpg` — Multi-size T-Mobile SIM card.jpg · Izzzyy · CC0 · https://commons.wikimedia.org/wiki/File:Multi-size_T-Mobile_SIM_card.jpg
+- `post-card.jpg` — BIOS POST card.jpg · User:Jahoe · Public domain · https://commons.wikimedia.org/wiki/File:BIOS_POST_card.jpg
+- `bsod-win10.png` — Bsodwindows10.png · MitrandirLK, Ngyikp · Public domain · https://commons.wikimedia.org/wiki/File:Bsodwindows10.png
+- `cmos-battery.jpg` — CMOS Battery, Motherboard.jpg · Kent Madsen · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:CMOS_Battery,_Motherboard.jpg
+- `dusty-heatsink.jpg` — Dusty fan and heatsink.jpg · Atomicdragon136 · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Dusty_fan_and_heatsink.jpg
+- `hdd-head-crash.jpg` — Hard disk head crash.jpg · Alchemist-hp · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Hard_disk_head_crash.jpg
+- `kernel-panic-mac.jpg` — Kernel-panic-iMac 01.JPG · Traumrune · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Kernel-panic-iMac_01.JPG
+- `capacitor-swelling.jpg` — Motherboard defective capacitors.jpg · Gms · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Motherboard_defective_capacitors.jpg
+- `burn-in-airport.jpg` — Plasma burn-in at DFW airport.jpg · Reswobslc at English Wikipedia · Public domain · https://commons.wikimedia.org/wiki/File:Plasma_burn-in_at_DFW_airport.jpg
+- `projector-lamp.jpg` — Video projector lamp.jpg · Mr.checker · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Video_projector_lamp.jpg
+- `cracked-screen.jpg` — Smartphone cracked screen.jpg · Sygmoral · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Smartphone_cracked_screen.jpg
+- `swollen-battery.jpg` — Macbook Pro 15inch swollen battery.jpg · flickr user sparti24 · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:Macbook_Pro_15inch_swollen_battery.jpg
+- `lci-indicator.png` — Lci-in-samsung-galaxy-smartphone.png · Yvolution · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Lci-in-samsung-galaxy-smartphone.png
+- `imaging-drum.jpg` — Xerox WorkCentre 6605 - photoconductor drum-8998.jpg · Raimond Spekking · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Xerox_WorkCentre_6605_-_photoconductor_drum-8998.jpg

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 12 · Hệ điều hành, file system, cài đặt và các bản Windows — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/scene.css?v=3">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<script src="../assets/lang.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+
+  <p class="kicker">Bài 12 · Core 2 (220-1202) · Objectives 1.1 – 1.3 · ~60 phút</p>
+  <h1>Chọn hệ điều hành, chọn file system, cài Windows đúng cách</h1>
+  <p class="lede">Bài đầu tiên của Core 2. Core 1 là phần cứng; Core 2 là phần mềm, bảo mật và quy trình làm việc.
+    Hôm nay là ba câu hỏi helpdesk gặp hằng ngày: máy này chạy hệ điều hành gì, ổ USB này format kiểu gì, và máy này cài hay nâng cấp lên bản Windows nào.</p>
+  <div class="meta">
+    <span>Kỹ năng: chọn file system theo nhu cầu; chọn kiểu cài đặt và cách khởi động; phân biệt MBR với GPT; chọn bản Windows theo tính năng</span>
+    <span><a href="../reference/he-dieu-hanh-cai-dat.html">Bảng tra Bài 12</a></span>
+    <span><a href="../reference/lo-trinh-30-ngay.html">Lộ trình</a></span>
+  </div>
+
+  <div class="callout">
+    <p><strong>Đề Core 2 có 4 domain:</strong> 1.0 Operating Systems (28%) · 2.0 Security (28%) · 3.0 Software Troubleshooting (23%) · 4.0 Operational Procedures (21%).
+    Tối đa 90 câu / 90 phút, đậu từ 700 (thang 100–900). Hôm nay là ba objective đầu của domain 1.0.</p>
+  </div>
+
+  <h2><span class="num">0</span>Khởi động: thẻ đang yếu (5 phút)</h2>
+  <p>12 thẻ trộn, ưu tiên những thẻ bạn đang yếu. Gõ từ trí nhớ, đừng mở lại bài cũ.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="warmup"></div>
+
+  <h2><span class="num">1</span>Các loại hệ điều hành (1.1)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Windows</td><td>Của Microsoft, phổ biến nhất trong doanh nghiệp. Chạy trên phần cứng của rất nhiều hãng, có nhiều bản (Home, Pro, Enterprise ở phần 4).</td></tr>
+      <tr><td class="port">macOS</td><td>Của Apple, <strong>chỉ chạy trên máy Mac</strong>. Phần cứng và phần mềm cùng một hãng nên ít lỗi tương thích driver.</td></tr>
+      <tr><td class="port">Linux</td><td>Mã nguồn mở, miễn phí, có nhiều bản phân phối (distribution) như Ubuntu, Red Hat. Rất phổ biến trên server.</td></tr>
+      <tr><td class="port">ChromeOS</td><td>Của Google, chạy trên Chromebook. Xoay quanh trình duyệt Chrome, phần lớn ứng dụng và dữ liệu ở trên cloud. Máy rẻ, nhẹ, hay gặp ở trường học.</td></tr>
+      <tr><td class="port">iOS · iPadOS</td><td>Của Apple, chỉ chạy trên iPhone (iOS) và iPad (iPadOS). Ứng dụng cài từ App Store.</td></tr>
+      <tr><td class="port">Android</td><td>Của Google, dựa trên Linux, chạy trên điện thoại của <strong>nhiều hãng</strong>. Bản cập nhật phụ thuộc vào cả Google lẫn hãng điện thoại.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Vòng đời sản phẩm và giới hạn cập nhật</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">End-of-life (EOL)</td><td>Hãng ngừng hỗ trợ: <strong>không còn bản vá bảo mật</strong>. Máy vẫn chạy được nhưng ngày càng dễ bị tấn công → lên kế hoạch nâng cấp trước ngày EOL. Ví dụ: Windows 10 hết hỗ trợ ngày 14/10/2025.</td></tr>
+      <tr><td class="port">Update limitations</td><td>Thiết bị cũ không lên được bản mới: iPhone đời cũ bị dừng ở một bản iOS; điện thoại Android chỉ nhận bản cập nhật hãng chịu phát hành; PC thiếu TPM 2.0 không lên được Windows 11.</td></tr>
+      <tr><td class="port">Compatibility</td><td>Giữa các hệ điều hành: ứng dụng Windows không chạy trên macOS hay Linux, định dạng file và file system khác nhau. Cách chung: dùng ứng dụng đa nền tảng, ứng dụng web, hoặc file system cả hai bên cùng đọc được (exFAT).</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">2</span>File system (1.1)</h2>
+  <p>File system là cách hệ điều hành sắp xếp file trên ổ đĩa. Câu hỏi thi thường cho một nhu cầu (dung lượng file, hệ điều hành nào phải đọc được) rồi hỏi nên format kiểu gì.</p>
+  <table>
+    <tbody>
+      <tr><td class="port">NTFS</td><td>New Technology File System. <strong>Mặc định của Windows</strong>. Có phân quyền file và thư mục, mã hoá, nén, journaling (ghi nhật ký để phục hồi khi mất điện). macOS đọc được nhưng mặc định không ghi được.</td></tr>
+      <tr><td class="port">ReFS</td><td>Resilient File System. Dành cho lưu trữ lớn, <strong>tự kiểm tra và sửa lỗi dữ liệu</strong>. Chủ yếu dùng trên Windows Server và Windows Pro for Workstations, không dùng làm ổ khởi động thông thường.</td></tr>
+      <tr><td class="port">FAT32</td><td>Đời cũ, <strong>tương thích gần như mọi thiết bị</strong>, nhưng một file tối đa <strong>4 GB</strong>. Không có phân quyền.</td></tr>
+      <tr><td class="port">exFAT</td><td>Extensible FAT. Cho USB và thẻ nhớ dung lượng lớn: <strong>không giới hạn 4 GB</strong>, đọc ghi được trên cả Windows lẫn macOS. Không có phân quyền.</td></tr>
+      <tr><td class="port">ext4</td><td>Fourth extended filesystem. <strong>Mặc định của nhiều bản Linux</strong>, có journaling. Windows không đọc được nếu không cài thêm phần mềm.</td></tr>
+      <tr><td class="port">XFS</td><td>File system Linux hiệu năng cao, hợp với file và ổ rất lớn. Mặc định trên Red Hat Enterprise Linux.</td></tr>
+      <tr><td class="port">APFS</td><td>Apple File System. Dùng trên macOS và iOS hiện nay, tối ưu cho SSD, có mã hoá và snapshot.</td></tr>
+    </tbody>
+  </table>
+  <h3>Ai đọc được gì (không cài thêm phần mềm)</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">Windows</td><td>NTFS, FAT32, exFAT (ReFS trên Server và Pro for Workstations). Không đọc ext4, XFS, APFS.</td></tr>
+      <tr><td class="port">macOS</td><td>APFS, FAT32, exFAT. NTFS: chỉ đọc.</td></tr>
+      <tr><td class="port">Linux</td><td>ext4, XFS, FAT32, exFAT, và đọc ghi được NTFS.</td></tr>
+      <tr><td class="port">Mẹo thi</td><td>"Dùng chung cho Windows và Mac" → <strong>exFAT</strong> (file lớn) hoặc FAT32 (file nhỏ, thiết bị cũ). "Phân quyền, mã hoá trên Windows" → <strong>NTFS</strong>.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">3</span>Cài đặt và nâng cấp (1.2)</h2>
+  <div class="scene wide" data-scene="install"></div>
+  <h3>Khởi động trình cài từ đâu (boot methods)</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">USB · flash drive</td><td>Cách phổ biến nhất: tạo USB cài đặt (ví dụ bằng Media Creation Tool của Microsoft), chọn USB trong boot menu.</td></tr>
+      <tr><td class="port">Network</td><td>Card mạng tải chương trình khởi động từ server, thường gọi là <strong>PXE boot</strong>. Hợp để cài cho nhiều máy cùng lúc.</td></tr>
+      <tr><td class="port">Internet-based</td><td>Tải trình cài qua Internet ngay lúc khởi động, ví dụ macOS Recovery qua Internet.</td></tr>
+      <tr><td class="port">External drive</td><td>Ổ ngoài hoặc ổ hot-swap chứa trình cài hoặc image.</td></tr>
+      <tr><td class="port">Internal partition</td><td>Trình cài nằm sẵn trên một phân vùng của ổ trong máy, ví dụ recovery partition.</td></tr>
+      <tr><td class="port">Multiboot</td><td>Nhiều hệ điều hành trên một máy, mỗi cái một phân vùng. Khi bật máy có menu chọn (ví dụ Windows hoặc Linux).</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Các kiểu cài đặt</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">Clean install</td><td>Xoá sạch, cài mới hoàn toàn. Sạch nhất, nhưng phải sao lưu dữ liệu và cài lại ứng dụng.</td></tr>
+      <tr><td class="port">Upgrade</td><td>Cài đè lên bản cũ (<strong>in-place upgrade</strong>), giữ file, cài đặt, ứng dụng. Nhanh cho người dùng, nhưng vẫn phải sao lưu trước.</td></tr>
+      <tr><td class="port">Image deployment</td><td>Chuẩn bị một máy mẫu, chụp thành <strong>image</strong>, rồi chép image đó sang nhiều máy giống nhau.</td></tr>
+      <tr><td class="port">Remote network installation</td><td>Cài từ file trên server qua mạng, không cần USB cho từng máy.</td></tr>
+      <tr><td class="port">Zero-touch deployment</td><td>Máy gửi thẳng tới người dùng, nối Internet là <strong>tự cấu hình</strong> theo chính sách công ty. IT không phải chạm tay vào máy.</td></tr>
+      <tr><td class="port">Recovery partition</td><td>Phân vùng ẩn của hãng để đưa máy về trạng thái xuất xưởng. Mất dữ liệu người dùng.</td></tr>
+      <tr><td class="port">Repair installation</td><td>Cài lại file hệ điều hành bị hỏng <strong>mà vẫn giữ file và ứng dụng</strong>.</td></tr>
+      <tr><td class="port">Third-party drivers</td><td>Trình cài không thấy ổ đĩa (thường do RAID controller hoặc ổ lưu trữ đặc biệt) → bấm <strong>Load driver</strong> và nạp driver của hãng.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Phân vùng: MBR hay GPT</h3>
+  <div class="fig-row">
+    <div class="fig" data-fig="mbrgpt" data-caption="MBR cho BIOS cũ và ổ nhỏ; GPT cho UEFI và ổ lớn"></div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td class="port">MBR</td><td>Master Boot Record. Đời cũ, đi với BIOS. Tối đa <strong>4 phân vùng chính</strong> (hoặc 3 phân vùng chính + 1 phân vùng mở rộng chứa nhiều phân vùng logic), ổ tối đa <strong>2 TB</strong>.</td></tr>
+      <tr><td class="port">GPT</td><td>GUID Partition Table. Đi với <strong>UEFI</strong>. Tới 128 phân vùng trong Windows, ổ lớn hơn 2 TB, có bản sao bảng phân vùng ở cuối ổ để dự phòng.</td></tr>
+      <tr><td class="port">Drive format</td><td>Quick format: chỉ tạo lại file system, rất nhanh. Full format: kiểm tra thêm bad sector, lâu hơn nhiều.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Trước khi nâng cấp</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">Backup</td><td><strong>Sao lưu file và cài đặt người dùng TRƯỚC</strong>, kể cả khi in-place upgrade giữ dữ liệu.</td></tr>
+      <tr><td class="port">Application · driver support</td><td>Ứng dụng và driver có chạy trên bản mới không (backward compatibility). Ứng dụng quan trọng mà không tương thích thì chưa nâng cấp.</td></tr>
+      <tr><td class="port">Hardware compatibility</td><td>Máy có đạt yêu cầu phần cứng không. Windows 11 có ứng dụng PC Health Check để kiểm tra.</td></tr>
+      <tr><td class="port">Feature updates</td><td>Windows 11 có một bản cập nhật tính năng mỗi năm. Mỗi bản được hỗ trợ có thời hạn: Home và Pro 24 tháng, Enterprise 36 tháng. Hết hạn thì phải lên bản mới hơn.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">4</span>Các bản Windows (1.3)</h2>
+  <p>Windows 10: Home, Pro, Pro for Workstations, Enterprise. Windows 11: Home, Pro, Enterprise. Đề thường hỏi: "người dùng cần tính năng X, bản Home có không?" Câu trả lời gần như luôn là không, phải lên Pro.</p>
+  <div class="fig-row">
+    <div class="fig" data-fig="wineditions" data-caption="Mỗi bậc có thêm tính năng; Home thiếu nhiều nhất"></div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td class="port">Domain vs workgroup</td><td><strong>Home chỉ dùng workgroup</strong>, không join được domain Active Directory. Pro, Pro for Workstations, Enterprise join được domain.</td></tr>
+      <tr><td class="port">Remote Desktop</td><td>Home chỉ <strong>kết nối ra</strong> máy khác (client). Pro trở lên mới <strong>nhận kết nối</strong> Remote Desktop (host).</td></tr>
+      <tr><td class="port">RAM tối đa (64-bit)</td><td>Home 128 GB · Pro 2 TB · Pro for Workstations 6 TB · Enterprise 6 TB. Windows 32-bit dùng tối đa 4 GB. Windows 11 chỉ có bản 64-bit.</td></tr>
+      <tr><td class="port">BitLocker</td><td>Mã hoá toàn bộ ổ đĩa: Pro và Enterprise có, Home không có (một số máy Home có "device encryption" đơn giản hơn).</td></tr>
+      <tr><td class="port">gpedit.msc</td><td>Local Group Policy Editor: chỉnh chính sách cục bộ. Home không có.</td></tr>
+      <tr><td class="port">Desktop style</td><td>Windows 11: thanh taskbar và nút Start nằm giữa theo mặc định. Windows 10: Start ở góc trái.</td></tr>
+      <tr><td class="port">N versions</td><td>Bản bán ở châu Âu, <strong>không kèm ứng dụng đa phương tiện</strong> như Windows Media Player. Cần thì cài thêm Media Feature Pack.</td></tr>
+      <tr><td class="port">Pro for Workstations</td><td>Cho máy trạm cao cấp: RAM tới 6 TB, tạo được ổ ReFS, nhiều CPU.</td></tr>
+      <tr><td class="port">Enterprise</td><td>Bán theo cấp phép số lượng lớn cho doanh nghiệp, có thêm công cụ quản lý và bảo mật.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Nâng cấp và yêu cầu phần cứng</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">Upgrade paths</td><td><strong>In-place upgrade</strong>: chạy trình cài từ trong Windows, giữ file và ứng dụng. <strong>Clean install</strong>: cài mới. Lên bản cao hơn (Home → Pro) thường chỉ cần nhập product key trong Settings → Activation.</td></tr>
+      <tr><td class="port">Windows 10</td><td>CPU 1 GHz · RAM 1 GB (32-bit) hoặc 2 GB (64-bit) · ổ 32 GB.</td></tr>
+      <tr><td class="port">Windows 11</td><td>CPU 64-bit 1 GHz, 2 nhân trở lên · RAM <strong>4 GB</strong> · ổ <strong>64 GB</strong> · <strong>UEFI có Secure Boot</strong> · <strong>TPM 2.0</strong>. Máy không lên được Windows 11 thường do TPM hoặc UEFI đang tắt trong firmware, hoặc CPU quá cũ.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: CompTIA 220-1202 V15 Exam Objectives 1.1–1.3; tài liệu của Microsoft về các bản Windows và vòng đời hỗ trợ; <a href="https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/220-1202-training-course/">Professor Messer 220-1202</a>.</p>
+
+  <h2><span class="num">5</span>Luyện nhớ: gõ ra, đừng nhìn</h2>
+  <p>Ba bộ thẻ: OS · file systems, Install · boot · partition, Windows editions.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="drill"></div>
+
+  <h2><span class="num">6</span>Tình huống kiểu đề thi</h2>
+  <p>Đọc kỹ chữ in hoa: FIRST, MOST likely, BEST. Câu 15 dùng lại TPM và UEFI của Core 1 · 3.5.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget quiz">
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">1. A designer needs a USB flash drive that can be read and written on both a Windows PC and a Mac, and must hold 10 GB video files. Which file system should the technician use?</span>
+        <span class="vi-t">Người làm thiết kế cần USB đọc ghi được trên cả PC Windows lẫn máy Mac, và phải chứa được file video 10 GB. Kỹ thuật viên nên dùng file system nào?</span></p>
+      <ol class="opts"><li>FAT32</li><li>NTFS</li><li>exFAT</li><li>ext4</li><li>ReFS</li></ol>
+      <p class="why">exFAT không giới hạn 4 GB và đọc ghi được trên cả hai. FAT32 tối đa 4 GB mỗi file; macOS chỉ đọc NTFS; Windows không đọc ext4.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">2. A user tries to copy a 6 GB disk image to an older USB drive and gets an error that the file is too large, even though the drive has 20 GB free. Which of the following is the MOST likely cause?</span>
+        <span class="vi-t">Người dùng chép file image 6 GB vào một USB cũ thì báo lỗi file quá lớn, dù USB còn trống 20 GB. Nguyên nhân MOST likely?</span></p>
+      <ol class="opts"><li>The drive is formatted with FAT32</li><li>The drive is formatted with NTFS</li><li>The drive uses GPT partitioning</li><li>The drive has bad sectors</li><li>The USB drive is write-protected</li></ol>
+      <p class="why">FAT32 không chứa được file lớn hơn 4 GB. Format lại sang exFAT hoặc NTFS.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">3. A drive that was used in a Linux server is connected to a Windows 11 PC. Windows offers to format it and cannot show any files. Which file system is MOST likely on the drive?</span>
+        <span class="vi-t">Một ổ từng dùng trong server Linux được cắm vào PC Windows 11. Windows đòi format và không hiện được file nào. Ổ đó MOST likely dùng file system nào?</span></p>
+      <ol class="opts"><li>NTFS</li><li>exFAT</li><li>FAT32</li><li>ext4</li><li>APFS</li></ol>
+      <p class="why">Windows không đọc được ext4 (cũng như XFS, APFS) nếu không có phần mềm thêm. Ba lựa chọn kia Windows đều đọc được.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">4. A company still runs several PCs on an operating system version that no longer receives security updates. Which of the following BEST describes this OS version, and what should be done?</span>
+        <span class="vi-t">Công ty vẫn chạy vài PC trên một phiên bản hệ điều hành không còn nhận bản vá bảo mật. Mô tả nào ĐÚNG NHẤT về phiên bản đó, và nên làm gì?</span></p>
+      <ol class="opts"><li>It is in a feature update window; wait for the next update</li><li>It has reached end-of-life; plan an upgrade to a supported version</li><li>It is a repair installation; reinstall the same version</li><li>It is an N version; install the Media Feature Pack</li><li>It is a long-term servicing version; no action is needed</li></ol>
+      <p class="why">Hết bản vá bảo mật = EOL. Máy vẫn chạy nhưng không an toàn, nên lên bản còn hỗ trợ.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">5. A technician must set up 150 identical desktops with the same OS, applications, and settings as quickly as possible. Which installation method is BEST?</span>
+        <span class="vi-t">Kỹ thuật viên phải cài 150 máy bàn giống nhau với cùng hệ điều hành, ứng dụng và cài đặt, nhanh nhất có thể. Cách cài nào TỐT NHẤT?</span></p>
+      <ol class="opts"><li>Image deployment</li><li>Clean install from USB on each PC</li><li>Repair installation</li><li>Recovery partition</li><li>In-place upgrade</li></ol>
+      <p class="why">Cấu hình một máy mẫu, chụp image rồi chép ra cả 150 máy. Cài từng máy bằng USB lâu hơn nhiều.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">6. A company hires remote employees in several cities. New laptops are shipped directly from the vendor and must configure themselves with company settings when first connected to the internet. Which deployment method is this?</span>
+        <span class="vi-t">Công ty tuyển nhân viên làm từ xa ở nhiều thành phố. Laptop mới được gửi thẳng từ nhà cung cấp và phải tự cấu hình theo cài đặt công ty khi nối Internet lần đầu. Đây là cách triển khai nào?</span></p>
+      <ol class="opts"><li>Image deployment</li><li>Multiboot</li><li>Zero-touch deployment</li><li>Remote network installation</li><li>Repair installation</li></ol>
+      <p class="why">Zero-touch: IT không chạm tay vào máy, máy tự nhận cấu hình qua Internet.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">7. After a failed update, Windows shows frequent system file errors. The user has many installed applications and wants to keep all files and apps. Which of the following should the technician perform?</span>
+        <span class="vi-t">Sau một lần cập nhật lỗi, Windows liên tục báo lỗi file hệ thống. Người dùng cài nhiều ứng dụng và muốn giữ hết file lẫn ứng dụng. Kỹ thuật viên nên làm gì?</span></p>
+      <ol class="opts"><li>A clean install</li><li>A restore from the recovery partition</li><li>A drive format</li><li>A repair installation</li><li>A multiboot setup with Linux</li></ol>
+      <p class="why">Repair installation cài lại file hệ điều hành mà vẫn giữ dữ liệu. Clean install và recovery partition đều xoá dữ liệu.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">8. A new 4 TB data drive is initialized, but Windows shows only about 2 TB of usable space. Which of the following is the MOST likely cause?</span>
+        <span class="vi-t">Ổ dữ liệu 4 TB mới được khởi tạo, nhưng Windows chỉ cho dùng khoảng 2 TB. Nguyên nhân MOST likely?</span></p>
+      <ol class="opts"><li>The drive was formatted with NTFS</li><li>The drive was initialized with MBR</li><li>The drive was initialized with GPT</li><li>The drive needs a third-party driver</li><li>The drive is an SSD</li></ol>
+      <p class="why">MBR chỉ quản lý tới 2 TB. Khởi tạo lại bằng GPT để dùng hết 4 TB.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">9. During a Windows installation on a server, the setup program does not list any drives. The drives are connected to a hardware RAID controller. Which of the following should the technician do?</span>
+        <span class="vi-t">Khi cài Windows lên server, trình cài không liệt kê ổ đĩa nào. Các ổ nối qua RAID controller phần cứng. Kỹ thuật viên nên làm gì?</span></p>
+      <ol class="opts"><li>Load the controller's third-party driver during setup</li><li>Convert the drives from GPT to MBR</li><li>Boot from the recovery partition</li><li>Perform a full format of each drive</li><li>Change the server's computer name</li></ol>
+      <p class="why">Trình cài chưa có driver cho RAID controller nên không thấy ổ. Bấm Load driver, nạp driver của hãng.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">10. A user's PC will receive an in-place upgrade to a newer version of Windows this afternoon. Which of the following should the technician do FIRST?</span>
+        <span class="vi-t">Chiều nay PC của người dùng sẽ được in-place upgrade lên bản Windows mới hơn. Kỹ thuật viên nên làm gì TRƯỚC TIÊN?</span></p>
+      <ol class="opts"><li>Delete the recovery partition</li><li>Convert the drive to GPT</li><li>Back up the user's files and preferences</li><li>Install the Media Feature Pack</li><li>Disable Secure Boot</li></ol>
+      <p class="why">In-place upgrade giữ dữ liệu, nhưng nâng cấp có thể lỗi. Luôn sao lưu trước.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">11. An accounting team depends on an old line-of-business application. Before upgrading the team's PCs to a new OS version, which of the following should the technician verify?</span>
+        <span class="vi-t">Phòng kế toán phụ thuộc vào một ứng dụng nghiệp vụ cũ. Trước khi nâng cấp PC của phòng lên hệ điều hành mới, kỹ thuật viên cần kiểm tra gì?</span></p>
+      <ol class="opts"><li>That the PCs use the FAT32 file system</li><li>That the application is supported on the new OS version</li><li>That the PCs have a recovery partition</li><li>That the PCs can multiboot</li><li>That the PCs all use the same desktop wallpaper</li></ol>
+      <p class="why">Upgrade considerations: ứng dụng và driver phải tương thích ngược. Không tương thích thì chưa nâng cấp.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">12. A small business is adding an Active Directory domain. One new laptop runs Windows 11 Home and cannot be joined to the domain. Which of the following should the technician do?</span>
+        <span class="vi-t">Một doanh nghiệp nhỏ đang dùng domain Active Directory. Một laptop mới chạy Windows 11 Home không join được domain. Kỹ thuật viên nên làm gì?</span></p>
+      <ol class="opts"><li>Enable BitLocker on the laptop</li><li>Install the N version of Windows 11 Home</li><li>Convert the drive from MBR to GPT</li><li>Upgrade the laptop to Windows 11 Pro</li><li>Rename the laptop to match the domain name</li></ol>
+      <p class="why">Home chỉ dùng workgroup. Pro trở lên mới join domain; lên Pro thường chỉ cần product key.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">13. A manager's laptop runs Windows 11 Home. Company policy now requires full-disk encryption with BitLocker and local policy settings through gpedit.msc. Which of the following is the MOST cost-effective solution?</span>
+        <span class="vi-t">Laptop của quản lý chạy Windows 11 Home. Chính sách công ty giờ yêu cầu mã hoá toàn ổ bằng BitLocker và chỉnh chính sách cục bộ qua gpedit.msc. Giải pháp tiết kiệm NHẤT?</span></p>
+      <ol class="opts"><li>Upgrade to Windows 11 Pro</li><li>Replace the laptop with a new model</li><li>Perform a repair installation of Windows 11 Home</li><li>Install the Media Feature Pack</li><li>Turn on fast startup</li></ol>
+      <p class="why">Home không có BitLocker và gpedit.msc. Pro có cả hai, nâng cấp bằng product key.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">14. A video studio is buying a workstation with 4 TB of RAM. Which Windows 10 edition, from the choices below, supports this amount of memory?</span>
+        <span class="vi-t">Một xưởng dựng phim mua máy trạm có 4 TB RAM. Trong các lựa chọn dưới đây, bản Windows 10 nào hỗ trợ lượng RAM này?</span></p>
+      <ol class="opts"><li>Windows 10 Home</li><li>Windows 10 Pro</li><li>Windows 10 Pro for Workstations</li><li>Windows 10 Home N</li><li>Windows 10 S mode</li></ol>
+      <p class="why">Home 128 GB, Pro 2 TB, Pro for Workstations 6 TB. Bản N chỉ khác ở ứng dụng đa phương tiện.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">15. A PC with an 8-core 64-bit CPU, 16 GB of RAM, and a 512 GB SSD fails the Windows 11 compatibility check. The firmware is set to legacy BIOS mode. Which of the following should the technician check?</span>
+        <span class="vi-t">PC có CPU 64-bit 8 nhân, RAM 16 GB, SSD 512 GB nhưng không qua bài kiểm tra tương thích Windows 11. Firmware đang để chế độ BIOS cũ. Kỹ thuật viên nên kiểm tra gì?</span></p>
+      <ol class="opts"><li>Whether the drive is formatted with exFAT</li><li>Whether UEFI with Secure Boot and TPM 2.0 are enabled in the firmware</li><li>Whether the PC has a recovery partition</li><li>Whether the PC can join a domain</li><li>Whether the PC has a webcam</li></ol>
+      <p class="why">CPU, RAM, ổ đều đủ. Windows 11 cần UEFI có Secure Boot và TPM 2.0. Hai thứ này thường chỉ đang tắt trong firmware.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">16. A home user wants to connect from work to a home PC running Windows 11 Home using Remote Desktop. The connection is refused. Which of the following is the MOST likely reason?</span>
+        <span class="vi-t">Người dùng muốn từ chỗ làm kết nối Remote Desktop về PC ở nhà chạy Windows 11 Home. Kết nối bị từ chối. Lý do MOST likely?</span></p>
+      <ol class="opts"><li>Windows 11 Home does not support NTFS</li><li>The home PC uses GPT partitioning</li><li>The home PC has too little RAM</li><li>Windows 11 Home cannot act as a Remote Desktop host</li><li>Remote Desktop requires a wired network card</li></ol>
+      <p class="why">Home chỉ là client: kết nối ra được, nhưng không nhận kết nối vào. Cần Pro trở lên.</p>
+    </div>
+  </div>
+
+  <div class="callout ok">
+    <p><strong>Bạn đã thắng khi:</strong> làm hết ba bộ thẻ, quiz đúng ≥ 14/16.
+    Bài sau (theo <a href="../reference/lo-trinh-30-ngay.html">lộ trình</a>): Task Manager, MMC, công cụ Windows, dòng lệnh (1.4 – 1.6).</p>
+  </div>
+
+  <div class="results-export"></div>
+
+  <h2><span class="num">7</span>Nguồn chính nên xem</h2>
+  <p>
+    Professor Messer, các video 1.1 – 1.3 trong <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/220-1202-training-course/">220-1202 Training Course</a></strong>
+    (hệ điều hành, file system, cài đặt và nâng cấp, các bản Windows).
+    Xem video trước, rồi làm phần thẻ và quiz.
+  </p>
+
+  <div class="ask">
+    💬 <strong>Có chỗ nào chưa rõ?</strong> Hỏi lại thầy (Claude) ngay trong cuộc trò chuyện. Ví dụ: "khi nào chọn exFAT, khi nào NTFS?",
+    "repair installation khác in-place upgrade thế nào?".
+  </div>
+
+  <nav class="nav-foot">
+    <a href="0011-xu-ly-su-co-ngoai-vi-mang.html">← Bài 11 · Xử lý sự cố ngoại vi, mạng</a>
+    <a href="../reference/he-dieu-hanh-cai-dat.html">Bảng tra Bài 12 →</a>
+    <a href="0013-cong-cu-windows-dong-lenh.html">Bài 13 · Công cụ Windows, dòng lệnh →</a>
+  </nav>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+
+<script src="../assets/results.js?v=8"></script>
+<script src="../assets/quiz.js?v=7"></script>
+<script src="../assets/data-weak.js?v=34"></script>
+<script src="../assets/data-os-install.js?v=1"></script>
+<script src="../assets/drill.js?v=11"></script>
+<script src="../assets/figures.js?v=35"></script>
+<script>
+  const RAID_CARDS = WEAK_CARDS.filter((c) => /RAID/.test(c.q));
+  Drill.mount(document.getElementById("warmup"), { modes: { "Review · Core 1": Drill.mix([
+    [{ raid: RAID_CARDS }, 4], [{ weak: WEAK_CARDS.filter((c) => !RAID_CARDS.includes(c)) }, 8]
+  ]) } });
+  Drill.mount(document.getElementById("drill"), { modes: OS_INSTALL_DECKS });
+</script>
+<script src="../assets/data-notebook.js?v=9"></script>
+<script src="../assets/notebook.js?v=2"></script>
+<script src="../assets/data-scenes-2.js?v=1"></script>
+<script src="../assets/scene.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

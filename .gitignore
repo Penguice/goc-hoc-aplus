@@ -1,0 +1,13 @@
+# This repo is public. Everything is ignored except the parts listed here,
+# so notes, learning records and the CompTIA PDFs never get published.
+/*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+!/assets/
+!/lessons/
+!/reference/
+!/tests/
+!/tools/
+__pycache__/

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kết quả học tập — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<style>
+  .lesson-row { padding: .9rem 0; border-bottom: 1px solid var(--rule); font-family: var(--sans); }
+  .lesson-row h3 { margin: 0 0 .2rem; }
+  .lesson-row .m { font-size: .85rem; color: var(--ink-soft); }
+  .lesson-row .score-big { font-family: var(--mono); font-weight: 700; }
+  .lesson-row .good { color: var(--ok); } .lesson-row .weak { color: var(--bad); }
+  .empty { font-family: var(--sans); color: var(--ink-soft); }
+  .danger { font: inherit; font-size: .8rem; background: none; border: none; color: var(--ink-soft); text-decoration: underline; cursor: pointer; padding: 0; margin-top: 2rem; }
+</style>
+</head>
+<body data-no-panel>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+  <p class="kicker">Tra cứu · Tiến độ</p>
+  <h1>Kết quả học tập</h1>
+  <p class="lede">Mọi lần làm quiz, luyện nhớ và bài kiểm tra. Chỉ bạn thấy: kết quả nằm trên thiết bị này, không ai mở trang web mà xem được.</p>
+
+  <div class="widget">
+    <div class="rx-actions" style="display:flex;gap:.5rem;flex-wrap:wrap">
+      <button type="button" class="btn" id="copy-latest">📋 Sao chép lần làm mới nhất của mọi bài</button>
+      <button type="button" class="btn ghost" id="dl-all">⬇ Tải toàn bộ lịch sử (.txt)</button>
+    </div>
+    <p style="font-family:var(--sans);font-size:.8rem;color:var(--ink-soft);margin:.7rem 0 0">
+      Học trên laptop thì kết quả còn được chép vào thư mục <code>private</code> trên máy, không bao giờ đưa lên mạng.</p>
+  </div>
+
+  <div id="list"></div>
+  <button type="button" class="danger" id="clear">Xoá toàn bộ kết quả của tôi</button>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+<script src="../assets/results.js?v=8"></script>
+<script>
+  const read = () => { try { return JSON.parse(localStorage.getItem(Results.KEY) || "{}"); } catch { return {}; } };
+  const pct = (a) => { const s = Results.summarize(a); return s.done ? Math.round(100 * s.right / s.done) : null; };
+
+  function render() {
+    const all = read();
+    const ids = Object.keys(all).sort();  // lessons (0001-…) first, then chapter tests (c1-…)
+    const list = document.getElementById("list");
+    if (!ids.length) { list.innerHTML = '<p class="empty">Chưa có kết quả nào. Hãy làm quiz ở một bài học rồi quay lại đây.</p>'; return; }
+    list.innerHTML = ids.map((id) => {
+      const rec = all[id], atts = rec.attempts, last = atts[atts.length - 1], s = Results.summarize(last), p = pct(last);
+      const misses = Object.values(last.drills || {}).reduce((n, d) => n + d.misses.length, 0);
+      const best = Math.max(...atts.map((a) => pct(a) ?? -1));
+      return `<div class="lesson-row">
+        <h3><a href="../${rec.href || "lessons/" + id + ".html"}">${rec.name}</a></h3>
+        <div class="m">Lần gần nhất: ${new Date(last.updatedAt).toLocaleString(document.documentElement.lang === "en" ? "en-US" : "vi-VN")} · ${atts.length} lần làm</div>
+        <div>Quiz: <span class="score-big ${p == null ? "" : p >= 85 ? "good" : "weak"}">${s.done ? `${s.right}/${s.done} (${p}%)` : "—"}</span>
+          ${best >= 0 && atts.length > 1 ? ` · tốt nhất ${best}%` : ""} · thẻ luyện nhớ sai: ${misses}</div>
+      </div>`;
+    }).join("");
+  }
+
+  document.getElementById("copy-latest").addEventListener("click", (e) => {
+    const all = read();
+    const t = Object.keys(all).sort().map((id) => { const atts = all[id].attempts; return Results.format(all[id].name, atts[atts.length - 1], atts.length); }).join("\n\n");
+    Results.copy(t || "(Chưa có kết quả nào.)", e.currentTarget);
+  });
+  document.getElementById("dl-all").addEventListener("click", () => {
+    const all = read();
+    const t = Object.keys(all).sort().flatMap((id) => all[id].attempts.map((a, i) => Results.format(all[id].name, a, i + 1))).join("\n\n");
+    Results.download(t || "(Chưa có kết quả nào.)", `aplus-ket-qua-${new Date().toISOString().slice(0, 10)}.txt`);
+  });
+  document.getElementById("clear").addEventListener("click", () => {
+    if (confirm("Xoá toàn bộ kết quả và thẻ ôn của bạn? Không thể hoàn tác.")) { Store.clear(); render(); }
+  });
+  render(); document.addEventListener("aplus:news", render); if (document.documentElement.lang === "en") document.addEventListener("DOMContentLoaded", render);  // again once the English lesson names are loaded
+</script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

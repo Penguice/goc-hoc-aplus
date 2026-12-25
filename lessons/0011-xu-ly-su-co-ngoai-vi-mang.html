@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 11 · Xử lý sự cố màn hình, máy chiếu, di động, mạng, máy in — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/scene.css?v=3">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<script src="../assets/lang.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+
+  <p class="kicker">Bài 11 · Core 1 (220-1201) · Objectives 5.3 – 5.6 · ~60 phút</p>
+  <h1>Máy chiếu không có hình, điện thoại phồng pin, Wi-Fi chập chờn, bản in bị nhoè</h1>
+  <p class="lede">Đây là bài cuối của nội dung Core 1. Cách học giống Bài 10: đề cương chỉ liệt kê <em>triệu chứng</em>, còn đề thi cho một tình huống rồi hỏi nguyên nhân hoặc bước làm TRƯỚC / TIẾP THEO.
+    Bốn nhóm hôm nay là những ticket helpdesk gặp nhiều nhất: phòng họp, điện thoại công ty, mạng, máy in.</p>
+  <div class="meta">
+    <span>Kỹ năng: nhận ra lỗi hiển thị và máy chiếu; xử lý pin phồng, cảm ứng, nước vào máy; khoanh vùng lỗi mạng bằng ping; đọc lỗi bản in laser để đoán linh kiện</span>
+    <span><a href="../reference/xu-ly-su-co-ngoai-vi-mang.html">Bảng tra Bài 11</a></span>
+    <span><a href="../reference/lo-trinh-30-ngay.html">Lộ trình</a></span>
+  </div>
+
+  <h2><span class="num">0</span>Khởi động: thẻ đang yếu (5 phút)</h2>
+  <p>12 thẻ trộn, ưu tiên những thẻ bạn đang yếu. Gõ từ trí nhớ, đừng mở lại bài cũ.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="warmup"></div>
+
+  <h2><span class="num">1</span>Màn hình và máy chiếu (5.3)</h2>
+  <p>Gặp lỗi hiển thị, kiểm tra theo thứ tự: <strong>nguồn vào (input)</strong> → <strong>cáp</strong> → <strong>cài đặt</strong> (độ phân giải, màu, âm thanh) → <strong>driver</strong> → cuối cùng mới là phần cứng (bóng đèn, tấm nền).</p>
+  <table>
+    <tbody>
+      <tr><td class="port">Incorrect data source</td><td>Màn hình hoặc máy chiếu báo "No signal": chọn đúng <strong>input</strong> (HDMI 1, HDMI 2, DisplayPort) đang cắm cáp. Laptop: nhấn <strong>Win + P</strong> để chọn Duplicate/Extend.</td></tr>
+      <tr><td class="port">Physical cabling issues</td><td>Cáp lỏng, gãy chân (VGA, DVI), đứt ngầm. Cắm lại hai đầu, thử cáp khác. Cáp quá dài (HDMI trên ~15 m) cũng gây mất hình chập chờn.</td></tr>
+      <tr><td class="port">Burned-out bulb</td><td>Bóng đèn máy chiếu có tuổi thọ tính bằng giờ, <strong>mờ dần</strong> rồi cháy. Tắt máy, <strong>để nguội</strong>, thay bóng, không chạm tay vào bóng. Reset bộ đếm giờ bóng đèn.</td></tr>
+      <tr><td class="port">Dim image</td><td>Hình tối: bóng sắp hết tuổi thọ (máy chiếu) · đèn nền hỏng (laptop) · độ sáng, chế độ tiết kiệm điện. Nhìn kỹ dưới đèn pin: thấy hình mờ = đèn nền hỏng.</td></tr>
+      <tr><td class="port">Intermittent projector shutdown</td><td>Tự tắt sau một lúc: <strong>quá nhiệt</strong>. Vệ sinh lọc gió, khe thoát khí, kiểm tra quạt, không đặt sát tường.</td></tr>
+      <tr><td class="port">Fuzzy image</td><td>LCD chỉ nét ở <strong>độ phân giải gốc (native resolution)</strong>. Đặt lại độ phân giải; máy chiếu thì chỉnh tiêu cự (focus), lau ống kính.</td></tr>
+      <tr><td class="port">Dead pixels</td><td>Một điểm ảnh luôn đen hoặc luôn sáng một màu. Thường không sửa được: xem chính sách bảo hành của hãng về số điểm chết cho phép.</td></tr>
+      <tr><td class="port">Display burn-in</td><td>Hình tĩnh (logo, taskbar) để quá lâu → còn lại <strong>bóng mờ vĩnh viễn</strong> trên OLED, plasma. Phòng tránh: screensaver, tắt màn khi không dùng, ẩn taskbar.</td></tr>
+      <tr><td class="port">Flashing screen</td><td>Nhấp nháy: cáp lỏng, tần số quét (refresh rate) sai, driver card màn hình. Laptop nhấp nháy khi gập mở nắp → cáp màn hình qua bản lề.</td></tr>
+      <tr><td class="port">Incorrect color display</td><td>Sai màu, ám màu: chân cáp gãy (mất một màu), cài đặt màu của màn hình, hiệu chỉnh màu (color calibration) cho đồ hoạ.</td></tr>
+      <tr><td class="port">Audio issues</td><td>Hình lên TV/máy chiếu nhưng tiếng ở loa laptop → chọn đúng <strong>thiết bị phát (output device)</strong>. Kiểm tra mute, âm lượng ở cả máy tính và màn hình.</td></tr>
+    </tbody>
+  </table>
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/burn-in-airport.jpg"><img src="../assets/img/burn-in-airport.jpg" alt="Màn hình plasma ở sân bay bị burn-in — Bóng chữ cũ vẫn hiện mờ dưới bảng giờ bay mới." loading="lazy"></a><figcaption><strong>Burn-in trên màn hình sân bay</strong>Nhìn cột bên phải và tiêu đề: chữ cũ in hằn mờ dưới nội dung mới, do bảng giờ bay đứng yên nhiều năm.<span class="credit">Ảnh: Reswobslc · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Plasma_burn-in_at_DFW_airport.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/projector-lamp.jpg"><img src="../assets/img/projector-lamp.jpg" alt="Bóng đèn máy chiếu kèm khung — Bóng thuỷ tinh nằm trong chao phản xạ." loading="lazy"></a><figcaption><strong>Bóng đèn máy chiếu</strong>Thay cả khung. Bóng rất nóng khi vừa tắt; dầu từ tay để lại trên bóng làm bóng nhanh hỏng.<span class="credit">Ảnh: Mr.checker · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Video_projector_lamp.jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-display-issues-220-1201/">Troubleshooting Display Issues – 220-1201 (5.3)</a>.</p>
+
+  <h2><span class="num">2</span>Thiết bị di động (5.4)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Poor battery health</td><td>Pin chai theo số lần sạc. Xem <strong>Settings → Battery</strong> (sức khoẻ pin, app nào ngốn pin). Giảm độ sáng, tắt app chạy nền; pin chai thì thay pin.</td></tr>
+      <tr><td class="port">Swollen battery</td><td>Vỏ bị đội, màn hình bị đẩy lên, máy không nằm phẳng. <strong>Ngừng dùng, ngừng sạc ngay</strong>, không ấn, không chọc thủng (nguy cơ cháy). Thay pin, thải bỏ pin đúng nơi quy định.</td></tr>
+      <tr><td class="port">Broken screen</td><td>Kính vỡ: sao lưu dữ liệu nếu còn dùng được, thay cụm màn hình. Vỡ nặng có thể làm cảm ứng (digitizer) không nhận.</td></tr>
+      <tr><td class="port">Improper charging</td><td>Sạc chậm, chập chờn, không sạc: thử <strong>cáp và củ sạc khác</strong> (củ sạc công suất thấp sạc rất chậm), lấy bụi vải trong cổng, kiểm tra pin.</td></tr>
+      <tr><td class="port">Physically damaged ports</td><td>Cổng USB-C/Lightning lỏng, gãy chân: phải giữ cáp nghiêng mới sạc → thay cổng; tạm thời dùng sạc không dây nếu máy hỗ trợ.</td></tr>
+      <tr><td class="port">Poor/no connectivity</td><td>Kiểm tra <strong>airplane mode</strong>, Wi-Fi/Bluetooth/dữ liệu di động có bật, vùng phủ sóng. Quên mạng (forget network) rồi kết nối lại; khởi động lại máy.</td></tr>
+      <tr><td class="port">Liquid damage</td><td>Bên trong máy có <strong>LCI</strong>: trắng chuyển đỏ/hồng khi dính nước. Tắt máy ngay, không sạc, để khô; thường <strong>mất bảo hành</strong>.</td></tr>
+      <tr><td class="port">Overheating</td><td>Nóng khi sạc, chơi game, để dưới nắng. Để nguội, tháo ốp, đóng app nặng. Nóng bất thường kèm phồng → pin hỏng.</td></tr>
+      <tr><td class="port">Digitizer issues</td><td>Digitizer là lớp cảm ứng. Chạm không nhận hoặc nhận sai chỗ: lau màn, <strong>gỡ miếng dán màn hình</strong>, khởi động lại; vẫn lỗi thì thay digitizer.</td></tr>
+      <tr><td class="port">Cursor drift / touch calibration</td><td>Con trỏ (hoặc điểm chạm) tự trôi, lệch so với chỗ bấm → <strong>hiệu chỉnh cảm ứng (calibrate)</strong>, cập nhật OS/driver.</td></tr>
+      <tr><td class="port">Malware</td><td>Quảng cáo pop-up, hao pin, tốn dữ liệu, app lạ tự cài. Gỡ app vừa cài, quét bằng phần mềm bảo mật, cập nhật OS; nặng thì <strong>factory reset</strong> (sao lưu trước).</td></tr>
+    </tbody>
+  </table>
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/swollen-battery.jpg"><img src="../assets/img/swollen-battery.jpg" alt="Pin MacBook Pro bị phồng — Các cell pin lithium phồng như túi khí, đội lên khỏi khung." loading="lazy"></a><figcaption><strong>Pin laptop bị phồng</strong>Cell pin phồng như túi khí, đẩy bàn di chuột hoặc vỏ lên. Đây là dấu hiệu nguy hiểm: ngừng dùng ngay.<span class="credit">Ảnh: flickr user sparti24 · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Macbook_Pro_15inch_swollen_battery.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/lci-indicator.png"><img src="../assets/img/lci-indicator.png" alt="Miếng chỉ thị dính nước (LCI) trong điện thoại — Ô vuông nhỏ khoanh đỏ cạnh khe pin." loading="lazy"></a><figcaption><strong>Miếng chỉ thị dính nước (LCI)</strong>Ô nhỏ khoanh đỏ cạnh khe pin. Màu trắng = chưa dính nước; đổi đỏ/hồng = máy từng bị nước vào.<span class="credit">Ảnh: Yvolution · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Lci-in-samsung-galaxy-smartphone.png">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/cracked-screen.jpg"><img src="../assets/img/cracked-screen.jpg" alt="Điện thoại vỡ kính màn hình — Vết nứt toả ra từ góc trên." loading="lazy"></a><figcaption><strong>Vỡ kính màn hình</strong>Máy còn dùng được thì sao lưu ngay: vết nứt lan rộng có thể làm hỏng cảm ứng.<span class="credit">Ảnh: Sygmoral · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Smartphone_cracked_screen.jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-mobile-devices-220-1201/">Troubleshooting Mobile Devices – 220-1201 (5.4)</a>.</p>
+
+  <h2><span class="num">3</span>Mạng có dây và không dây (5.5)</h2>
+  <div class="scene wide" data-scene="pingcase"></div>
+  <p>Khoanh vùng bằng cách thử từ máy mình ra ngoài. Ôn <a href="0002-dns-dhcp-vlan-vpn.html">Bài 02</a> (DHCP, DNS) và <a href="0003-wifi-va-dich-vu-mang.html">Bài 03</a> (Wi-Fi).</p>
+  <div class="fig-row">
+    <div class="fig" data-fig="pingladder" data-caption="Ping được 8.8.8.8 nhưng không ping được google.com → lỗi DNS, không phải lỗi mạng"></div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td class="port">Intermittent wireless connectivity</td><td>Wi-Fi lúc có lúc mất: <strong>xa AP</strong>, vật cản (tường bê tông, kim loại, gương), kênh trùng với AP bên cạnh, nhiễu. Dùng Wi-Fi analyzer xem cường độ sóng và kênh; dời gần AP, thêm AP.</td></tr>
+      <tr><td class="port">External interference</td><td>Lò vi sóng, điện thoại bàn không dây, thiết bị Bluetooth dùng chung <strong>2,4 GHz</strong>. Đổi kênh, chuyển sang <strong>5 GHz/6 GHz</strong>. Có dây: cáp chạy cạnh motor, đèn huỳnh quang → dùng cáp STP, đi đường khác.</td></tr>
+      <tr><td class="port">Limited connectivity</td><td>Có kết nối nội bộ nhưng không ra Internet. Địa chỉ <strong>169.254.x.x (APIPA)</strong> = không xin được IP từ <strong>DHCP</strong>. Kiểm tra cáp, máy chủ DHCP, rồi <code>ipconfig /release</code> và <code>/renew</code>.</td></tr>
+      <tr><td class="port">Authentication failures</td><td>Sai mật khẩu Wi-Fi (vừa đổi trên router → quên mạng, nhập lại), tài khoản bị khoá, chứng chỉ hết hạn (mạng doanh nghiệp dùng RADIUS, 802.1X).</td></tr>
+      <tr><td class="port">Slow network speeds</td><td>Mạng chậm: tốc độ cổng sai (100 Mb/s thay vì 1 Gb/s → thay cáp cũ), Wi-Fi sóng yếu, nhiều người dùng chung, malware ngốn băng thông. Đo bằng speed test.</td></tr>
+      <tr><td class="port">High latency</td><td>Độ trễ = thời gian gói tin đi tới đích, đo bằng <code>ping</code> (ms). Cao khi dùng vệ tinh địa tĩnh, mạng nghẽn. <code>tracert</code> cho biết chặng nào bắt đầu chậm.</td></tr>
+      <tr><td class="port">Jitter</td><td>Độ trễ <strong>dao động</strong> (gói đến không đều). Ảnh hưởng nặng tới thoại và video thời gian thực.</td></tr>
+      <tr><td class="port">Poor VoIP quality</td><td>Tiếng vấp, mất tiếng, vọng: do jitter, latency, mất gói. Xử lý: <strong>QoS</strong> ưu tiên lưu lượng thoại, dùng mạng có dây, tăng băng thông.</td></tr>
+      <tr><td class="port">Port flapping</td><td>Cổng switch liên tục <strong>lên/xuống</strong>: cáp hỏng, đầu RJ45 bấm lỗi, sai tốc độ/duplex. Xem log switch, thay cáp.</td></tr>
+      <tr><td class="port">Intermittent internet connectivity</td><td>Cả văn phòng lúc có lúc mất Internet: modem/ONT, đường truyền nhà mạng, router quá tải. Ping gateway (ổn) và ping ra ngoài (rớt) → báo nhà mạng.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-networks-220-1201/">Troubleshooting Networks – 220-1201 (5.5)</a>.</p>
+
+  <h2><span class="num">4</span>Máy in (5.6)</h2>
+  <p>Ôn <a href="0008-nguon-may-in.html">Bài 08</a>: quy trình in laser có <strong>drum</strong> (tạo hình bằng tĩnh điện) và <strong>fuser</strong> (nung chảy, ép mực vào giấy). Phần lớn lỗi bản in laser quy về một trong hai bộ phận này.</p>
+  <div class="fig-row">
+    <div class="fig" data-fig="printdefects" data-caption="Nhìn bản in để đoán linh kiện"></div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td class="port">Lines down the printed pages</td><td>Vạch dọc cùng một chỗ trên mọi trang: laser → <strong>drum</strong> trầy hoặc bẩn (thay hộp mực/drum); inkjet → <strong>đầu phun tắc</strong>, chạy clean/align.</td></tr>
+      <tr><td class="port">Garbled print</td><td>In ra ký tự lung tung: <strong>sai driver</strong> (sai ngôn ngữ in: PCL hoặc PostScript), cáp lỗi. Cài đúng driver của hãng.</td></tr>
+      <tr><td class="port">Toner not fusing to paper</td><td>Mực bị nhoè, chà tay là trôi → <strong>fuser</strong> hỏng. Thay fuser (cẩn thận: rất nóng). Cũng kiểm tra loại giấy trong cài đặt.</td></tr>
+      <tr><td class="port">Paper jams</td><td>Kẹt giấy: giấy sai loại/ẩm/cong, trục cuốn mòn, vật lạ. Rút giấy theo chiều đường đi của giấy, kiểm tra mảnh giấy rách. <strong>Kẹt thường xuyên</strong> → thay trục (maintenance kit).</td></tr>
+      <tr><td class="port">Faded print</td><td>Bản in nhạt: <strong>sắp hết toner/mực</strong>, bật chế độ tiết kiệm mực (toner save), giấy ẩm.</td></tr>
+      <tr><td class="port">Paper not feeding</td><td>Không kéo giấy: <strong>pickup roller</strong> mòn/bẩn, sai khay, giấy sai kích cỡ khai báo.</td></tr>
+      <tr><td class="port">Multipage misfeed</td><td>Kéo nhiều tờ cùng lúc: giấy ẩm dính nhau (xoè giấy trước khi nạp), separation pad mòn.</td></tr>
+      <tr><td class="port">Multiple prints pending in queue</td><td>Lệnh in kẹt, lệnh mới không in: huỷ lệnh lỗi đầu hàng đợi, <strong>restart dịch vụ Print Spooler</strong>. Kiểm tra máy in có online, có giấy.</td></tr>
+      <tr><td class="port">Speckling on printed pages</td><td>Đốm mực ngẫu nhiên: toner rơi vãi trong máy → vệ sinh bằng máy hút bụi chuyên cho toner; drum hỏng thì thay.</td></tr>
+      <tr><td class="port">Double/echo images</td><td>Bóng mờ lặp lại phía dưới trang (ghosting): drum chưa được xoá sạch giữa các vòng quay, fuser lỗi, sai loại giấy.</td></tr>
+      <tr><td class="port">Grinding noise</td><td>Tiếng nghiến: bánh răng gãy/mòn, vật lạ (kẹp giấy, ghim) trong máy. Tắt máy trước khi kiểm tra.</td></tr>
+      <tr><td class="port">Finishing issues</td><td><strong>Staple jams</strong> (kẹt ghim): mở bộ đóng ghim, gỡ ghim kẹt, nạp hộp ghim đúng loại. <strong>Hole punch</strong>: đổ ngăn chứa giấy vụn đầy, kiểm tra cài đặt đục lỗ.</td></tr>
+      <tr><td class="port">Incorrect page orientation</td><td>In dọc thành ngang: chỉnh <strong>Portrait/Landscape</strong> trong ứng dụng và trong cài đặt máy in.</td></tr>
+      <tr><td class="port">Tray not recognized</td><td>Lắp khay mới mà không chọn được: vào <strong>Printer properties → Device Settings</strong> khai báo khay đã lắp; kiểm tra khay cắm chặt.</td></tr>
+      <tr><td class="port">Connectivity issues</td><td>Không in được qua mạng: máy in đổi IP (nên đặt IP tĩnh/DHCP reservation), cáp, Wi-Fi, firewall. Ping IP máy in, in trang cấu hình (configuration page).</td></tr>
+    </tbody>
+  </table>
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/imaging-drum.jpg"><img src="../assets/img/imaging-drum.jpg" alt="Trống quang dẫn (imaging drum) của máy in laser — Ống trụ dài màu xanh lá." loading="lazy"></a><figcaption><strong>Drum (trống quang dẫn) máy in laser</strong>Bề mặt nhạy sáng: một vết xước dài trên drum = một vạch dọc trên mọi trang in. Không chạm tay, không để ra ánh sáng mạnh.<span class="credit">Ảnh: Raimond Spekking · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Xerox_WorkCentre_6605_-_photoconductor_drum-8998.jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+  <h3>Gỡ kẹt giấy máy in laser: làm theo thứ tự</h3>
+  <div class="lang-toggle"></div>
+  <div class="widget order" id="jamsteps"></div>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-printers-220-1201/">Troubleshooting Printers – 220-1201 (5.6)</a>.</p>
+
+  <h2><span class="num">5</span>Luyện nhớ: gõ ra, đừng nhìn</h2>
+  <p>Bốn bộ thẻ: Display · projector, Mobile devices, Network symptoms, Printer symptoms.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="drill"></div>
+
+  <h2><span class="num">6</span>Tình huống kiểu đề thi</h2>
+  <p>Đọc kỹ chữ in hoa: FIRST, NEXT, MOST likely, BEST. Câu 9 và 11 trộn kiến thức Bài 02.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget quiz">
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">1. A user connects a laptop to a conference room projector with an HDMI cable. The laptop screen works, but the projector shows "No signal." Which of the following should the technician do FIRST?</span>
+        <span class="vi-t">Người dùng nối laptop với máy chiếu phòng họp bằng cáp HDMI. Màn laptop vẫn hiện, nhưng máy chiếu báo "No signal". Kỹ thuật viên nên làm gì TRƯỚC TIÊN?</span></p>
+      <ol class="opts"><li>Replace the projector bulb</li><li>Select the correct input source on the projector</li><li>Replace the HDMI cable</li><li>Update the video driver</li><li>Replace the laptop's battery</li></ol>
+      <p class="why">Incorrect data source là nguyên nhân đơn giản và hay gặp nhất. Kiểm tra input trước khi thay cáp hay cập nhật driver.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">2. Over several months, a projector's image has become darker. The lamp hour counter is close to the manufacturer's rated life. Which of the following should the technician do?</span>
+        <span class="vi-t">Qua vài tháng, hình máy chiếu tối dần. Bộ đếm giờ bóng đèn gần đến tuổi thọ hãng công bố. Kỹ thuật viên nên làm gì?</span></p>
+      <ol class="opts"><li>Clean the lens</li><li>Lower the resolution</li><li>Replace the lamp</li><li>Replace the HDMI cable</li><li>Change the input source</li></ol>
+      <p class="why">Dim image + bóng gần hết giờ → bóng mờ dần trước khi cháy. Thay bóng, reset bộ đếm.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">3. A ceiling-mounted projector turns off by itself after about 30 minutes of use. Its fan is loud, and the intake vents are covered in dust. Which of the following should the technician do?</span>
+        <span class="vi-t">Máy chiếu treo trần tự tắt sau khoảng 30 phút dùng. Quạt kêu to, khe hút gió phủ đầy bụi. Kỹ thuật viên nên làm gì?</span></p>
+      <ol class="opts"><li>Clean the air filter and vents</li><li>Replace the lamp</li><li>Change the input source</li><li>Update the projector firmware</li><li>Increase the brightness to maximum</li></ol>
+      <p class="why">Intermittent projector shutdown + bụi = quá nhiệt. Làm sạch lọc gió trước.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">4. A lobby OLED display has shown the same company logo for two years. Even when other content plays, a faint outline of the logo remains. Which of the following BEST describes this issue?</span>
+        <span class="vi-t">Màn OLED ở sảnh hiển thị cùng một logo công ty suốt hai năm. Dù chiếu nội dung khác, đường viền mờ của logo vẫn còn. Mô tả nào ĐÚNG NHẤT?</span></p>
+      <ol class="opts"><li>Dead pixels</li><li>Burn-in</li><li>Incorrect data source</li><li>Fuzzy image</li><li>Flashing screen</li></ol>
+      <p class="why">Hình tĩnh lâu ngày để lại bóng vĩnh viễn = burn-in. Dead pixel chỉ là từng điểm riêng lẻ.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">5. After a new 27-inch LCD monitor is installed, text looks blurry, although the cable is secure and the monitor works. Which of the following should the technician configure?</span>
+        <span class="vi-t">Sau khi lắp màn LCD 27 inch mới, chữ trông nhoè, dù cáp đã chắc và màn vẫn chạy. Kỹ thuật viên nên cấu hình gì?</span></p>
+      <ol class="opts"><li>The brightness level</li><li>The refresh rate</li><li>The audio output device</li><li>The native resolution</li><li>The power-saving timeout</li></ol>
+      <p class="why">LCD chỉ nét ở độ phân giải gốc. Sai độ phân giải → fuzzy image.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">6. A user reports that a company phone no longer lies flat on a desk and the screen is lifting away from the frame. Which of the following should the technician do?</span>
+        <span class="vi-t">Người dùng báo điện thoại công ty không còn nằm phẳng trên bàn, màn hình bị đội tách khỏi khung. Kỹ thuật viên nên làm gì?</span></p>
+      <ol class="opts"><li>Stop using the phone and replace the battery</li><li>Fully charge the phone to recalibrate the battery</li><li>Press the screen back into the frame</li><li>Install the latest OS update</li><li>Put the phone in a refrigerator overnight</li></ol>
+      <p class="why">Pin phồng nguy cơ cháy: ngừng dùng, ngừng sạc, thay pin. Ấn màn hình xuống có thể làm thủng pin.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">7. After a user applies a new screen protector to a tablet, taps register slightly away from where the user touches. Which of the following should the technician try FIRST?</span>
+        <span class="vi-t">Sau khi người dùng dán miếng bảo vệ màn hình mới lên tablet, chạm vào thì máy nhận lệch một chút so với chỗ chạm. Kỹ thuật viên nên thử gì TRƯỚC TIÊN?</span></p>
+      <ol class="opts"><li>Replace the battery</li><li>Perform a factory reset</li><li>Replace the digitizer</li><li>Remove the screen protector and recalibrate the touch screen</li><li>Turn on airplane mode</li></ol>
+      <p class="why">Thay đổi gần nhất là miếng dán → gỡ ra và hiệu chỉnh cảm ứng. Thay digitizer là bước cuối.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">8. A smartphone has started showing pop-up ads on the home screen. Its battery drains quickly and mobile data usage has tripled. Which of the following is the MOST likely cause?</span>
+        <span class="vi-t">Điện thoại bắt đầu hiện quảng cáo pop-up trên màn hình chính, hao pin nhanh, dữ liệu di động dùng gấp ba. Nguyên nhân nhiều khả năng nhất?</span></p>
+      <ol class="opts"><li>A swollen battery</li><li>A failing digitizer</li><li>Malware</li><li>A damaged charging port</li><li>A low screen brightness setting</li></ol>
+      <p class="why">Pop-up + hao pin + tốn dữ liệu là bộ ba dấu hiệu của malware trên di động.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">9. A workstation shows "No internet access," and ipconfig shows an IP address of 169.254.12.7. Which of the following is the MOST likely cause?</span>
+        <span class="vi-t">Máy trạm báo "No internet access", ipconfig cho thấy địa chỉ IP 169.254.12.7. Nguyên nhân nhiều khả năng nhất?</span></p>
+      <ol class="opts"><li>The DNS server is down</li><li>The DHCP server cannot be reached</li><li>The switch port is flapping</li><li>The network has high jitter</li><li>The patch cable is too short</li></ol>
+      <p class="why">169.254.x.x là APIPA: máy tự đặt khi không nhận được IP từ DHCP (Bài 02).</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">10. Users report choppy VoIP calls whenever large files are being downloaded in the office. Which of the following will BEST improve call quality?</span>
+        <span class="vi-t">Người dùng báo cuộc gọi VoIP bị vấp mỗi khi văn phòng tải file lớn. Cách nào cải thiện chất lượng cuộc gọi TỐT NHẤT?</span></p>
+      <ol class="opts"><li>Configure QoS to prioritize voice traffic</li><li>Replace the VoIP phones</li><li>Change the DNS server</li><li>Shorten the DHCP lease time</li><li>Install a second printer</li></ol>
+      <p class="why">Băng thông bị file lớn chiếm → jitter, latency. QoS ưu tiên gói thoại.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">11. A technician can successfully ping 8.8.8.8 from a PC, but pinging www.example.com fails. Which of the following is the MOST likely problem?</span>
+        <span class="vi-t">Kỹ thuật viên ping 8.8.8.8 từ PC thành công, nhưng ping www.example.com thất bại. Vấn đề nhiều khả năng nhất?</span></p>
+      <ol class="opts"><li>Default gateway</li><li>DHCP</li><li>DNS</li><li>Network cable</li><li>Wi-Fi password</li></ol>
+      <p class="why">Ra được Internet bằng IP → cáp, gateway, IP đều ổn. Chỉ không phân giải được tên → DNS.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">12. Laptops in a break room lose their wireless connection every time the microwave oven is running. Which of the following should the technician do?</span>
+        <span class="vi-t">Laptop trong phòng nghỉ mất kết nối không dây mỗi khi lò vi sóng chạy. Kỹ thuật viên nên làm gì?</span></p>
+      <ol class="opts"><li>Increase the DHCP lease time</li><li>Move the clients to the 5 GHz band</li><li>Replace the laptops' network cards</li><li>Disable WPA3 on the access point</li><li>Change the laptops' host names</li></ol>
+      <p class="why">Lò vi sóng gây nhiễu ở 2,4 GHz. Băng 5 GHz không bị ảnh hưởng.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">13. Pages from a laser printer look normal, but the toner smears and rubs off when touched. Which of the following components should be replaced?</span>
+        <span class="vi-t">Trang in laser trông bình thường, nhưng mực bị nhoè và trôi khi chạm tay. Nên thay bộ phận nào?</span></p>
+      <ol class="opts"><li>Imaging drum</li><li>Pickup roller</li><li>Fuser</li><li>Transfer belt</li><li>Paper tray</li></ol>
+      <p class="why">Fuser nung chảy và ép mực vào giấy. Mực không bám = fuser hỏng.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">14. Every page printed on a laser printer has a thin black vertical line in exactly the same position. Which of the following should the technician replace?</span>
+        <span class="vi-t">Mọi trang in laser đều có một vạch đen dọc mảnh ở đúng cùng vị trí. Kỹ thuật viên nên thay gì?</span></p>
+      <ol class="opts"><li>The fuser</li><li>The printer driver</li><li>The pickup roller</li><li>The imaging drum</li><li>The network cable</li></ol>
+      <p class="why">Vết xước trên drum tạo vạch dọc lặp lại cùng chỗ. Drum thường nằm trong hộp mực.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">15. After a new printer is added using a generic driver, documents print as pages of random characters. Which of the following should the technician do?</span>
+        <span class="vi-t">Sau khi thêm máy in mới bằng driver chung (generic), tài liệu in ra toàn ký tự lung tung. Kỹ thuật viên nên làm gì?</span></p>
+      <ol class="opts"><li>Install the manufacturer's printer driver</li><li>Replace the toner cartridge</li><li>Replace the fuser</li><li>Change the page orientation</li><li>Clean the imaging drum</li></ol>
+      <p class="why">Garbled print gần như luôn do sai driver/ngôn ngữ in.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">16. Several print jobs are stuck in a Windows print queue and cannot be deleted. New jobs do not print. Which of the following should the technician do NEXT?</span>
+        <span class="vi-t">Nhiều lệnh in kẹt trong hàng đợi Windows và không xoá được. Lệnh mới cũng không in. Kỹ thuật viên nên làm gì TIẾP THEO?</span></p>
+      <ol class="opts"><li>Replace the toner cartridge</li><li>Restart the router</li><li>Restart the Print Spooler service</li><li>Reinstall Windows</li><li>Print a test page</li></ol>
+      <p class="why">Print Spooler giữ hàng đợi in. Restart dịch vụ này sẽ gỡ được các lệnh kẹt.</p>
+    </div>
+  </div>
+
+  <div class="callout ok">
+    <p><strong>Bạn đã thắng khi:</strong> xếp đúng 7 bước gỡ kẹt giấy, làm hết bốn bộ thẻ, quiz đúng ≥ 14/16.
+    Đây là bài cuối của nội dung Core 1. Còn lại hai bài kiểm tra chương (<a href="../tests/c1-1-4-mobile-cloud.html">Mobile + Virtualization &amp; Cloud</a>, <a href="../tests/c1-5-troubleshoot.html">Troubleshooting</a>) và <a href="../tests/de-thi-thu-core1.html">đề thi thử Core 1</a> theo <a href="../reference/lo-trinh-30-ngay.html">lộ trình</a>.</p>
+  </div>
+
+  <div class="results-export"></div>
+
+  <h2><span class="num">7</span>Nguồn chính nên xem</h2>
+  <p>
+    Professor Messer 5.3 – 5.6 (~64 phút):
+    <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-display-issues-220-1201/">Troubleshooting Display Issues (18:52)</a></strong>,
+    <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-mobile-devices-220-1201/">Troubleshooting Mobile Devices (17:52)</a></strong>,
+    <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-networks-220-1201/">Troubleshooting Networks (15:14)</a></strong>,
+    <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-printers-220-1201/">Troubleshooting Printers (11:54)</a></strong>.
+    Xem video trước, rồi làm phần thẻ và quiz.
+  </p>
+
+  <div class="ask">
+    💬 <strong>Có chỗ nào chưa rõ?</strong> Hỏi lại thầy (Claude) ngay trong cuộc trò chuyện. Ví dụ: "jitter khác latency thế nào?",
+    "vì sao vạch dọc là drum mà không phải fuser?".
+  </div>
+
+  <nav class="nav-foot">
+    <a href="0010-xu-ly-su-co-phan-cung.html">← Bài 10 · Xử lý sự cố phần cứng</a>
+    <a href="../reference/xu-ly-su-co-ngoai-vi-mang.html">Bảng tra Bài 11 →</a>
+    <a href="../tests/c1-5-troubleshoot.html">📝 Kiểm tra chương Troubleshooting →</a>
+  </nav>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+
+<script src="../assets/results.js?v=8"></script>
+<script src="../assets/quiz.js?v=7"></script>
+<script src="../assets/data-displays-cables.js"></script>
+<script src="../assets/data-power-printers.js"></script>
+<script src="../assets/data-troubleshoot-hw.js"></script>
+<script src="../assets/data-troubleshoot-periph.js"></script>
+<script src="../assets/data-weak.js?v=34"></script>
+<script src="../assets/drill.js?v=11"></script>
+<script src="../assets/order.js?v=7"></script>
+<script src="../assets/figures.js?v=35"></script>
+<script>
+  Drill.mount(document.getElementById("warmup"), { modes: { "Review · điểm yếu + Bài 05, 08, 10": Drill.mix([
+    [WEAK_CARDS, 8], [TROUBLESHOOT_HW_DECKS, 2], [DISPLAY_CABLE_DECKS, 1], [POWER_PRINTER_DECKS, 1]
+  ]) } });
+  Order.mount(document.getElementById("jamsteps"), {
+    label: "Paper jam",
+    prompt: "A laser printer reports a paper jam. Put the steps in order.",
+    vi: "Máy in laser báo kẹt giấy. Xếp các bước theo đúng thứ tự.",
+    items: PAPER_JAM_STEPS
+  });
+  Drill.mount(document.getElementById("drill"), { modes: TROUBLESHOOT_PERIPH_DECKS });
+</script>
+<script src="../assets/data-notebook.js?v=9"></script>
+<script src="../assets/notebook.js?v=2"></script>
+<script src="../assets/data-scenes-1.js?v=1"></script>
+<script src="../assets/scene.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 03 · Wi-Fi & dịch vụ mạng — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/scene.css?v=3">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<script src="../assets/lang.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+
+  <p class="kicker">Bài 03 · Core 1 (220-1201) · Objectives 2.2 &amp; 2.3 · ~35 phút</p>
+  <h1>Wi-Fi và các máy chủ trong mạng: ai làm việc gì</h1>
+  <p class="lede">"Wi-Fi ở chung cư chập chờn", "log trên các máy lệch giờ", "website sập khi một server hỏng": mỗi câu là một objective của bài này.</p>
+  <div class="meta">
+    <span>Kỹ năng: chọn băng tần/chuẩn Wi-Fi phù hợp; gọi đúng tên máy chủ hoặc thiết bị theo mô tả</span>
+    <span><a href="../reference/wifi-dich-vu.html">Bảng tra Wi-Fi &amp; dịch vụ</a></span>
+    <span><a href="../reference/lo-trinh-30-ngay.html">Lộ trình</a></span>
+  </div>
+
+  <h2><span class="num">0</span>Khởi động: ôn Bài 01 + 02 (4 phút)</h2>
+  <p>10 thẻ trộn, ưu tiên những thẻ bạn đang yếu. Gõ từ trí nhớ, đừng mở lại bài cũ.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="warmup"></div>
+
+  <h2><span class="num">1</span>Wi-Fi: ba băng tần, bốn thế hệ cần nhớ</h2>
+  <div class="scene wide" data-scene="wifi"></div>
+  <p>
+    Wi-Fi do ủy ban IEEE 802.11 chuẩn hoá và chạy trên ba dải tần. Các tần số được đánh số thành <strong>kênh</strong> <span class="en">(channel)</span>
+    cho dễ nhớ; mỗi kênh có độ rộng thường là 20, 40, 80 hoặc 160 MHz. Kênh càng rộng thì càng nhanh, nhưng số kênh không chồng lấn càng ít.
+    <span class="side">Nguyên văn: "Explain wireless networking technologies" — CompTIA 220-1201 V15, mục 2.2.</span>
+  </p>
+  <table class="free">
+    <thead><tr><th>Băng tần</th><th>Đặc điểm</th><th>Khi nào chọn</th></tr></thead>
+    <tbody>
+      <tr><td class="port">2.4 GHz</td><td>Phổ tần hẹp: chỉ <strong>3 kênh 20 MHz không chồng lấn</strong> (thường là 1, 6, 11). Dễ nhiễu ở nơi đông đúc.</td><td>Thiết bị cũ, cần xuyên tường xa hơn</td></tr>
+      <tr><td class="port">5 GHz</td><td>Nhiều kênh hơn nhiều; hỗ trợ 20/40/80/160 MHz → thông lượng cao.</td><td>Văn phòng, chung cư nhiều mạng</td></tr>
+      <tr><td class="port">6 GHz</td><td>Nhiều phổ tần nhất, nhiều lựa chọn độ rộng kênh. Cần Wi-Fi 6E trở lên.</td><td>Thiết bị mới, cần tốc độ cao nhất</td></tr>
+    </tbody>
+  </table>
+  <p>
+    <strong>Quy định</strong> <span class="en">(regulations)</span>: 2.4 GHz nằm trong dải <strong>ISM</strong> <span class="en">(industrial, scientific, and medical)</span> — không cần giấy phép.
+    Mỗi quốc gia quy định kênh và công suất được phép dùng, nên chọn kênh phải theo quy định nơi đặt thiết bị.
+  </p>
+  <table>
+    <thead><tr><th>Chuẩn IEEE</th><th>Tên thương mại</th><th>Ghi nhớ</th></tr></thead>
+    <tbody>
+      <tr><td class="port">802.11ac</td><td>Wi-Fi 5</td><td>a<strong>c</strong> — "c" đứng trước "x"</td></tr>
+      <tr><td class="port">802.11ax</td><td>Wi-Fi 6</td><td>Wi-Fi <strong>6E</strong> = ax mở rộng sang băng 6 GHz</td></tr>
+      <tr><td class="port">802.11be</td><td>Wi-Fi 7</td><td>Thế hệ mới nhất trong đề cương</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/wireless-network-technologies-220-1201/">Wireless Network Technologies – 220-1201 (2.2)</a>.</p>
+
+  <h3>Ba công nghệ không dây tầm gần</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">Bluetooth</td><td>Băng ISM <strong>2.4 GHz</strong>, tầm xa dân dụng khoảng <strong>10 m</strong>. Tai nghe, loa, thiết bị cá nhân.</td></tr>
+      <tr><td class="port">RFID</td><td>Thẻ <strong>thụ động</strong> không pin: sóng của máy quét cấp năng lượng, thẻ gửi lại mã ID. Thường <strong>một chiều</strong>. Thẻ ra vào, tem hàng hoá, chip thú cưng.</td></tr>
+      <tr><td class="port">NFC</td><td>Phát triển từ RFID, thêm giao tiếp <strong>hai chiều</strong>. Thanh toán chạm điện thoại/đồng hồ, chia sẻ cấu hình mạng, mở cửa.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">2</span>Máy chủ và thiết bị trong mạng</h2>
+  <p>
+    Mục 2.3 hỏi bạn: nghe mô tả công việc, gọi đúng tên dịch vụ. Hai dịch vụ đầu bạn đã học kỹ ở Bài 02.
+    <span class="side">Nguyên văn: "Summarize services provided by networked hosts" — 220-1201 V15, mục 2.3.</span>
+  </p>
+  <h3>Vai trò máy chủ <span class="en">(server roles)</span></h3>
+  <table>
+    <tbody>
+      <tr><td class="port">DNS · DHCP</td><td>Đổi tên → IP; tự cấp IP. Doanh nghiệp chạy nhiều server để dự phòng.</td></tr>
+      <tr><td class="port">Fileshare</td><td>Lưu file tập trung. Windows dùng SMB (445), macOS dùng Apple Filing Protocol.</td></tr>
+      <tr><td class="port">Print server</td><td>Nhận, xếp hàng đợi và in lệnh in. Giao thức: SMB, IPP, LPD.</td></tr>
+      <tr><td class="port">Mail server</td><td>Gửi/nhận mail (SMTP 25, IMAP 143, POP3 110). Cần thời gian hoạt động rất cao.</td></tr>
+      <tr><td class="port">Web server</td><td>Trả trang HTML qua HTTP (80) / HTTPS (443).</td></tr>
+      <tr><td class="port">Database</td><td>Lưu dữ liệu trong bảng quan hệ, truy cập bằng <strong>SQL</strong> (MS SQL Server, MySQL).</td></tr>
+      <tr><td class="port">Syslog</td><td><strong>Gom log</strong> từ switch, router, server, firewall về một chỗ. <strong>SIEM</strong> là hệ thống tương quan các log đó.</td></tr>
+      <tr><td class="port">NTP</td><td><strong>Đồng bộ đồng hồ</strong>. Giờ lệch làm hỏng việc đối chiếu log và các cơ chế mã hoá.</td></tr>
+      <tr><td class="port">AAA</td><td><strong>Authentication</strong> (bạn là ai) · <strong>Authorization</strong> (được làm gì) · <strong>Accounting</strong> (đã làm gì). Xác thực tập trung cho doanh nghiệp.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Thiết bị Internet <span class="en">(internet appliances)</span></h3>
+  <table>
+    <tbody>
+      <tr><td class="port">Spam gateway</td><td>Chấm điểm thư đến, tách thư rác. Không chính xác 100%.</td></tr>
+      <tr><td class="port">UTM</td><td><strong>Tất cả trong một</strong> ở biên mạng: firewall, IPS, lọc URL, quét malware, lọc spam, VPN, định tuyến… (còn gọi next-generation firewall).</td></tr>
+      <tr><td class="port">Load balancer</td><td><strong>Chia tải</strong> yêu cầu cho nhiều server; server hỏng tự bị loại, người dùng không nhận ra.</td></tr>
+      <tr><td class="port">Proxy server</td><td><strong>Thay mặt</strong> client gửi yêu cầu, kiểm tra phản hồi rồi mới chuyển lại: kiểm soát truy cập, cache, quét nội dung.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Hệ thống đặc biệt</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">SCADA / ICS</td><td>Giám sát, điều khiển thiết bị công nghiệp từ xa (nhà máy, điện, nước). Mạng phải được <strong>tách biệt hoàn toàn</strong>.</td></tr>
+      <tr><td class="port">Legacy</td><td>Hệ thống cũ vẫn chạy nhiều năm; bảo trì chúng quan trọng không kém hệ thống mới.</td></tr>
+      <tr><td class="port">Embedded</td><td>Thiết bị chuyên dụng (báo cháy, máy chấm công) — người dùng không chạm vào hệ điều hành.</td></tr>
+      <tr><td class="port">IoT</td><td>Tủ lạnh, loa, ổ khoá, camera, điều hoà thông minh. Thường bảo mật yếu → đặt trên <strong>mạng tách riêng</strong>.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/network-services-220-1201/">Network Services – 220-1201 (2.3)</a>.</p>
+
+  <div class="callout">
+    <p><strong>Mẹo phân biệt hai cặp hay lẫn:</strong>
+    <em>Load balancer</em> đứng trước <strong>server</strong> để chia tải; <em>proxy</em> đứng cạnh <strong>người dùng</strong> để thay họ đi lấy nội dung.
+    <em>Syslog</em> <strong>thu thập</strong> log; <em>SIEM</em> <strong>phân tích</strong> log.</p>
+  </div>
+
+  <h2><span class="num">3</span>Luyện nhớ: gõ ra, đừng nhìn</h2>
+  <p>Hai bộ thẻ: Wireless và Services. Thẻ sai sẽ quay lại sau vài thẻ.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="drill"></div>
+
+  <h2><span class="num">4</span>Tình huống kiểu đề thi</h2>
+  <p>Hai câu cuối trộn kiến thức Bài 02.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget quiz">
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">1. Users in a crowded apartment building report slow, unreliable Wi-Fi. The access point uses the only band limited to three non-overlapping 20 MHz channels. Which band is the access point currently using?</span>
+        <span class="vi-t">Người dùng trong chung cư đông đúc báo Wi-Fi chậm, chập chờn. Access point đang dùng băng tần duy nhất chỉ có 3 kênh 20 MHz không chồng lấn. Đó là băng nào?</span></p>
+      <ol class="opts"><li>2.4 GHz</li><li>5 GHz</li><li>6 GHz</li><li>900 MHz</li><li>60 GHz</li></ol>
+      <p class="why">2.4 GHz chỉ có 3 kênh không chồng lấn nên dễ nhiễu. Chuyển sang 5 GHz hoặc 6 GHz sẽ có nhiều kênh hơn.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">2. A new wireless router is advertised as Wi-Fi 6. Which of the following IEEE standards does it support?</span>
+        <span class="vi-t">Router mới quảng cáo là Wi-Fi 6. Nó hỗ trợ chuẩn IEEE nào?</span></p>
+      <ol class="opts"><li>802.11ac</li><li>802.11ax</li><li>802.11be</li><li>802.11n</li><li>802.11g</li></ol>
+      <p class="why">Wi-Fi 6 = 802.11ax. Wi-Fi 5 = 802.11ac, Wi-Fi 7 = 802.11be.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">3. Employees open doors by holding a badge near a reader. The badge has no battery and is powered by the reader's radio energy. Which of the following technologies is in use?</span>
+        <span class="vi-t">Nhân viên mở cửa bằng cách đưa thẻ lại gần đầu đọc. Thẻ không có pin, được cấp năng lượng bởi sóng của đầu đọc. Đây là công nghệ gì?</span></p>
+      <ol class="opts"><li>Bluetooth</li><li>Wi-Fi</li><li>RFID</li><li>IoT</li><li>GPS</li></ol>
+      <p class="why">RFID thụ động: không pin, đầu đọc cấp năng lượng, thẻ trả về ID.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">4. A customer pays at a checkout terminal by tapping a smartwatch. Which of the following technologies is MOST likely being used?</span>
+        <span class="vi-t">Khách thanh toán bằng cách chạm đồng hồ thông minh vào máy POS. Công nghệ nào nhiều khả năng nhất?</span></p>
+      <ol class="opts"><li>NFC</li><li>RFID</li><li>ISM</li><li>UTM</li><li>GPS</li></ol>
+      <p class="why">NFC: phát triển từ RFID, giao tiếp hai chiều, dùng cho thanh toán di động.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">5. A security team wants the logs from all routers, switches, and firewalls collected in one central location. Which of the following should be deployed?</span>
+        <span class="vi-t">Đội bảo mật muốn log từ mọi router, switch, firewall được gom về một nơi. Nên triển khai gì?</span></p>
+      <ol class="opts"><li>NTP server</li><li>Proxy server</li><li>DHCP server</li><li>Syslog server</li><li>Print server</li></ol>
+      <p class="why">Syslog server gom log tập trung; SIEM sẽ phân tích chúng.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">6. While investigating an incident, a technician finds that timestamps in logs from different servers do not match, making events hard to correlate. Which of the following should be configured on all servers?</span>
+        <span class="vi-t">Khi điều tra sự cố, kỹ thuật viên thấy thời gian trong log của các server không khớp nhau, khó đối chiếu. Nên cấu hình gì trên mọi server?</span></p>
+      <ol class="opts"><li>NTP</li><li>AAA</li><li>SQL</li><li>DNS</li><li>LDAP</li></ol>
+      <p class="why">NTP đồng bộ đồng hồ theo một nguồn chuẩn.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">7. A company runs its website on four web servers. If one server fails, users should not notice. Which of the following should be placed in front of the servers?</span>
+        <span class="vi-t">Công ty chạy website trên 4 web server. Nếu một server hỏng, người dùng không được nhận ra. Nên đặt thiết bị gì phía trước các server?</span></p>
+      <ol class="opts"><li>Proxy server</li><li>Load balancer</li><li>Spam gateway</li><li>UTM appliance</li><li>Print server</li></ol>
+      <p class="why">Load balancer chia tải và tự loại server hỏng khỏi vòng phục vụ.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">8. A small business wants a single device at the network edge that provides firewall, intrusion prevention, URL filtering, malware scanning, and VPN. Which of the following BEST meets this requirement?</span>
+        <span class="vi-t">Doanh nghiệp nhỏ muốn một thiết bị duy nhất ở biên mạng có firewall, IPS, lọc URL, quét malware và VPN. Lựa chọn nào phù hợp NHẤT?</span></p>
+      <ol class="opts"><li>Proxy server</li><li>Load balancer</li><li>Spam gateway</li><li>UTM appliance</li><li>Syslog server</li></ol>
+      <p class="why">UTM (Unified Threat Management) gộp nhiều chức năng bảo mật vào một thiết bị.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">9. An office is installing smart thermostats and cameras from a vendor with a poor security record. Which of the following is the BEST practice?</span>
+        <span class="vi-t">Văn phòng lắp điều nhiệt và camera thông minh của hãng có tiếng bảo mật kém. Cách làm TỐT NHẤT là gì?</span></p>
+      <ol class="opts">
+        <li>Place the devices on a segmented network</li>
+        <li>Give each device its own public address</li>
+        <li>Disable DHCP on the main office router</li>
+        <li>Connect the devices through a load balancer</li><li>Use the vendor's default passwords on every device</li>
+      </ol>
+      <p class="why">Thiết bị IoT thường bảo mật yếu → tách sang mạng riêng (ví dụ VLAN riêng — Bài 02).</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">10. A AAA server has verified a user's password and granted access to a file share. Which part of AAA records which files the user opened and for how long?</span>
+        <span class="vi-t">Máy chủ AAA đã kiểm tra mật khẩu và cấp quyền vào thư mục chia sẻ. Thành phần nào của AAA ghi lại người dùng đã mở file nào, trong bao lâu?</span></p>
+      <ol class="opts"><li>Authentication</li><li>Authorization</li><li>Accounting</li><li>Attestation</li><li>Availability</li></ol>
+      <p class="why">Accounting ghi lại hoạt động. Authentication = xác minh danh tính, Authorization = cấp quyền.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">11. Users can reach an internal web server by typing its IP address but not by typing its name. Which of the following server roles is MOST likely failing?</span>
+        <span class="vi-t">Người dùng vào được web server nội bộ bằng địa chỉ IP nhưng không vào được bằng tên. Vai trò máy chủ nào nhiều khả năng đang lỗi nhất?</span></p>
+      <ol class="opts"><li>DHCP</li><li>DNS</li><li>NTP</li><li>AAA</li><li>Syslog</li></ol>
+      <p class="why">IP chạy được → mạng ổn; tên không chạy → DNS không phân giải (Bài 02).</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">12. Guest devices and IoT devices must share the same physical switch as company laptops but stay in separate broadcast domains. Which of the following should be configured?</span>
+        <span class="vi-t">Thiết bị khách và IoT phải dùng chung switch vật lý với laptop công ty nhưng ở broadcast domain riêng. Nên cấu hình gì?</span></p>
+      <ol class="opts"><li>NTP</li><li>VPN</li><li>NFC</li><li>VLAN</li><li>SQL</li></ol>
+      <p class="why">VLAN tách một switch thành nhiều broadcast domain (Bài 02).</p>
+    </div>
+  </div>
+
+  <div class="callout ok">
+    <p><strong>Bạn đã thắng khi:</strong> làm hết hai bộ thẻ không dùng "Don't know", quiz đúng ≥ 10/12, và nói được bằng lời
+    khác nhau giữa <em>RFID</em> và <em>NFC</em>, giữa <em>load balancer</em> và <em>proxy</em>, giữa <em>syslog</em> và <em>SIEM</em>.</p>
+  </div>
+
+  <h2><span class="num">5</span>Nguồn chính nên xem</h2>
+  <p>
+    Professor Messer:
+    <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/wireless-network-technologies-220-1201/">Wireless Network Technologies (7:16)</a></strong> và
+    <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/network-services-220-1201/">Network Services (17:03)</a></strong>.
+  </p>
+
+  <div class="ask">
+    💬 <strong>Có chỗ nào chưa rõ?</strong> Hỏi lại thầy (Claude) ngay trong cuộc trò chuyện — ví dụ: "vì sao kênh rộng hơn lại có ít kênh hơn?",
+    "UTM khác firewall thường thế nào?".
+  </div>
+
+  <nav class="nav-foot">
+    <a href="0002-dns-dhcp-vlan-vpn.html">← Bài 02 · DNS, DHCP, VLAN, VPN</a>
+    <a href="../reference/wifi-dich-vu.html">Bảng tra Wi-Fi &amp; dịch vụ</a>
+    <a href="0004-thiet-bi-ip-ket-noi-cong-cu.html">Bài 04 · Thiết bị, IP, kết nối, công cụ →</a>
+  </nav>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+
+<script src="../assets/results.js?v=8"></script>
+<script src="../assets/quiz.js?v=7"></script>
+<script src="../assets/data-ports.js"></script>
+<script src="../assets/data-netconfig.js"></script>
+<script src="../assets/data-wireless-services.js"></script>
+<script src="../assets/drill.js?v=11"></script>
+<script>
+  Drill.mount(document.getElementById("warmup"), { modes: { "Review · Bài 01–02 (mixed)": Drill.mix([[PORT_DECKS, 4], [NETCONFIG_DECKS, 6]]) } });
+  Drill.mount(document.getElementById("drill"), { modes: WIRELESS_SERVICES_DECKS });
+</script>
+<script src="../assets/data-notebook.js?v=9"></script>
+<script src="../assets/notebook.js?v=2"></script>
+<script src="../assets/data-scenes-1.js?v=1"></script>
+<script src="../assets/scene.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

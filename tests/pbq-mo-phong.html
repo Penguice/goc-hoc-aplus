@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PBQ mô phỏng tình huống — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/sim.css?v=6">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<script src="../assets/lang.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+  <p class="kicker">Luyện dạng câu · Core 1 và Core 2 · performance-based</p>
+  <h1>PBQ mô phỏng: 28 tình huống có hình và thiết bị</h1>
+  <p class="lede">Mỗi bài là một màn hình như phòng thi: bấm thiết bị để xem thông số, chuyển tab, kéo cáp, gõ lệnh, cấu hình router. Tình huống là tự soạn theo đề cương, không phải câu thi thật.</p>
+
+  <div class="callout">
+    <p><strong>Cách làm:</strong> xem hết các tab trước khi trả lời, vì bằng chứng thường nằm ở tab khác. Với ô <strong>?</strong>: kéo lựa chọn vào, hoặc bấm thẳng vào ô để chọn.
+    Nộp bài rồi mới có đáp án và giải thích. <em>Reset All</em> xoá hết để làm lại từ đầu. Chỉ lần nộp đầu tiên được ghi vào kết quả.</p>
+    <p><strong>Thời gian:</strong> cả 28 bài khoảng 3 giờ 40 phút. Mỗi buổi làm 2–3 bài là vừa.</p>
+  </div>
+  <div class="callout">
+    <p><strong>Người đã thi kể lại:</strong> vừa vào phòng là gặp 5 câu PBQ liền, nên rất run. Hãy chuẩn bị trước:</p>
+    <ul>
+      <li>PBQ thường nằm đầu đề. Đọc lướt, câu nào chưa thấy hướng thì bấm <em>Flag</em> rồi bỏ qua, làm trắc nghiệm trước, quay lại sau.</li>
+      <li>Ráp máy: xét theo thứ tự socket → loại RAM → kích thước bo mạch → ổ đĩa → công suất nguồn.</li>
+      <li>Máy in có thể chỉ vẽ vỏ ngoài: hãy hình dung đường giấy đi bên trong rồi mới đặt bộ phận.</li>
+      <li>Câu viết khó hiểu: tìm từ khoá (FIRST, BEST, cheapest), loại đáp án sai rõ, chọn cái hợp nhất rồi đi tiếp.</li>
+    </ul>
+  </div>
+  <div class="sim-exam">
+    <strong>Tập vào phòng thi:</strong>
+    <a class="btn" href="?de=1">Core 1: 5 bài ngẫu nhiên</a>
+    <a class="btn" href="?de=2">Core 2: 5 bài ngẫu nhiên</a>
+    <a class="btn ghost" href="?">Tất cả 28 bài</a>
+    <span class="sim-clock" role="timer" hidden></span>
+  </div>
+  <div class="lang-toggle"></div>
+
+  <div id="sim" class="wide"></div>
+
+  <div class="results-export"></div>
+
+  <div class="ask">
+    💬 <strong>Không cần sao chép kết quả.</strong> Câu sai tự vào <a href="../reference/on-diem-yeu.html">Ôn điểm yếu</a>, điểm tự vào <a href="../reference/lo-trinh-30-ngay.html">Lộ trình</a>.
+  </div>
+
+  <nav class="nav-foot">
+    <a href="pbq-core1.html">🧩 PBQ Core 1</a>
+    <a href="pbq-core2.html">🧩 PBQ Core 2</a>
+    <a href="thuc-hanh-lenh.html">⌨️ Thực hành lệnh →</a>
+  </nav>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+
+<script src="../assets/results.js?v=8"></script>
+<script src="../assets/data-sim-c1.js?v=1"></script>
+<script src="../assets/data-sim-c1b.js?v=1"></script>
+<script src="../assets/data-sim-c2.js?v=1"></script>
+<script src="../assets/data-sim-c2b.js?v=1"></script>
+<script src="../assets/data-sim-c2c.js?v=1"></script>
+<script src="../assets/data-sim-more.js?v=1"></script>
+<script src="../assets/data-sim-dns.js?v=1"></script>
+<script src="../assets/data-sim-printers.js?v=1"></script>
+<script src="../assets/sim.js?v=7"></script>
+<script>
+  // ?de=1 or ?de=2: random simulations of that core with a countdown of 6 minutes each, like the start of the real exam.
+  const de = new URLSearchParams(location.search).get("de");
+  let items = SIMS;
+  if (de === "1" || de === "2") {
+    items = SIMS.filter((s) => s.core === "Core " + de).map((s) => [Math.random(), s]).sort((a, b) => a[0] - b[0]).slice(0, 5).map((x) => x[1]);
+    const clock = document.querySelector(".sim-clock"), end = Date.now() + items.length * 6 * 60000;
+    clock.hidden = false;
+    const tick = () => {
+      const s = Math.round((end - Date.now()) / 1000), a = Math.abs(s);
+      clock.textContent = "⏱ " + (s < 0 ? "quá giờ +" : "còn ") + Math.floor(a / 60) + ":" + String(a % 60).padStart(2, "0");
+      clock.classList.toggle("late", s < 0);
+    };
+    tick(); setInterval(tick, 1000);
+  }
+  SIM.mount(document.getElementById("sim"), { items });
+</script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

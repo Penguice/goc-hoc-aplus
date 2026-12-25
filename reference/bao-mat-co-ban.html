@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng tra bảo mật cơ bản, Windows, Wi-Fi — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+  <p class="kicker">Tra cứu · Core 2 Objectives 2.1 – 2.3</p>
+  <h1>Biện pháp bảo mật · Windows · Wi-Fi</h1>
+  <p class="lede">Học ở <a href="../lessons/0016-bao-mat-co-ban-windows-wifi.html">Bài 16</a>. Trước đó: <a href="linux-cai-ung-dung-cloud.html">Bài 15</a>.</p>
+
+  <h2>Vật lý (2.1)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Bollards</td><td>Chặn xe</td></tr>
+      <tr><td class="port">Access control vestibule</td><td>Hai cửa, mỗi lần một người · chống tailgating</td></tr>
+      <tr><td class="port">Badge reader · camera · alarm · motion sensor</td><td>Ghi ai vào · răn đe, bằng chứng · báo khi mở trái phép · phát hiện người</td></tr>
+      <tr><td class="port">Locks · guards · fences · lighting</td><td>Khoá cửa, khoá cáp thiết bị · bảo vệ · hàng rào · chiếu sáng</td></tr>
+      <tr><td class="port">Magnetometer</td><td>Cổng dò kim loại</td></tr>
+      <tr><td class="port">Key fob · smart card · mobile key</td><td>Chạm mở cửa · chip + PIN đăng nhập · điện thoại làm chìa</td></tr>
+      <tr><td class="port">Biometrics</td><td>Retina, fingerprint, palm print, facial (FRT), voice</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Logic (2.1)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Least privilege · Zero Trust</td><td>Đúng quyền cần · không tin ai mặc định, kể cả bên trong</td></tr>
+      <tr><td class="port">ACL</td><td>Danh sách cho phép/chặn, đọc từ trên xuống</td></tr>
+      <tr><td class="port">MFA</td><td>Biết · có · là: cần 2 nhóm khác nhau · email, hardware token, app, SMS, voice · TOTP (theo giờ) · OTP (một lần)</td></tr>
+      <tr><td class="port">SSO · SAML</td><td>Đăng nhập một lần · chuẩn XML cho SSO web</td></tr>
+      <tr><td class="port">Just-in-time · PAM</td><td>Quyền admin tạm thời · quản lý tài khoản đặc quyền</td></tr>
+      <tr><td class="port">MDM · DLP · IAM</td><td>Quản lý thiết bị di động · chặn dữ liệu nhạy cảm đi ra · vòng đời tài khoản</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Windows (2.2)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Defender · firewall</td><td>Bật/tắt, cập nhật định nghĩa · mở cổng, cho phép ứng dụng</td></tr>
+      <tr><td class="port">Tài khoản</td><td>Local · Microsoft account · Standard (hằng ngày) · Administrator · Guest (tắt) · Power user (cũ)</td></tr>
+      <tr><td class="port">Đăng nhập</td><td>Mật khẩu · PIN · vân tay · khuôn mặt · SSO · Windows Hello (passwordless)</td></tr>
+      <tr><td class="port">UAC · Run as administrator</td><td>Hỏi trước thay đổi cần admin · chạy một lần với quyền admin</td></tr>
+      <tr><td class="port">Share + NTFS</td><td>Qua mạng: lấy quyền chặt hơn · tại máy: chỉ NTFS · trong một loại: cộng dồn, Deny thắng</td></tr>
+      <tr><td class="port">Inheritance</td><td>Copy, hoặc move sang ổ khác → quyền nơi đến · move cùng ổ → giữ quyền</td></tr>
+      <tr><td class="port">BitLocker · To Go · EFS</td><td>Cả ổ trong (TPM, recovery key) · ổ USB · từng file, theo tài khoản</td></tr>
+      <tr><td class="port">Active Directory</td><td>Join domain · login script · OU (chuyển OU → đổi Group Policy) · home folder · security group · folder redirection</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Wi-Fi và xác thực (2.3)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">WPA3 · WPA2</td><td>Mạnh nhất, SAE · phổ biến, AES</td></tr>
+      <tr><td class="port">AES · TKIP</td><td>Mạnh · cũ, yếu, tránh</td></tr>
+      <tr><td class="port">RADIUS</td><td>Wi-Fi Enterprise, VPN: mỗi người một tài khoản · UDP 1812/1813</td></tr>
+      <tr><td class="port">TACACS+</td><td>Admin đăng nhập router, switch (Cisco) · TCP 49</td></tr>
+      <tr><td class="port">Kerberos</td><td>Vé, đăng nhập domain AD · lệch giờ là lỗi</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:2rem 0 0">Nguồn: CompTIA 220-1202 V15 Exam Objectives (2.1–2.3); tài liệu Microsoft; Professor Messer 220-1202 videos 2.1–2.3.</p>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

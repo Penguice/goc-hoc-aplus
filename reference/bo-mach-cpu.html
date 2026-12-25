@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng tra bo mạch, CPU, BIOS/UEFI — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+  <p class="kicker">Tra cứu · Core 1 Objective 3.5</p>
+  <h1>Bo mạch · CPU · BIOS/UEFI · Tản nhiệt</h1>
+  <p class="lede">Học ở <a href="../lessons/0007-bo-mach-cpu-bios.html">Bài 07</a>.</p>
+
+  <h2>Bo mạch</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Kích cỡ</td><td>ATX (lớn nhất) · microATX (cùng lỗ vít, ít khe) · mini-ITX (nhỏ nhất)</td></tr>
+      <tr><td class="port">PCI · PCIe</td><td>PCI song song 32/64-bit (cũ) · PCIe nối tiếp x1 / x4 / x8 / x16 — nhiều lane, khe dài hơn</td></tr>
+      <tr><td class="port">Nguồn</td><td>24 chân ATX (3.3 / 5 / 12 V) · PCIe 6 chân 75 W · 8 chân 150 W</td></tr>
+      <tr><td class="port">Khác</td><td>SATA chữ L (chỉ dữ liệu) · eSATA · M.2 · header: front panel, USB, TPM, quạt</td></tr>
+    </tbody>
+  </table>
+
+  <h2>CPU</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Socket</td><td>AMD ↔ socket AMD · Intel ↔ socket Intel · multisocket = nhiều CPU (máy chủ)</td></tr>
+      <tr><td class="port">x86 · x64</td><td>32-bit ≈ 4 GB RAM · 64-bit · OS 32-bit không chạy app 64-bit</td></tr>
+      <tr><td class="port">ARM</td><td>RISC, tiết kiệm điện · ~99% điện thoại</td></tr>
+    </tbody>
+  </table>
+
+  <h2>BIOS/UEFI</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">POST</td><td>Tự kiểm tra lúc bật máy · firmware lưu trong flash</td></tr>
+      <tr><td class="port">Boot options</td><td>Thứ tự khởi động</td></tr>
+      <tr><td class="port">USB permissions</td><td>Tắt cổng USB</td></tr>
+      <tr><td class="port">Secure Boot</td><td>Kiểm chữ ký bootloader / OS / bản cập nhật BIOS · chỉ UEFI</td></tr>
+      <tr><td class="port">Mật khẩu</td><td>Boot (user) password: trước khi khởi động · BIOS (supervisor) password: vào sửa BIOS</td></tr>
+      <tr><td class="port">Khác</td><td>TPM bật/xoá · quạt · nhiệt độ · ảo hoá (Intel VT / AMD-V) · reset bằng jumper</td></tr>
+      <tr><td class="port">TPM · HSM</td><td>TPM: khoá cho một máy (BitLocker) · HSM: khoá cho nhiều hệ thống</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Card mở rộng · Tản nhiệt</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Card</td><td>Sound · video (integrated / discrete) · capture (video VÀO) · NIC</td></tr>
+      <tr><td class="port">Lớp tản nhiệt</td><td>CPU → keo/pad → heat sink → quạt</td></tr>
+      <tr><td class="port">Keo · pad</td><td>Keo cỡ hạt đậu · pad sạch hơn, không dùng lại</td></tr>
+      <tr><td class="port">Khác</td><td>Passive (không quạt) · liquid: khối tản → bộ toả nhiệt + quạt · quạt thùng 80/120/200 mm</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:2rem 0 0">Nguồn: CompTIA 220-1201 V15 Exam Objectives (3.5); Professor Messer 220-1201 videos 3.5.</p>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

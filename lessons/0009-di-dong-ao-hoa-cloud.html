@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 09 · Laptop, thiết bị di động, ảo hoá và cloud — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/scene.css?v=3">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<script src="../assets/lang.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+
+  <p class="kicker">Bài 09 · Core 1 (220-1201) · Objectives 1.1 – 1.3, 4.1 – 4.2 · ~60 phút</p>
+  <h1>Laptop, điện thoại, máy ảo và cloud</h1>
+  <p class="lede">"Laptop mới thay card Wi-Fi mà sóng yếu hẳn", "điện thoại công ty bị mất", "cần chạy phần mềm chỉ hợp Windows XP" — bài này gom hai domain nhỏ: Mobile Devices (13%) và Virtualization &amp; Cloud (11%). Cộng lại gần một phần tư đề thi.</p>
+  <div class="meta">
+    <span>Kỹ năng: thay linh kiện laptop đúng cách; chọn kết nối và phụ kiện di động; cấu hình mạng, Bluetooth, MDM; phân biệt hypervisor, mô hình cloud</span>
+    <span><a href="../reference/di-dong-cloud.html">Bảng tra Bài 09</a></span>
+    <span><a href="../reference/lo-trinh-30-ngay.html">Lộ trình</a></span>
+  </div>
+
+  <h2><span class="num">0</span>Khởi động: thẻ đang yếu (5 phút)</h2>
+  <p>12 thẻ trộn, ưu tiên những thẻ bạn đang yếu. Gõ từ trí nhớ, đừng mở lại bài cũ.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="warmup"></div>
+
+  <h2><span class="num">1</span>Phần cứng laptop và cách thay (1.1)</h2>
+  <p>Laptop khác desktop ở chỗ mọi thứ nhỏ, chật, và mỗi hãng một kiểu. Quy tắc chung: <strong>tìm hướng dẫn sửa chữa của hãng cho đúng model</strong> trước khi mở máy.</p>
+  <table>
+    <tbody>
+      <tr><td class="port">Pin</td><td><strong>Li-ion</strong>. Đời cũ tháo ngoài được; nay đa số nằm trong, phải mở vỏ. Theo dõi <em>battery health</em> (dung lượng còn lại so với lúc mới); pin <strong>phồng</strong> phải thay ngay, không ấn, không đâm thủng.</td></tr>
+      <tr><td class="port">Bàn phím</td><td>Nối bo mạch bằng <strong>cáp dẹt (ribbon)</strong>: mở chốt khoá đầu cắm rồi mới rút. Có thể thay cả bàn phím hoặc chỉ một phím.</td></tr>
+      <tr><td class="port">RAM</td><td><strong>SO-DIMM</strong> sau nắp đáy. Nhiều laptop mỏng hàn RAM chết trên bo mạch — không nâng cấp được.</td></tr>
+      <tr><td class="port">HDD/SSD</td><td>Ổ <strong>2.5 inch SATA</strong> (đời cũ) hoặc <strong>M.2</strong> (SATA hoặc NVMe). Thay HDD bằng SSD: nhân bản (clone) ổ cũ hoặc cài mới.</td></tr>
+      <tr><td class="port">Wireless card</td><td>Card <strong>M.2</strong> (đời cũ: Mini PCIe) gồm Wi-Fi + Bluetooth. Có hai đầu ăng-ten nhỏ <strong>MAIN</strong> và <strong>AUX</strong> — thay card xong <strong>phải cắm lại ăng-ten</strong>, quên là sóng yếu hoặc mất sóng.</td></tr>
+      <tr><td class="port">Ăng-ten Wi-Fi</td><td>Đặt trong <strong>nắp màn hình</strong> (cao nhất khi mở máy), dây chạy qua bản lề xuống card.</td></tr>
+      <tr><td class="port">Camera · micro</td><td>Ở <strong>viền trên màn hình</strong>, cùng nắp với ăng-ten. Thay màn hình là phải tháo cả chúng.</td></tr>
+      <tr><td class="port">Bảo mật vật lý</td><td><strong>Biometrics</strong>: đầu đọc vân tay, camera nhận diện khuôn mặt (Windows Hello). <strong>Near-field scanner</strong>: đầu đọc NFC/thẻ thông minh để đăng nhập hoặc mở khoá bằng thẻ nhân viên.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <p><strong>Thói quen khi mở laptop:</strong> rút sạc → <strong>ngắt pin</strong> → đeo dây chống tĩnh điện (ESD) → chụp ảnh và xếp ốc theo vị trí (ốc dài ngắn khác nhau) → dùng dụng cụ nhựa để nạy vỏ.</p>
+  </div>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/laptop-hardware-220-1201/">Laptop Hardware – 220-1201 (1.1)</a>.</p>
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/laptop-internals.jpg"><img src="../assets/img/laptop-internals.jpg" alt="Bên trong laptop (Framework 13) — Pin lớn phía dưới; ổ M.2 NVMe giữa; card Wi-Fi góc phải; quạt và ống đồng tản nhiệt CPU." loading="lazy"></a><figcaption><strong>Bên trong laptop (Framework 13)</strong>Pin lớn phía dưới; ổ M.2 NVMe giữa; card Wi-Fi góc phải; quạt và ống đồng tản nhiệt CPU.<span class="credit">Ảnh: Ogidya · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Framework_Laptop_13_-_2023_AMD_Ryzen_-_Internal_motherboard_and_component_view.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/laptop-wifi-module.jpg"><img src="../assets/img/laptop-wifi-module.jpg" alt="Card Wi-Fi M.2 và dây ăng-ten — Trái: card đã lắp, hai dây ăng-ten cắm vào đầu MAIN/AUX. Phải: card rời." loading="lazy"></a><figcaption><strong>Card Wi-Fi M.2 và dây ăng-ten</strong>Trái: card đã lắp, hai dây ăng-ten cắm vào đầu MAIN/AUX. Phải: card rời.<span class="credit">Ảnh: Daniel Aleksandersen · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Laptop_internals_and_Wi-Fi_module.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/laptop-lcd-assembly.jpg"><img src="../assets/img/laptop-lcd-assembly.jpg" alt="Nắp màn hình laptop đã tháo viền — Camera ở giữa cạnh dưới ảnh (viền trên khi dựng máy); dây ăng-ten đỏ, xanh chạy dọc hai bên." loading="lazy"></a><figcaption><strong>Nắp màn hình laptop đã tháo viền</strong>Camera ở giữa cạnh dưới ảnh (viền trên khi dựng máy); dây ăng-ten đỏ, xanh chạy dọc hai bên.<span class="credit">Ảnh: Siarhei Besarab · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Disassembled_LCD_screen_assembly_of_a_Lenovo_ThinkPad_X220.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/laptop-battery.jpg"><img src="../assets/img/laptop-battery.jpg" alt="Pin laptop Li-ion tháo rời — Đời cũ tháo ngoài được; laptop mới đa số pin nằm trong." loading="lazy"></a><figcaption><strong>Pin laptop Li-ion tháo rời</strong>Đời cũ tháo ngoài được; laptop mới đa số pin nằm trong.<span class="credit">Ảnh: Raimond Spekking · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Acer_AC10D31_Li-ion_battery_pack-3588.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/fingerprint-reader.jpg"><img src="../assets/img/fingerprint-reader.jpg" alt="Bo mạch đầu đọc vân tay và cáp dẹt — Linh kiện sinh trắc học; nối bo mạch chủ bằng cáp ribbon." loading="lazy"></a><figcaption><strong>Bo mạch đầu đọc vân tay và cáp dẹt</strong>Linh kiện sinh trắc học; nối bo mạch chủ bằng cáp ribbon.<span class="credit">Ảnh: Siarhei Besarab · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Lenovo_ThinkPad_X220_Fingerprint_Reader_LMP-3_-_external_side.jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+
+  <h2><span class="num">2</span>Kết nối và phụ kiện di động (1.2)</h2>
+  <h3>Cách kết nối</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">USB</td><td><strong>USB-C</strong>: bầu dục, cắm hai chiều, chuẩn hiện nay (Android, iPhone 15 trở đi) · <strong>micro-USB</strong>: mỏng, hình thang, Android đời cũ · <strong>mini-USB</strong>: dày hơn, máy ảnh/thiết bị rất cũ.</td></tr>
+      <tr><td class="port">Lightning</td><td>Đầu <strong>8 chân, cắm hai chiều, độc quyền Apple</strong> (iPhone 5 → iPhone 14).</td></tr>
+      <tr><td class="port">NFC</td><td>Tầm <strong>vài cm</strong>: thanh toán chạm, thẻ ra vào, ghép nối nhanh.</td></tr>
+      <tr><td class="port">Bluetooth</td><td>Mạng cá nhân (PAN), tầm khoảng 10 m: tai nghe, loa, bàn phím. Phải <strong>ghép nối (pair)</strong> trước khi dùng.</td></tr>
+      <tr><td class="port">Tethering · hotspot</td><td>Chia sẻ dữ liệu di động của điện thoại cho máy khác: qua cáp USB (<em>tethering</em>), Bluetooth, hoặc biến điện thoại thành điểm Wi-Fi (<em>hotspot</em>). Tốn pin và hạn mức dữ liệu; một số gói cước cấm.</td></tr>
+    </tbody>
+  </table>
+  <h3>Phụ kiện</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">Stylus</td><td>Bút viết/vẽ trên màn cảm ứng hoặc bảng vẽ.</td></tr>
+      <tr><td class="port">Headset · speaker · webcam</td><td>Thường qua Bluetooth hoặc USB; webcam ngoài khi cần chất lượng cao hơn camera tích hợp.</td></tr>
+      <tr><td class="port">Docking station</td><td>Laptop cắm vào là có <strong>nguồn, màn hình, mạng, USB, âm thanh</strong> — thường đầu cắm riêng của hãng hoặc Thunderbolt/USB-C. Hợp chỗ ngồi chung (hot-desking).</td></tr>
+      <tr><td class="port">Port replicator</td><td>Chỉ <strong>nhân thêm cổng</strong>, thường qua một cổng USB; ít tính năng hơn dock.</td></tr>
+      <tr><td class="port">Trackpad · drawing pad · track point</td><td><em>Trackpad</em>: bàn di cảm ứng · <em>drawing pad</em>: bảng vẽ dùng bút · <em>track point</em> (pointing stick): núm nhỏ giữa phím G, H, B.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/connecting-mobile-devices-220-1201/">Connecting Mobile Devices</a>, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/mobile-device-accessories-220-1201/">Mobile Device Accessories – 220-1201 (1.2)</a>.</p>
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/usb-mini-micro-lightning.jpg"><img src="../assets/img/usb-mini-micro-lightning.jpg" alt="Lightning, micro-USB 3.0, micro-USB, mini-USB — Từ trái sang. Lightning cắm hai chiều; micro và mini chỉ một chiều." loading="lazy"></a><figcaption><strong>Lightning, micro-USB 3.0, micro-USB, mini-USB</strong>Từ trái sang. Lightning cắm hai chiều; micro và mini chỉ một chiều.<span class="credit">Ảnh: Algr · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Lighting,_Mini,_Micro,_%26_USB_3.0_plugs.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/docking-station.jpg"><img src="../assets/img/docking-station.jpg" alt="Laptop gắn trên docking station — Cổng mạng, VGA, USB, âm thanh nằm ở dock phía sau." loading="lazy"></a><figcaption><strong>Laptop gắn trên docking station</strong>Cổng mạng, VGA, USB, âm thanh nằm ở dock phía sau.<span class="credit">Ảnh: Ximeg · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Thinkpad_docking_station_with_T61_laptop.JPG">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/pointing-stick.jpg"><img src="../assets/img/pointing-stick.jpg" alt="Track point (pointing stick) — Núm đỏ giữa phím G, H, B — đẩy nhẹ để di chuột." loading="lazy"></a><figcaption><strong>Track point (pointing stick)</strong>Núm đỏ giữa phím G, H, B — đẩy nhẹ để di chuột.<span class="credit">Ảnh: Thinkmania · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Pointing_stick.JPG">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/drawing-tablet.jpg"><img src="../assets/img/drawing-tablet.jpg" alt="Drawing pad và stylus — Bảng vẽ dùng bút cho thiết kế đồ hoạ." loading="lazy"></a><figcaption><strong>Drawing pad và stylus</strong>Bảng vẽ dùng bút cho thiết kế đồ hoạ.<span class="credit">Ảnh: Glenn Carstens-Peters glenncarstenspeters · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Stylus_on_a_graphics_tablet_(Unsplash).jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+
+  <h2><span class="num">3</span>Mạng di động, Bluetooth, MDM (1.3)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Dữ liệu di động</td><td><strong>3G/4G/5G</strong>; bật/tắt riêng dữ liệu di động hoặc tắt hết sóng bằng <strong>airplane mode</strong>. Wi-Fi thường ưu tiên hơn dữ liệu di động.</td></tr>
+      <tr><td class="port">SIM · eSIM</td><td><strong>SIM</strong>: thẻ chip định danh thuê bao (cỡ nano là phổ biến). <strong>eSIM</strong>: SIM nhúng trong máy, nạp hồ sơ nhà mạng bằng mã QR/ứng dụng — đổi nhà mạng không cần tháo khay.</td></tr>
+      <tr><td class="port">Định vị</td><td><strong>GPS</strong>: vệ tinh, chính xác, chạy cả khi không có sóng di động · <strong>cellular location</strong>: ước lượng theo cột sóng, kém chính xác hơn. Quản lý quyền vị trí cho từng ứng dụng.</td></tr>
+      <tr><td class="port">Đồng bộ</td><td>Mail, lịch, danh bạ, ứng dụng công việc, lưu trữ cloud. Để ý <strong>hạn mức dữ liệu (data cap)</strong>: đặt đồng bộ file lớn chỉ qua Wi-Fi.</td></tr>
+    </tbody>
+  </table>
+  <h3>Ghép nối Bluetooth: 5 bước theo đề cương</h3>
+  <p>(1) Bật Bluetooth → (2) bật chế độ ghép nối trên thiết bị → (3) tìm thiết bị trong danh sách → (4) nhập/xác nhận mã PIN nếu được hỏi → (5) thử kết nối.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget order" id="btpair"></div>
+  <h3>MDM: quản lý thiết bị di động</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">Corporate</td><td>Máy do công ty cấp: kiểm soát toàn bộ.</td></tr>
+      <tr><td class="port">BYOD</td><td>Bring your own device — máy cá nhân: MDM tách <strong>vùng dữ liệu công ty</strong>, khi nghỉ việc/mất máy chỉ xoá phần đó.</td></tr>
+      <tr><td class="port">Policy enforcement</td><td>Ép mật mã/khoá màn hình, mã hoá, chặn camera, cập nhật OS; <strong>remote wipe</strong> khi mất máy.</td></tr>
+      <tr><td class="port">Corporate apps</td><td>Đẩy ứng dụng, cấu hình email và VPN xuống máy tự động.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/mobile-device-networks-220-1201/">Mobile Device Networks</a>, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/mobile-device-management-220-1201/">Mobile Device Management – 220-1201 (1.3)</a>.</p>
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/sim-card.jpg"><img src="../assets/img/sim-card.jpg" alt="Thẻ SIM nhiều cỡ — Bẻ theo viền: SIM thường → micro-SIM → nano-SIM. eSIM thì không có thẻ." loading="lazy"></a><figcaption><strong>Thẻ SIM nhiều cỡ</strong>Bẻ theo viền: SIM thường → micro-SIM → nano-SIM. eSIM thì không có thẻ.<span class="credit">Ảnh: Izzzyy · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Multi-size_T-Mobile_SIM_card.jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+
+  <h2><span class="num">4</span>Ảo hoá (4.1)</h2>
+  <div class="fig-row">
+    <div class="fig" data-fig="hypervisors" data-caption="Type 1 chạy thẳng trên phần cứng (máy chủ); Type 2 là một ứng dụng trên hệ điều hành có sẵn (máy cá nhân)"></div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td class="port">Type 1</td><td><strong>Bare metal</strong>: hypervisor là "hệ điều hành" của máy chủ — VMware ESXi, Microsoft Hyper-V, Proxmox. Hiệu năng cao, dùng ở trung tâm dữ liệu.</td></tr>
+      <tr><td class="port">Type 2</td><td><strong>Hosted</strong>: cài như ứng dụng trên Windows/macOS/Linux — VirtualBox, VMware Workstation, Parallels. Tiện cho học tập, thử nghiệm.</td></tr>
+      <tr><td class="port">Mục đích VM</td><td><strong>Sandbox</strong> (chạy thứ không tin cậy, xong thì bỏ) · <strong>test/development</strong> (snapshot rồi quay lại) · <strong>legacy software/OS</strong> (phần mềm chỉ chạy trên OS cũ) · <strong>cross-platform</strong> (chạy Linux trên Windows…).</td></tr>
+      <tr><td class="port">Application virtualization</td><td>Ứng dụng chạy trên server, chỉ hiển thị trên máy người dùng — không cần cài vào máy.</td></tr>
+      <tr><td class="port">VDI</td><td><strong>Desktop virtualization</strong>: cả desktop chạy trên server; người dùng vào bằng máy yếu hoặc thin client.</td></tr>
+      <tr><td class="port">Containers</td><td>Đóng gói ứng dụng + thư viện, <strong>dùng chung kernel của OS chủ</strong> (không có OS khách riêng) → nhẹ, khởi động nhanh (Docker). Không chạy được OS khác loại.</td></tr>
+    </tbody>
+  </table>
+  <h3>Yêu cầu khi chạy máy ảo</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">CPU · RAM</td><td>CPU hỗ trợ ảo hoá, bật <strong>VT-x / AMD-V</strong> trong UEFI (Bài 07); đủ RAM cho host + mọi VM.</td></tr>
+      <tr><td class="port">Storage</td><td>Mỗi VM là một file ổ đĩa lớn; cần dung lượng và tốc độ (SSD).</td></tr>
+      <tr><td class="port">Network</td><td>Switch ảo: <strong>NAT</strong> (dùng chung IP của host) · <strong>bridged</strong> (VM là một máy riêng trên LAN) · <strong>internal/host-only</strong> (chỉ các VM với nhau).</td></tr>
+      <tr><td class="port">Security</td><td>VM vẫn cần vá lỗi, antivirus như máy thật; cập nhật cả hypervisor; mã độc có thể <em>VM escape</em> sang host. Tài nguyên dùng chung → một VM chiếm hết thì cả host chậm.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/virtualization-concepts-220-1201/">Virtualization Concepts</a>, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/virtualization-services-220-1201/">Virtualization Services – 220-1201 (4.1)</a>.</p>
+
+  <h2><span class="num">5</span>Điện toán đám mây (4.2)</h2>
+  <div class="scene wide" data-scene="cloud"></div>
+  <div class="fig-row">
+    <div class="fig" data-fig="cloudmodels" data-caption="Càng sang phải, nhà cung cấp lo càng nhiều tầng"></div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td class="port">IaaS</td><td>Thuê <strong>hạ tầng</strong>: máy chủ ảo, lưu trữ, mạng; bạn tự quản OS và ứng dụng (AWS EC2, Azure VM).</td></tr>
+      <tr><td class="port">PaaS</td><td>Thuê <strong>nền tảng</strong>: chỉ đưa code/dữ liệu lên, nhà cung cấp lo OS và runtime (Heroku, Google App Engine).</td></tr>
+      <tr><td class="port">SaaS</td><td>Dùng <strong>ứng dụng hoàn chỉnh</strong> qua trình duyệt (Microsoft 365, Gmail, Salesforce).</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <tbody>
+      <tr><td class="port">Public</td><td>Ai cũng thuê được, hạ tầng của nhà cung cấp.</td></tr>
+      <tr><td class="port">Private</td><td>Chỉ <strong>một tổ chức</strong> dùng (trung tâm dữ liệu riêng hoặc thuê riêng).</td></tr>
+      <tr><td class="port">Hybrid</td><td>Kết hợp private + public (vd: dữ liệu nhạy cảm ở private, web ở public).</td></tr>
+      <tr><td class="port">Community</td><td><strong>Nhiều tổ chức</strong> chung nhu cầu/quy định dùng chung (bệnh viện, cơ quan nhà nước).</td></tr>
+    </tbody>
+  </table>
+  <h3>Đặc tính của cloud</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">Shared vs dedicated</td><td>Tài nguyên dùng chung với khách khác (rẻ) hay dành riêng (đắt, cách ly hơn).</td></tr>
+      <tr><td class="port">Metered utilization</td><td>Dùng bao nhiêu trả bấy nhiêu. <strong>Ingress</strong> (dữ liệu vào) thường miễn phí, <strong>egress</strong> (dữ liệu ra) tính phí.</td></tr>
+      <tr><td class="port">Elasticity</td><td>Tự <strong>tăng/giảm</strong> tài nguyên theo nhu cầu (mùa sale tăng server, hết sale giảm).</td></tr>
+      <tr><td class="port">Availability</td><td>Luôn truy cập được, nhiều vùng/trung tâm dữ liệu dự phòng.</td></tr>
+      <tr><td class="port">File synchronization</td><td>File đồng bộ giữa mọi thiết bị (OneDrive, Google Drive).</td></tr>
+      <tr><td class="port">Multitenancy</td><td>Nhiều khách hàng (tenant) chung hạ tầng nhưng dữ liệu tách biệt.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/cloud-models-220-1201/">Cloud Models</a>, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/cloud-characteristics-220-1201/">Cloud Characteristics – 220-1201 (4.2)</a>.</p>
+
+  <h2><span class="num">6</span>Luyện nhớ: gõ ra, đừng nhìn</h2>
+  <p>Năm bộ thẻ: Laptop hardware, Mobile connectivity, Mobile config &amp; MDM, Virtualization, Cloud.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="drill"></div>
+
+  <h2><span class="num">7</span>Tình huống kiểu đề thi</h2>
+  <p>Hai câu cuối trộn kiến thức Bài 07 và Bài 03.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget quiz">
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">1. A user wants to upgrade the memory in a laptop that has one empty memory slot. Which of the following should the technician purchase?</span>
+        <span class="vi-t">Người dùng muốn nâng RAM cho laptop còn trống một khe. Kỹ thuật viên nên mua gì?</span></p>
+      <ol class="opts"><li>One SO-DIMM module</li><li>One DIMM module</li><li>One M.2 module</li><li>One mSATA module</li><li>One PCIe x16 card</li></ol>
+      <p class="why">Laptop dùng SO-DIMM. DIMM cho desktop; M.2/mSATA là ổ lưu trữ.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">2. After replacing a laptop's wireless card, the user can see only a few weak networks. Which step did the technician MOST likely miss?</span>
+        <span class="vi-t">Sau khi thay card wireless, laptop chỉ thấy vài mạng sóng yếu. Kỹ thuật viên nhiều khả năng đã quên bước nào?</span></p>
+      <ol class="opts"><li>Updating the BIOS firmware</li><li>Reseating the SO-DIMM module</li><li>Reconnecting the antenna cables</li><li>Replacing the keyboard ribbon</li><li>Cloning the SSD</li></ol>
+      <p class="why">Card wireless có hai đầu ăng-ten MAIN/AUX; quên cắm lại là sóng yếu hoặc mất hẳn.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">3. A technician is about to replace a laptop keyboard. Which of the following should be done FIRST?</span>
+        <span class="vi-t">Kỹ thuật viên sắp thay bàn phím laptop. Việc nào phải làm TRƯỚC TIÊN?</span></p>
+      <ol class="opts"><li>Remove the keyboard ribbon cable</li><li>Disconnect the power and battery</li><li>Pry the keys off individually</li><li>Update the keyboard device driver</li><li>Replace the touchpad</li></ol>
+      <p class="why">Luôn ngắt nguồn và pin trước khi chạm vào linh kiện bên trong.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">4. A company wants employees to sign in to their laptops quickly without typing a password, using a component built into the laptop. Which of the following should be used?</span>
+        <span class="vi-t">Công ty muốn nhân viên đăng nhập laptop nhanh mà không gõ mật khẩu, dùng linh kiện có sẵn trong máy. Dùng gì?</span></p>
+      <ol class="opts"><li>Port replicator</li><li>Pointing stick</li><li>Docking station</li><li>Fingerprint reader</li><li>Wi-Fi antenna</li></ol>
+      <p class="why">Biometrics (vân tay, khuôn mặt) là thành phần bảo mật vật lý của 1.1.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">5. A user with an iPhone 11 needs a replacement charging cable. Which connector should the cable have on the phone end?</span>
+        <span class="vi-t">Người dùng iPhone 11 cần cáp sạc thay thế. Đầu phía điện thoại phải là loại nào?</span></p>
+      <ol class="opts"><li>Lightning</li><li>Micro-USB</li><li>Mini-USB</li><li>Thunderbolt</li><li>USB-B</li></ol>
+      <p class="why">iPhone 5 → iPhone 14 dùng Lightning; từ iPhone 15 chuyển sang USB-C.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">6. Employees share desks. Each needs to connect a laptop to two monitors, wired network, keyboard, and charging with a single connection. Which of the following is the BEST solution?</span>
+        <span class="vi-t">Nhân viên ngồi chung bàn. Mỗi người cần nối laptop với hai màn hình, mạng dây, bàn phím và sạc chỉ bằng một lần cắm. Giải pháp TỐT NHẤT?</span></p>
+      <ol class="opts"><li>NFC reader</li><li>Docking station</li><li>Bluetooth headset</li><li>Drawing pad</li><li>Webcam</li></ol>
+      <p class="why">Docking station cấp nguồn, video, mạng, USB qua một kết nối.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">7. A salesperson's laptop cannot find any Wi-Fi at a client site, but the salesperson's phone has a strong 5G signal. What should the salesperson do to get the laptop online?</span>
+        <span class="vi-t">Laptop của nhân viên bán hàng không có Wi-Fi ở chỗ khách, nhưng điện thoại có sóng 5G mạnh. Làm gì để laptop vào mạng?</span></p>
+      <ol class="opts"><li>Enable the phone's NFC</li><li>Install a port replicator</li><li>Enable the mobile hotspot</li><li>Turn on airplane mode</li><li>Remove the phone's SIM card</li></ol>
+      <p class="why">Hotspot/tethering chia sẻ dữ liệu di động cho laptop. Chú ý hạn mức dữ liệu.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">8. A user turns on Bluetooth, puts a new headset in pairing mode, and selects it from the list on the phone. Which step comes NEXT?</span>
+        <span class="vi-t">Người dùng bật Bluetooth, cho tai nghe mới vào chế độ ghép nối và chọn nó trong danh sách trên điện thoại. Bước TIẾP THEO là gì?</span></p>
+      <ol class="opts"><li>Enter the PIN code</li><li>Test the audio connectivity</li><li>Turn Bluetooth off again</li><li>Reset all network settings</li><li>Turn on airplane mode</li></ol>
+      <p class="why">Bật → cho ghép nối → tìm thiết bị → <strong>nhập PIN</strong> → thử kết nối.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">9. A user's new phone has no physical SIM tray. The user is switching to a new carrier. What will the carrier MOST likely provide?</span>
+        <span class="vi-t">Điện thoại mới của người dùng không có khay SIM. Người dùng đổi sang nhà mạng mới. Nhà mạng nhiều khả năng sẽ cung cấp gì?</span></p>
+      <ol class="opts"><li>A nano-SIM card</li><li>A micro-SIM card</li><li>An IMEI number</li><li>An eSIM profile</li><li>A SIM card reader</li></ol>
+      <p class="why">eSIM nằm sẵn trong máy; nhà mạng gửi hồ sơ (thường qua mã QR).</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">10. A company allows employees to use personal phones for work. It must require a screen lock and be able to remove only company data if a phone is lost. Which of the following should be implemented?</span>
+        <span class="vi-t">Công ty cho nhân viên dùng điện thoại riêng để làm việc. Cần bắt buộc khoá màn hình và chỉ xoá dữ liệu công ty khi mất máy. Nên triển khai gì?</span></p>
+      <ol class="opts"><li>Enable cellular location services</li><li>Disable the Bluetooth radio</li><li>Enroll devices in MDM</li><li>Set data cap alerts</li><li>Ask employees to share one phone</li></ol>
+      <p class="why">MDM ép chính sách (mật mã, mã hoá) và xoá từ xa vùng dữ liệu công ty trên máy BYOD.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">11. A developer wants to run several Linux virtual machines on a Windows 11 laptop while still using normal desktop applications. Which of the following should be installed?</span>
+        <span class="vi-t">Lập trình viên muốn chạy vài máy ảo Linux trên laptop Windows 11 mà vẫn dùng các ứng dụng bình thường. Nên cài gì?</span></p>
+      <ol class="opts"><li>A Type 1 hypervisor</li><li>A Type 2 hypervisor</li><li>A thin client device</li><li>A SaaS email application</li><li>A port replicator</li></ol>
+      <p class="why">Type 2 chạy như ứng dụng trên OS có sẵn (VirtualBox, VMware Workstation). Type 1 thay thế cả OS.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">12. An accounting application runs only on Windows XP, but all office PCs now run Windows 11. Which of the following is the BEST way to keep using the application?</span>
+        <span class="vi-t">Ứng dụng kế toán chỉ chạy trên Windows XP, nhưng mọi PC văn phòng đã lên Windows 11. Cách TỐT NHẤT để tiếp tục dùng nó?</span></p>
+      <ol class="opts"><li>Run it in a container</li><li>Install it directly on Linux</li><li>Upgrade XP to Windows 11</li><li>Run XP in a VM</li><li>Run it inside a web browser's private mode</li></ol>
+      <p class="why">Legacy OS → máy ảo. Container dùng chung kernel của host nên không chạy được hệ điều hành khác.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">13. A startup wants to upload its web application code and have the provider manage the servers, operating system, and runtime. Which cloud service model fits BEST?</span>
+        <span class="vi-t">Startup muốn tải code ứng dụng web lên và để nhà cung cấp lo máy chủ, hệ điều hành, runtime. Mô hình dịch vụ cloud nào phù hợp NHẤT?</span></p>
+      <ol class="opts"><li>Platform as a service</li><li>Infrastructure as a service</li><li>Software as a service</li><li>A community cloud model</li><li>On-premises virtualization</li></ol>
+      <p class="why">PaaS: bạn chỉ lo code và dữ liệu. IaaS: còn phải quản OS. SaaS: dùng ứng dụng có sẵn.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">14. An online store automatically adds servers during a holiday sale and removes them when traffic drops. Which cloud characteristic does this describe?</span>
+        <span class="vi-t">Cửa hàng online tự thêm máy chủ dịp sale lễ và bớt đi khi lượng truy cập giảm. Đây là đặc tính cloud nào?</span></p>
+      <ol class="opts"><li>Multitenancy</li><li>Ingress</li><li>Elasticity</li><li>Availability</li><li>Egress</li></ol>
+      <p class="why">Elasticity = co giãn tài nguyên theo nhu cầu; trả tiền theo mức dùng (metered).</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">15. A hypervisor installation fails with a message that hardware virtualization is not available, although the CPU supports it. What should the technician do?</span>
+        <span class="vi-t">Cài hypervisor thất bại, báo không có ảo hoá phần cứng, dù CPU có hỗ trợ. Kỹ thuật viên nên làm gì?</span></p>
+      <ol class="opts"><li>Enable Secure Boot mode</li><li>Enable VT-x in UEFI</li><li>Clear the TPM chip</li><li>Set a supervisor password</li><li>Add more RAM</li></ol>
+      <p class="why">Intel VT-x / AMD-V thường tắt sẵn trong UEFI (Bài 07).</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">16. A user taps a phone on a store's card terminal to pay. Which wireless technology is being used?</span>
+        <span class="vi-t">Người dùng chạm điện thoại vào máy POS của cửa hàng để thanh toán. Công nghệ không dây nào đang được dùng?</span></p>
+      <ol class="opts"><li>Bluetooth</li><li>RFID</li><li>Wi-Fi</li><li>NFC</li><li>GPS</li></ol>
+      <p class="why">NFC tầm vài cm (Bài 03). RFID là công nghệ gốc của NFC nhưng dùng cho thẻ kho, thẻ ra vào tầm xa hơn.</p>
+    </div>
+  </div>
+
+  <div class="callout ok">
+    <p><strong>Bạn đã thắng khi:</strong> xếp đúng 5 bước ghép nối Bluetooth, làm hết năm bộ thẻ, quiz đúng ≥ 14/16.
+    Học xong bài này: làm bài kiểm tra chương Mobile + Virtualization &amp; Cloud (sẽ soạn ngay khi bạn báo xong).</p>
+  </div>
+
+  <div class="results-export"></div>
+
+  <h2><span class="num">8</span>Nguồn chính nên xem</h2>
+  <p>
+    Professor Messer 1.1 – 1.3 và 4.1 – 4.2 (~82 phút). Ưu tiên
+    <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/laptop-hardware-220-1201/">Laptop Hardware (16:42)</a></strong>,
+    <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/virtualization-services-220-1201/">Virtualization Services (11:23)</a></strong>,
+    <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/cloud-models-220-1201/">Cloud Models (9:48)</a></strong>;
+    sau đó <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/mobile-device-networks-220-1201/">Mobile Device Networks (10:14)</a>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/mobile-device-management-220-1201/">Mobile Device Management (8:31)</a>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/mobile-device-accessories-220-1201/">Mobile Device Accessories (7:18)</a>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/cloud-characteristics-220-1201/">Cloud Characteristics (6:50)</a>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/connecting-mobile-devices-220-1201/">Connecting Mobile Devices (6:08)</a>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/virtualization-concepts-220-1201/">Virtualization Concepts (5:45)</a>.
+    Bài dài: nếu thiếu giờ, xem phần ảo hoá + cloud hôm nay, phần di động sáng mai trước bài kiểm tra chương.
+  </p>
+
+  <div class="ask">
+    💬 <strong>Có chỗ nào chưa rõ?</strong> Hỏi lại thầy (Claude) ngay trong cuộc trò chuyện — ví dụ: "container khác máy ảo ở đâu?",
+    "docking station khác port replicator thế nào?".
+  </div>
+
+  <nav class="nav-foot">
+    <a href="0008-nguon-may-in.html">← Bài 08 · Bộ nguồn, máy in</a>
+    <a href="../tests/c1-1-4-mobile-cloud.html">📝 Kiểm tra chương Mobile + Virtualization &amp; Cloud</a>
+    <a href="0010-xu-ly-su-co-phan-cung.html">Bài 10 · Xử lý sự cố phần cứng →</a>
+  </nav>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+
+<script src="../assets/results.js?v=8"></script>
+<script src="../assets/quiz.js?v=7"></script>
+<script src="../assets/data-motherboard.js"></script>
+<script src="../assets/data-power-printers.js?v=2"></script>
+<script src="../assets/data-mobile-cloud.js"></script>
+<script src="../assets/data-weak.js?v=34"></script>
+<script src="../assets/drill.js?v=11"></script>
+<script src="../assets/order.js?v=7"></script>
+<script src="../assets/figures.js?v=35"></script>
+<script>
+  Drill.mount(document.getElementById("warmup"), { modes: { "Review · điểm yếu + Bài 07–08": Drill.mix([
+    [WEAK_CARDS, 8], [POWER_PRINTER_DECKS, 3], [MOTHERBOARD_DECKS, 1]
+  ]) } });
+  Order.mount(document.getElementById("btpair"), {
+    label: "Ghép nối Bluetooth",
+    prompt: "Put the Bluetooth pairing steps in order.",
+    vi: "Xếp các bước ghép nối Bluetooth theo đúng thứ tự.",
+    items: BT_PAIR_STEPS
+  });
+  Drill.mount(document.getElementById("drill"), { modes: MOBILE_CLOUD_DECKS });
+</script>
+<script src="../assets/data-notebook.js?v=9"></script>
+<script src="../assets/notebook.js?v=2"></script>
+<script src="../assets/data-scenes-1.js?v=1"></script>
+<script src="../assets/scene.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

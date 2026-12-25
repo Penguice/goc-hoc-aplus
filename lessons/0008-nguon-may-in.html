@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 08 · Bộ nguồn, máy in đa năng và bảo trì máy in — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/scene.css?v=3">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<script src="../assets/lang.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+
+  <p class="kicker">Bài 08 · Core 1 (220-1201) · Objectives 3.6 – 3.8 · ~45 phút</p>
+  <h1>Bộ nguồn và máy in: chọn đúng, cài đúng, bảo trì đúng</h1>
+  <p class="lede">"Máy mới lắp card đồ hoạ thì tắt ngang", "máy in chung cả phòng in lung tung", "bản in mờ dần" — ba tình huống helpdesk gặp hằng tuần. Bài này khép lại domain Hardware (25%).</p>
+  <div class="meta">
+    <span>Kỹ năng: chọn bộ nguồn theo tải; cấu hình máy in dùng chung an toàn; chọn đúng việc bảo trì cho từng loại máy in</span>
+    <span><a href="../reference/nguon-may-in.html">Bảng tra Bài 08</a></span>
+    <span><a href="../reference/lo-trinh-30-ngay.html">Lộ trình</a></span>
+  </div>
+
+  <h2><span class="num">0</span>Khởi động: thẻ đang yếu (5 phút)</h2>
+  <p>12 thẻ trộn, ưu tiên những thẻ bạn đang yếu. Gõ từ trí nhớ, đừng mở lại bài cũ.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="warmup"></div>
+
+  <h2><span class="num">1</span>Bộ nguồn (3.6)</h2>
+  <div class="fig-row">
+    <div class="fig" data-fig="psurails" data-caption="Bộ nguồn đổi điện xoay chiều (AC) từ ổ cắm thành các mức một chiều (DC)"></div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td class="port">Điện vào</td><td><strong>110–120 VAC</strong> (Mỹ, Canada, 60 Hz) · <strong>220–240 VAC</strong> (châu Âu, 50 Hz). Bộ nguồn mới tự nhận điện áp; đời cũ có công tắc 120/230 V — <strong>để 120 V mà cắm vào 230 V là cháy</strong>.</td></tr>
+      <tr><td class="port">Điện ra</td><td><strong>+12 V</strong>: card PCIe (đồ hoạ), ổ đĩa · <strong>+5 V</strong>: linh kiện bo mạch đời cũ · <strong>+3.3 V</strong>: M.2, RAM, bo mạch mới · +5 V standby: giữ điện để bật máy qua mạng/nút nguồn.</td></tr>
+      <tr><td class="port">20+4 chân</td><td>Đầu chính 24 chân; cắm được bo 20 chân bằng cách bỏ trống 4 chân cuối. Có khấc, chỉ cắm một chiều.</td></tr>
+      <tr><td class="port">Redundant</td><td>Máy chủ có <strong>hai bộ nguồn</strong>, mỗi bộ gánh được 100% tải (bình thường chạy ~50%); <strong>thay nóng</strong> không cần tắt máy.</td></tr>
+      <tr><td class="port">Modular</td><td><em>Fixed</em>: dây gắn liền · <em>hybrid</em>: một phần tháo được · <em>fully modular</em>: chỉ cắm dây cần dùng — gọn, thoáng gió.</td></tr>
+      <tr><td class="port">Công suất</td><td>Watt = volt × ampe. Cộng công suất tối đa của mọi linh kiện; chọn bộ nguồn <strong>dư khoảng 50%</strong> so với tổng hiện tại để nâng cấp sau.</td></tr>
+      <tr><td class="port">Hiệu suất</td><td>Đổi AC → DC mất một phần thành nhiệt (hiệu suất ~80–96%). Chứng nhận <strong>80 Plus</strong>: 80 Plus &lt; Bronze &lt; Silver &lt; Gold &lt; Platinum &lt; <strong>Titanium</strong>.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/computer-power-220-1201/">Computer Power – 220-1201 (3.6)</a>.</p>
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/psu-atx.jpg"><img src="../assets/img/psu-atx.jpg" alt="Bộ nguồn ATX — Hộp kim loại có quạt; bên trong đổi AC thành các mức DC." loading="lazy"></a><figcaption><strong>Bộ nguồn ATX</strong>Hộp kim loại có quạt; bên trong đổi AC thành các mức DC.<span class="credit">Ảnh: Dmitry Makeev · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:ATX_Computer_power_supply_unit.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/psu-modular-vs-fixed.jpg"><img src="../assets/img/psu-modular-vs-fixed.jpg" alt="Modular (trái) và fixed (phải) — Modular chỉ cắm dây cần dùng; fixed có cả bó dây gắn liền." loading="lazy"></a><figcaption><strong>Modular (trái) và fixed (phải)</strong>Modular chỉ cắm dây cần dùng; fixed có cả bó dây gắn liền.<span class="credit">Ảnh: Ni-sama · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Modular_vs_non-modular_PSU.JPG">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+
+  <h2><span class="num">2</span>Triển khai máy in đa năng (3.7)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Vị trí</td><td>Ngoài lối đi, ai cũng tới được; cần điện và thường cần dây mạng.</td></tr>
+      <tr><td class="port">Driver</td><td>Đúng model, đúng hệ điều hành, <strong>đúng số bit</strong> (32/64). Ngôn ngữ in: <strong>PCL</strong> (Hewlett-Packard) hoặc <strong>PostScript</strong> (Adobe) — chọn driver khớp ngôn ngữ máy in hỗ trợ.</td></tr>
+      <tr><td class="port">Firmware</td><td>"Hệ điều hành" bên trong máy in; cập nhật để sửa lỗi, thêm tính năng — tải từ trang hãng, làm theo hướng dẫn của đúng model.</td></tr>
+      <tr><td class="port">Kết nối</td><td>USB (đầu Type-B hoặc USB-C phía máy in) · Ethernet RJ45 · Wi-Fi: <strong>infrastructure</strong> (qua access point, cả mạng dùng được) hoặc <strong>ad hoc</strong> (nối thẳng một máy) · Bluetooth (tầm gần).</td></tr>
+      <tr><td class="port">Dùng chung</td><td><em>Printer share</em> từ một PC: PC đó tắt là không in được. <strong>Print server</strong> (tích hợp trong máy in hoặc thiết bị riêng) tránh được việc này, có giao diện web quản lý hàng đợi.</td></tr>
+      <tr><td class="port">Thiết lập</td><td><strong>Duplex</strong> (in hai mặt) · <strong>orientation</strong> (dọc/ngang) · <strong>tray</strong> (khay giấy, phong bì) · <strong>quality</strong> (độ phân giải như 600 × 600 dpi, màu hay đen trắng, chế độ tiết kiệm mực).</td></tr>
+    </tbody>
+  </table>
+  <h3>Bảo mật máy in dùng chung</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">User authentication</td><td>Phân quyền theo người dùng/nhóm: ai được in, ai được quản lý máy in.</td></tr>
+      <tr><td class="port">Badging</td><td>Lệnh in <strong>chờ</strong> cho tới khi người dùng <strong>quẹt thẻ</strong> tại máy in.</td></tr>
+      <tr><td class="port">Secured print</td><td>Người dùng nhập <strong>PIN/mật mã tại máy in</strong> rồi bản in mới ra.</td></tr>
+      <tr><td class="port">Audit logs</td><td>Nhật ký ai in gì — trong máy in hoặc hệ điều hành (Windows: Event Viewer).</td></tr>
+    </tbody>
+  </table>
+  <h3>Quét tài liệu</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">Email</td><td>Hợp file quét nhỏ.</td></tr>
+      <tr><td class="port">SMB</td><td>"Scan to folder": gửi vào thư mục chia sẻ Windows — hợp file lớn (SMB = cổng 445, Bài 01).</td></tr>
+      <tr><td class="port">Cloud</td><td>Gửi lên Google Drive, Dropbox…</td></tr>
+      <tr><td class="port">ADF · flatbed</td><td><strong>ADF</strong>: nạp nhiều trang, quét một lượt · <strong>flatbed</strong>: đặt từng trang lên mặt kính.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/multifunction-devices-220-1201/">Multifunction Devices – 220-1201 (3.7)</a>.</p>
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/mfd-office.jpg"><img src="../assets/img/mfd-office.jpg" alt="Máy in đa năng văn phòng — In, quét, sao chụp; khay ADF ở trên cùng." loading="lazy"></a><figcaption><strong>Máy in đa năng văn phòng</strong>In, quét, sao chụp; khay ADF ở trên cùng.<span class="credit">Ảnh: Raimond Spekking · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Xerox_WorkCentre_6605_-7610.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/mfd-adf.jpg"><img src="../assets/img/mfd-adf.jpg" alt="ADF (automatic document feeder) — Nạp nhiều trang để quét một lượt." loading="lazy"></a><figcaption><strong>ADF (automatic document feeder)</strong>Nạp nhiều trang để quét một lượt.<span class="credit">Ảnh: Raimond Spekking · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Xerox_WorkCentre_6605_-_ADF_unit-0102.jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+
+  <h2><span class="num">3</span>Bảo trì từng loại máy in (3.8)</h2>
+  <div class="scene wide" data-scene="printers"></div>
+  <div class="callout">
+    <p><strong>Khác bản đề cũ:</strong> đề cương V15 <em>không còn</em> hỏi quy trình in laser 7 bước — chỉ hỏi <strong>bảo trì</strong>. Nếu tài liệu cũ dạy "processing, charging, exposing…", bạn có thể bỏ qua phần đó.</p>
+  </div>
+  <table class="free">
+    <thead><tr><th>Loại</th><th>Đặc điểm nhận ra</th><th>Bảo trì theo đề cương</th></tr></thead>
+    <tbody>
+      <tr><td class="port">Laser</td><td>Dùng toner (bột mịn) và fuser nóng; in nhanh, văn phòng</td><td><strong>Thay toner</strong> · <strong>maintenance kit</strong> (con lăn, fuser) theo bộ đếm trang rồi reset bộ đếm · <strong>calibrate</strong> mật độ mực · <strong>clean</strong></td></tr>
+      <tr><td class="port">Inkjet</td><td>Hộp mực CMYK, đầu phun rất nhỏ, con lăn và bộ kéo giấy; rẻ, màu đẹp, mực đắt và dễ tắc</td><td><strong>Làm sạch đầu phun</strong> (vệt màu = đầu phun bẩn) · <strong>thay hộp mực</strong> · <strong>calibrate/căn màu</strong> · <strong>gỡ kẹt giấy</strong></td></tr>
+      <tr><td class="port">Thermal</td><td>Không mực: <strong>nhiệt</strong> làm đen <strong>giấy cảm nhiệt</strong>; hoá đơn, nhãn ship; êm</td><td><strong>Thay cuộn giấy</strong> (đúng loại giấy nhiệt) · <strong>lau bộ phận nhiệt bằng IPA</strong> · <strong>dọn bụi giấy</strong></td></tr>
+      <tr><td class="port">Impact</td><td>Kim đập qua <strong>ruy băng</strong> mực; in được <strong>giấy nhiều liên</strong>; ồn, kéo giấy bằng tractor feed</td><td><strong>Thay ruy băng</strong> (bản in mờ) · <strong>thay đầu in</strong> (để nguội trước) · <strong>thay/căn giấy</strong></td></tr>
+    </tbody>
+  </table>
+  <h3>An toàn và vệ sinh</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">Laser</td><td>Tắt máy trước khi thay toner/kit · <strong>fuser rất nóng</strong>, để nguội · toner dính da rửa <strong>nước lạnh</strong> (nước nóng làm toner chảy) · <strong>không dùng khí nén</strong> bên trong (toner bay khắp nơi) — dùng máy hút chuyên cho toner · lau bằng nước hoặc IPA, không dùng hoá chất mạnh.</td></tr>
+      <tr><td class="port">Thermal</td><td>Không dùng máy hút bụi thường (tĩnh điện hại linh kiện); dùng khí nén ở ngoài trời hoặc khăn ẩm.</td></tr>
+      <tr><td class="port">Impact</td><td>Đầu in nóng khi chạy — để nguội; thay ruy băng cùng lúc cho bản in đẹp nhất.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: Professor Messer 220-1201 (3.8) —
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/laser-printer-maintenance-220-1201/">Laser Printer Maintenance</a>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/inkjet-printers-220-1201/">Inkjet Printers</a>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/inkjet-printer-maintenance-220-1201/">Inkjet Printer Maintenance</a>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/thermal-printers-220-1201/">Thermal Printers</a>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/thermal-printer-maintenance-220-1201/">Thermal Printer Maintenance</a>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/impact-printers-220-1201/">Impact Printers</a>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/impact-printer-maintenance-220-1201/">Impact Printer Maintenance</a>.</p>
+  <div class="gallery">
+    <figure class="photo"><a href="../assets/img/laser-toner.jpg"><img src="../assets/img/laser-toner.jpg" alt="Hộp toner laser màu — Mỗi màu một hộp, lắp đúng khe màu." loading="lazy"></a><figcaption><strong>Hộp toner laser màu</strong>Mỗi màu một hộp, lắp đúng khe màu.<span class="credit">Ảnh: W.carter · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Four_Samsung_laser_toner_cartridges_front_view.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/inkjet-open.jpg"><img src="../assets/img/inkjet-open.jpg" alt="Máy in phun mở nắp — Bốn hộp mực đen, cyan, magenta, vàng trên đầu phun." loading="lazy"></a><figcaption><strong>Máy in phun mở nắp</strong>Bốn hộp mực đen, cyan, magenta, vàng trên đầu phun.<span class="credit">Ảnh: André Karwath aka Aka · CC BY-SA 2.5 · <a href="https://commons.wikimedia.org/wiki/File:Canon_S520_ink_jet_printer_-_opened_(cropped).jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/inkjet-cartridges.jpg"><img src="../assets/img/inkjet-cartridges.jpg" alt="Hộp mực in phun — Nhựa — thay xong nên tái chế." loading="lazy"></a><figcaption><strong>Hộp mực in phun</strong>Nhựa — thay xong nên tái chế.<span class="credit">Ảnh: DragonLord · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Epson_ink_cartridges.JPG">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/thermal-label-printer.jpg"><img src="../assets/img/thermal-label-printer.jpg" alt="Máy in nhiệt (in nhãn) — Không dùng mực; cần giấy cảm nhiệt." loading="lazy"></a><figcaption><strong>Máy in nhiệt (in nhãn)</strong>Không dùng mực; cần giấy cảm nhiệt.<span class="credit">Ảnh: TaurusEmerald · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Zebra_LP_2824_Plus_Printer.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/impact-printer.jpg"><img src="../assets/img/impact-printer.jpg" alt="Máy in kim (impact) in hoá đơn — Ồn, in được giấy nhiều liên." loading="lazy"></a><figcaption><strong>Máy in kim (impact) in hoá đơn</strong>Ồn, in được giấy nhiều liên.<span class="credit">Ảnh: Dinkun Chen · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:EPSON_IMPACT_DOT_MATRIX_RECEIPT_PRINTER.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/impact-printhead.jpg"><img src="../assets/img/impact-printhead.jpg" alt="Đầu in kim, phóng to — Hàng kim nhỏ đập qua ruy băng; đầu bút chì để so tỉ lệ." loading="lazy"></a><figcaption><strong>Đầu in kim, phóng to</strong>Hàng kim nhỏ đập qua ruy băng; đầu bút chì để so tỉ lệ.<span class="credit">Ảnh: Hinnerk R (Hinnerk Rümenapf) · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:9_nadel_druckkopf-star_nl10--hinnerk_ruemenapf_vs01-p50.jpg">Wikimedia Commons</a></span></figcaption></figure>
+    <figure class="photo"><a href="../assets/img/tractor-paper.jpg"><img src="../assets/img/tractor-paper.jpg" alt="Giấy liên tục (tractor feed) — Hàng lỗ hai bên để bánh răng kéo giấy." loading="lazy"></a><figcaption><strong>Giấy liên tục (tractor feed)</strong>Hàng lỗ hai bên để bánh răng kéo giấy.<span class="credit">Ảnh: Kungfuman · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Endlospapier_fan-fold_paper.jpg">Wikimedia Commons</a></span></figcaption></figure>
+  </div>
+
+  <p>Thử ngay: xếp các bước thay hộp toner máy in laser theo đúng thứ tự.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget order" id="toner"></div>
+
+  <h2><span class="num">4</span>Luyện nhớ: gõ ra, đừng nhìn</h2>
+  <p>Ba bộ thẻ: Power supply, Printers &amp; MFDs, Maintenance.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="drill"></div>
+
+  <h2><span class="num">5</span>Tình huống kiểu đề thi</h2>
+  <p>Hai câu cuối trộn kiến thức Bài 07 và Bài 01.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget quiz">
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">1. A user moved from the US to Germany with an older desktop. The power supply has a manual voltage switch set to 115 V. What should the technician do BEFORE plugging it in?</span>
+        <span class="vi-t">Người dùng chuyển từ Mỹ sang Đức, mang theo máy bàn đời cũ. Bộ nguồn có công tắc điện áp đang để 115 V. Kỹ thuật viên nên làm gì TRƯỚC KHI cắm điện?</span></p>
+      <ol class="opts">
+        <li>Set the switch to 230 V</li>
+        <li>Replace the 24-pin main power cable</li>
+        <li>Enable the redundant power supply mode</li>
+        <li>Install a new modular power cable</li><li>Reset the BIOS to its default settings</li>
+      </ol>
+      <p class="why">Đức dùng 220–240 VAC. Để 115 V mà cắm vào 230 V sẽ làm cháy bộ nguồn.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">2. After a powerful graphics card is installed, the PC shuts down whenever a game starts. Which of the following is the MOST likely cause?</span>
+        <span class="vi-t">Sau khi lắp card đồ hoạ mạnh, máy tắt ngang mỗi khi mở game. Nguyên nhân nhiều khả năng nhất?</span></p>
+      <ol class="opts">
+        <li>The printer driver is using PostScript mode</li>
+        <li>The power supply wattage is too low</li>
+        <li>The RAM is installed in one channel</li>
+        <li>The BIOS supervisor password has been set</li><li>The monitor cable is too long</li>
+      </ol>
+      <p class="why">Card đồ hoạ tải nặng lấy điện +12 V; bộ nguồn không đủ công suất sẽ sập khi tải tăng. Chọn nguồn dư ~50%.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">3. A server must stay online even if one power supply fails, and the failed unit must be replaceable without shutting down. Which of the following is required?</span>
+        <span class="vi-t">Máy chủ phải chạy tiếp khi một bộ nguồn hỏng, và bộ hỏng phải thay được mà không tắt máy. Cần gì?</span></p>
+      <ol class="opts"><li>Modular power supply</li><li>80 Plus Titanium unit</li><li>Redundant power supplies</li><li>Higher input voltage</li><li>Larger case fans</li></ol>
+      <p class="why">Redundant PSU: hai bộ, mỗi bộ gánh được toàn tải, thay nóng.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">4. A shared office printer is attached by USB to one employee's PC. Nobody can print when that PC is turned off. Which of the following is the BEST solution?</span>
+        <span class="vi-t">Máy in dùng chung cắm USB vào PC của một nhân viên. Khi PC đó tắt thì không ai in được. Giải pháp TỐT NHẤT?</span></p>
+      <ol class="opts"><li>Enable duplex printing mode</li><li>Update the printer firmware</li><li>Switch to ad hoc</li><li>Use a print server</li><li>Replace the USB cable with a longer one</li></ol>
+      <p class="why">Print server (tích hợp hoặc riêng) cho máy in hoạt động độc lập, không phụ thuộc một PC.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">5. Confidential HR documents are being picked up from the shared printer by the wrong people. The HR manager wants pages to print only after she is standing at the printer. Which feature should be configured?</span>
+        <span class="vi-t">Tài liệu mật của phòng nhân sự bị người khác lấy nhầm ở máy in chung. Trưởng phòng muốn bản in chỉ ra khi cô ấy đứng tại máy in. Nên cấu hình tính năng nào?</span></p>
+      <ol class="opts"><li>Secured print with a PIN</li><li>Duplex printing on all trays</li><li>Landscape orientation for all jobs</li><li>Lower print quality for HR</li><li>Toner-save mode on all trays</li></ol>
+      <p class="why">Secured print (nhập PIN tại máy) hoặc badging (quẹt thẻ) giữ lệnh in cho tới khi người dùng có mặt.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">6. A new printer prints pages of random symbols from one application. The printer supports PostScript, but the PC uses a PCL driver for a different model. What should the technician do FIRST?</span>
+        <span class="vi-t">Máy in mới in ra toàn ký tự lạ. Máy in hỗ trợ PostScript, nhưng PC đang dùng driver PCL của model khác. Kỹ thuật viên nên làm gì TRƯỚC?</span></p>
+      <ol class="opts"><li>Replace the empty toner cartridge</li><li>Install the correct model driver</li><li>Clean the fuser with water</li><li>Apply the printer maintenance kit</li><li>Print from a different paper tray</li></ol>
+      <p class="why">Ký tự lạ = driver sai ngôn ngữ/model. Cài đúng driver cho model và hệ điều hành.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">7. A user needs to scan a 60-page contract into a single file without placing each page on the glass. Which scanner feature should be used?</span>
+        <span class="vi-t">Người dùng cần quét hợp đồng 60 trang thành một file mà không phải đặt từng trang lên kính. Dùng tính năng nào?</span></p>
+      <ol class="opts"><li>Flatbed scanner glass</li><li>Badge release printing</li><li>Automatic document feeder</li><li>Printer audit logs</li><li>Duplexing unit</li></ol>
+      <p class="why">ADF nạp nhiều trang, quét một lượt. Flatbed là đặt từng trang.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">8. A laser printer's display reports that its page count has reached the manufacturer's service interval. Which of the following should the technician do?</span>
+        <span class="vi-t">Màn hình máy in laser báo bộ đếm trang đã tới mốc bảo trì của hãng. Kỹ thuật viên nên làm gì?</span></p>
+      <ol class="opts">
+        <li>Replace both the ribbon and the printhead</li>
+        <li>Clean the heating element using IPA solution</li>
+        <li>Load a roll of special heat-sensitive paper</li>
+        <li>Install a maintenance kit and reset counter</li><li>Turn the printer off and on once a week</li>
+      </ol>
+      <p class="why">Laser: maintenance kit (con lăn, fuser) theo bộ đếm trang, lắp xong reset bộ đếm. Ruy băng là máy in kim, IPA/giấy nhiệt là máy in nhiệt.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">9. Output from an inkjet printer shows horizontal streaks of color across the page. Which of the following should be done FIRST?</span>
+        <span class="vi-t">Bản in phun có các vệt màu chạy ngang trang. Nên làm gì TRƯỚC TIÊN?</span></p>
+      <ol class="opts"><li>Clean the printheads</li><li>Replace the fuser</li><li>Replace the ribbon</li><li>Reset page counter</li><li>Replace the transfer belt</li></ol>
+      <p class="why">Vệt màu = mực còn bám trên đầu phun → chạy chu trình làm sạch đầu phun.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">10. A store's receipt printer prints faint, patchy receipts even with a new paper roll. Which maintenance step is MOST appropriate?</span>
+        <span class="vi-t">Máy in hoá đơn của cửa hàng in mờ, chỗ đậm chỗ nhạt dù đã thay cuộn giấy mới. Bước bảo trì phù hợp NHẤT?</span></p>
+      <ol class="opts">
+        <li>Replace the toner cartridge</li>
+        <li>Clean the heating element</li>
+        <li>Replace the ink ribbon</li>
+        <li>Calibrate the color heads</li><li>Replace the fuser assembly</li>
+      </ol>
+      <p class="why">Máy in nhiệt: lau bộ phận nhiệt bằng IPA, dọn bụi giấy. Không có toner, ruy băng hay mực màu.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">11. A warehouse must print delivery forms that produce two carbon-style copies in a single pass. Which type of printer is required?</span>
+        <span class="vi-t">Kho hàng cần in phiếu giao hàng ra luôn hai bản sao kiểu giấy than trong một lần in. Cần loại máy in nào?</span></p>
+      <ol class="opts"><li>Thermal</li><li>Inkjet</li><li>Impact</li><li>Laser</li><li>LED</li></ol>
+      <p class="why">Máy in kim (impact) đập lực qua ruy băng nên in được giấy nhiều liên.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">12. While replacing a cartridge, a technician gets toner on a coworker's hand. How should the toner be removed?</span>
+        <span class="vi-t">Kỹ thuật viên làm toner dính tay đồng nghiệp khi thay hộp mực. Nên rửa thế nào?</span></p>
+      <ol class="opts">
+        <li>Use hot water and soap</li>
+        <li>Blow it off with air</li>
+        <li>Wipe it with the fuser</li>
+        <li>Rinse it with cold water</li><li>Use a household vacuum cleaner</li>
+      </ol>
+      <p class="why">Nước lạnh — nước nóng làm toner chảy ra, khó rửa. Không thổi khí (toner bay khắp nơi).</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">13. A technician replacing a PSU sees that the motherboard has a 20-pin main power socket, but the new PSU has a 24-pin cable. What should the technician do?</span>
+        <span class="vi-t">Thay bộ nguồn, kỹ thuật viên thấy bo mạch có ổ cắm nguồn chính 20 chân nhưng bộ nguồn mới có dây 24 chân. Nên làm gì?</span></p>
+      <ol class="opts">
+        <li>Connect it, leaving four pins unused</li>
+        <li>Buy a new 24-pin motherboard first</li>
+        <li>Use the 8-pin PCIe cable instead</li>
+        <li>Connect it through a Molex adapter</li><li>Cut four wires off the 24-pin cable</li>
+      </ol>
+      <p class="why">Dây 20+4: cắm 20 chân, bỏ trống 4 chân cuối (Bài 07–08).</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">14. Scans from the copier must be saved directly to a shared folder on a Windows file server. Which port must be open between the copier and the server?</span>
+        <span class="vi-t">File quét từ máy photocopy phải lưu thẳng vào thư mục chia sẻ trên file server Windows. Cổng nào phải thông giữa máy photocopy và server?</span></p>
+      <ol class="opts"><li>TCP 389</li><li>TCP 445</li><li>TCP 25</li><li>TCP 3389</li><li>TCP 143</li></ol>
+      <p class="why">Scan to folder dùng SMB = TCP 445. 389 là LDAP, 25 là SMTP (scan to email).</p>
+    </div>
+  </div>
+
+  <div class="callout ok">
+    <p><strong>Bạn đã thắng khi:</strong> xếp đúng các bước thay toner, làm hết ba bộ thẻ, quiz đúng ≥ 12/14.
+    Học xong bài này là xong domain Hardware: làm <a href="../tests/c1-3-hardware.html">bài kiểm tra chương Hardware</a> (toàn bộ 67 câu) đầu buổi sau, rồi sang <a href="0009-di-dong-ao-hoa-cloud.html">Bài 09</a>.</p>
+  </div>
+
+  <div class="results-export"></div>
+
+  <h2><span class="num">6</span>Nguồn chính nên xem</h2>
+  <p>
+    Professor Messer 3.6 – 3.8 (~62 phút). Ưu tiên
+    <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/computer-power-220-1201/">Computer Power (15:31)</a></strong>,
+    <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/multifunction-devices-220-1201/">Multifunction Devices (14:25)</a></strong>,
+    <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/laser-printer-maintenance-220-1201/">Laser Printer Maintenance (7:30)</a>;
+    các video máy in phun, nhiệt, kim mỗi video chỉ 3–6 phút.
+  </p>
+
+  <div class="ask">
+    💬 <strong>Có chỗ nào chưa rõ?</strong> Hỏi lại thầy (Claude) ngay trong cuộc trò chuyện — ví dụ: "PCL khác PostScript ở đâu?",
+    "tính công suất bộ nguồn thế nào?".
+  </div>
+
+  <nav class="nav-foot">
+    <a href="0007-bo-mach-cpu-bios.html">← Bài 07 · Bo mạch, CPU, BIOS</a>
+    <a href="../tests/c1-3-hardware.html">📝 Kiểm tra chương Hardware →</a>
+  </nav>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+
+<script src="../assets/results.js?v=8"></script>
+<script src="../assets/quiz.js?v=7"></script>
+<script src="../assets/data-ram-storage.js"></script>
+<script src="../assets/data-motherboard.js"></script>
+<script src="../assets/data-power-printers.js?v=2"></script>
+<script src="../assets/data-weak.js?v=34"></script>
+<script src="../assets/drill.js?v=11"></script>
+<script src="../assets/order.js?v=7"></script>
+<script src="../assets/figures.js?v=35"></script>
+<script>
+  Drill.mount(document.getElementById("warmup"), { modes: { "Review · điểm yếu + Bài 06–07": Drill.mix([
+    [WEAK_CARDS, 6], [MOTHERBOARD_DECKS, 4], [RAM_STORAGE_DECKS, 2]
+  ]) } });
+  Order.mount(document.getElementById("toner"), {
+    label: "Thay toner máy in laser",
+    prompt: "Put the steps for replacing a laser toner cartridge in order.",
+    vi: "Xếp các bước thay hộp toner máy in laser theo đúng thứ tự.",
+    items: TONER_STEPS
+  });
+  Drill.mount(document.getElementById("drill"), { modes: POWER_PRINTER_DECKS });
+</script>
+<script src="../assets/data-notebook.js?v=9"></script>
+<script src="../assets/notebook.js?v=2"></script>
+<script src="../assets/data-scenes-1.js?v=1"></script>
+<script src="../assets/scene.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

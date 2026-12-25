@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theo dõi objectives — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<style>
+  .dom { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 2.2rem 0 .2rem; font-family: var(--sans); }
+  .dom h3 { margin: 0; }
+  .dom .w { font-family: var(--mono); font-size: .85rem; color: var(--accent); font-weight: 600; white-space: nowrap; }
+  .checklist .n { font-family: var(--mono); font-size: .8rem; color: var(--accent); font-weight: 600; margin-right: .4rem; }
+  .checklist .vi { font-family: var(--sans); font-size: .92rem; }
+  .checklist .en { display: block; font-size: .8rem; line-height: 1.4; margin-top: .1rem; }
+  .checklist .d { font-family: var(--sans); font-size: .75rem; color: var(--ink-soft); }
+  .progress { font-family: var(--sans); font-size: .9rem; font-weight: 600; }
+  .exam-head { margin-top: 3.5rem; }
+</style>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+  <p class="kicker">Tra cứu · Đề cương chính thức V15 (v4.0)</p>
+  <h1>63 objectives cần làm chủ</h1>
+  <p class="lede">Tích một mục khi bạn tự giải thích được nó mà không nhìn tài liệu — không phải khi bạn vừa xem xong video.</p>
+  <p class="progress" id="progress" aria-live="polite"></p>
+
+  <div class="callout">
+    <p><strong>Hai điều khác tài liệu cũ:</strong> (1) Quy trình xử lý sự cố 6 bước <em>không</em> còn được thi ở Core 1.
+    (2) Quy trình gỡ malware ở Core 2 · 2.6 có <strong>10 bước</strong> và được thi theo thứ tự.
+    Tài liệu luyện thi cho 220-1101/1102 vẫn hữu ích nhưng hãy đối chiếu với trang này.</p>
+  </div>
+
+  <div id="out"></div>
+
+  <p class="side" style="float:none;width:auto;margin:2.5rem 0 0">
+    Nguồn: CompTIA A+ Core 1 (220-1201) và Core 2 (220-1202) V15 Exam Objectives, Document Version 4.0 —
+    bản PDF lưu ở thư mục <code>docs/</code>. Phần tiếng Việt là tóm tắt; câu tiếng Anh là tiêu đề nguyên văn.
+    Xem thêm <a href="lo-trinh-30-ngay.html">Lộ trình ôn thi</a>.
+  </p>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+
+<script>
+// [objective, Vietnamese summary, official English title, optional lesson link]
+const EXAMS = [
+  { code: "Core 1 (220-1201)", pass: "675/900", id: "c1", domains: [
+    { name: "1.0 Mobile Devices", w: "13%", items: [
+      ["1.1", "Theo dõi phần cứng thiết bị di động & kỹ thuật thay thế", "Given a scenario, monitor mobile device hardware and use appropriate replacement techniques.", "../lessons/0009-di-dong-ao-hoa-cloud.html"],
+      ["1.2", "Phụ kiện và cách kết nối thiết bị di động", "Compare and contrast accessories and connectivity options for mobile devices.", "../lessons/0009-di-dong-ao-hoa-cloud.html"],
+      ["1.3", "Cấu hình kết nối mạng di động & hỗ trợ ứng dụng", "Given a scenario, configure basic mobile device network connectivity and provide application support.", "../lessons/0009-di-dong-ao-hoa-cloud.html"]
+    ]},
+    { name: "2.0 Networking", w: "23%", items: [
+      ["2.1", "Cổng, giao thức, TCP vs UDP", "Compare and contrast Transmission Control Protocol (TCP) and User Datagram Protocol (UDP) ports, protocols, and their purposes.", "../lessons/0001-cong-va-giao-thuc.html"],
+      ["2.2", "Công nghệ không dây (băng tần, kênh, 802.11, Bluetooth, NFC, RFID)", "Explain wireless networking technologies.", "../lessons/0003-wifi-va-dich-vu-mang.html"],
+      ["2.3", "Dịch vụ do máy chủ mạng cung cấp", "Summarize services provided by networked hosts.", "../lessons/0003-wifi-va-dich-vu-mang.html"],
+      ["2.4", "Khái niệm cấu hình mạng (bản ghi DNS, DHCP, VLAN, VPN)", "Explain common network configuration concepts.", "../lessons/0002-dns-dhcp-vlan-vpn.html"],
+      ["2.5", "Thiết bị mạng phần cứng", "Compare and contrast common networking hardware devices.", "../lessons/0004-thiet-bi-ip-ket-noi-cong-cu.html"],
+      ["2.6", "Cấu hình mạng SOHO có dây/không dây", "Given a scenario, configure basic wired/wireless small office/home office (SOHO) networks.", "../lessons/0004-thiet-bi-ip-ket-noi-cong-cu.html"],
+      ["2.7", "Loại kết nối Internet và loại mạng", "Compare and contrast internet connection types, network types, and their characteristics.", "../lessons/0004-thiet-bi-ip-ket-noi-cong-cu.html"],
+      ["2.8", "Công cụ mạng và mục đích", "Explain networking tools and their purposes.", "../lessons/0004-thiet-bi-ip-ket-noi-cong-cu.html"]
+    ]},
+    { name: "3.0 Hardware", w: "25%", items: [
+      ["3.1", "Thành phần và thuộc tính màn hình", "Compare and contrast display components and attributes.", "../lessons/0005-man-hinh-va-cap.html"],
+      ["3.2", "Các loại cáp và đầu nối", "Summarize basic cable types and their connectors, features, and purposes.", "../lessons/0005-man-hinh-va-cap.html"],
+      ["3.3", "Đặc điểm RAM", "Compare and contrast RAM characteristics.", "../lessons/0006-ram-luu-tru-raid.html"],
+      ["3.4", "Thiết bị lưu trữ", "Compare and contrast storage devices.", "../lessons/0006-ram-luu-tru-raid.html"],
+      ["3.5", "Lắp & cấu hình bo mạch chủ, CPU, card mở rộng", "Given a scenario, install and configure motherboards, central processing units (CPUs), and add-on cards.", "../lessons/0007-bo-mach-cpu-bios.html"],
+      ["3.6", "Lắp bộ nguồn phù hợp", "Given a scenario, install the appropriate power supply.", "../lessons/0008-nguon-may-in.html"],
+      ["3.7", "Triển khai & cấu hình máy in/thiết bị đa năng", "Given a scenario, deploy and configure multifunction devices/printers and settings.", "../lessons/0008-nguon-may-in.html"],
+      ["3.8", "Bảo trì máy in", "Given a scenario, perform appropriate printer maintenance.", "../lessons/0008-nguon-may-in.html"]
+    ]},
+    { name: "4.0 Virtualization and Cloud Computing", w: "11%", items: [
+      ["4.1", "Khái niệm ảo hoá", "Explain virtualization concepts.", "../lessons/0009-di-dong-ao-hoa-cloud.html"],
+      ["4.2", "Khái niệm điện toán đám mây", "Summarize cloud computing concepts.", "../lessons/0009-di-dong-ao-hoa-cloud.html"]
+    ]},
+    { name: "5.0 Hardware and Network Troubleshooting", w: "28%", items: [
+      ["5.1", "Sửa lỗi bo mạch chủ, RAM, CPU, nguồn", "Given a scenario, troubleshoot motherboards, RAM, CPUs, and power.", "../lessons/0010-xu-ly-su-co-phan-cung.html"],
+      ["5.2", "Sửa lỗi ổ đĩa và RAID", "Given a scenario, troubleshoot drive and RAID issues.", "../lessons/0010-xu-ly-su-co-phan-cung.html"],
+      ["5.3", "Sửa lỗi video, máy chiếu, màn hình", "Given a scenario, troubleshoot video, projector, and display issues.", "../lessons/0011-xu-ly-su-co-ngoai-vi-mang.html"],
+      ["5.4", "Sửa lỗi thiết bị di động", "Given a scenario, troubleshoot common mobile device issues.", "../lessons/0011-xu-ly-su-co-ngoai-vi-mang.html"],
+      ["5.5", "Sửa lỗi mạng", "Given a scenario, troubleshoot network issues.", "../lessons/0011-xu-ly-su-co-ngoai-vi-mang.html"],
+      ["5.6", "Sửa lỗi máy in", "Given a scenario, troubleshoot printer issues.", "../lessons/0011-xu-ly-su-co-ngoai-vi-mang.html"]
+    ]}
+  ]},
+  { code: "Core 2 (220-1202)", pass: "700/900", id: "c2", domains: [
+    { name: "1.0 Operating Systems", w: "28%", items: [
+      ["1.1", "Các loại hệ điều hành và hệ thống file", "Explain common operating system (OS) types and their purposes.", "../lessons/0012-he-dieu-hanh-cai-dat-windows.html"],
+      ["1.2", "Cài đặt và nâng cấp hệ điều hành", "Given a scenario, perform OS installations and upgrades in a diverse environment.", "../lessons/0012-he-dieu-hanh-cai-dat-windows.html"],
+      ["1.3", "Tính năng các phiên bản Windows 10/11", "Compare and contrast basic features of Microsoft Windows editions.", "../lessons/0012-he-dieu-hanh-cai-dat-windows.html"],
+      ["1.4", "Tính năng và công cụ Windows", "Given a scenario, use Microsoft Windows operating system features and tools.", "../lessons/0013-cong-cu-windows-dong-lenh.html"],
+      ["1.5", "Công cụ dòng lệnh Windows", "Given a scenario, use the appropriate Microsoft command-line tools.", "../lessons/0013-cong-cu-windows-dong-lenh.html"],
+      ["1.6", "Cấu hình Windows Settings", "Given a scenario, configure Microsoft Windows settings.", "../lessons/0013-cong-cu-windows-dong-lenh.html"],
+      ["1.7", "Cấu hình mạng trên Windows client", "Given a scenario, configure Microsoft Windows networking features on a client/desktop.", "../lessons/0014-mang-windows-macos.html"],
+      ["1.8", "Tính năng và công cụ macOS", "Explain common features and tools of the macOS/desktop operating system.", "../lessons/0014-mang-windows-macos.html"],
+      ["1.9", "Tính năng và công cụ Linux", "Identify common features and tools of the Linux client/desktop operating system.", "../lessons/0015-linux-cai-ung-dung-cloud.html"],
+      ["1.10", "Cài ứng dụng theo yêu cầu", "Given a scenario, install applications according to requirements.", "../lessons/0015-linux-cai-ung-dung-cloud.html"],
+      ["1.11", "Cài & cấu hình công cụ năng suất trên cloud", "Given a scenario, install and configure cloud-based productivity tools.", "../lessons/0015-linux-cai-ung-dung-cloud.html"]
+    ]},
+    { name: "2.0 Security", w: "28%", items: [
+      ["2.1", "Các biện pháp bảo mật và mục đích", "Summarize various security measures and their purposes.", "../lessons/0016-bao-mat-co-ban-windows-wifi.html"],
+      ["2.2", "Cấu hình bảo mật Windows", "Given a scenario, configure and apply basic Microsoft Windows OS security settings.", "../lessons/0016-bao-mat-co-ban-windows-wifi.html"],
+      ["2.3", "Giao thức bảo mật không dây & phương thức xác thực", "Compare and contrast wireless security protocols and authentication methods.", "../lessons/0016-bao-mat-co-ban-windows-wifi.html"],
+      ["2.4", "Loại malware; phát hiện, gỡ bỏ, phòng ngừa", "Summarize types of malware and tools/methods for detection, removal, and prevention.", "../lessons/0017-malware-tan-cong.html"],
+      ["2.5", "Tấn công phi kỹ thuật, mối đe doạ, lỗ hổng", "Compare and contrast common social engineering attacks, threats, and vulnerabilities.", "../lessons/0017-malware-tan-cong.html"],
+      ["2.6", "Quy trình gỡ malware SOHO — 10 bước, thuộc thứ tự", "Given a scenario, implement procedures for basic small office/home office (SOHO) malware removal.", "../lessons/0018-go-malware-hardening-di-dong.html"],
+      ["2.7", "Bảo mật & hardening máy trạm", "Given a scenario, apply workstation security options and hardening techniques.", "../lessons/0018-go-malware-hardening-di-dong.html"],
+      ["2.8", "Bảo mật thiết bị di động", "Given a scenario, apply common methods for securing mobile devices.", "../lessons/0018-go-malware-hardening-di-dong.html"],
+      ["2.9", "Huỷ và thải bỏ dữ liệu", "Compare and contrast common data destruction and disposal methods.", "../lessons/0019-huy-du-lieu-soho-trinh-duyet.html"],
+      ["2.10", "Bảo mật mạng SOHO có dây/không dây", "Given a scenario, apply security settings on SOHO wireless and wired networks.", "../lessons/0019-huy-du-lieu-soho-trinh-duyet.html"],
+      ["2.11", "Cấu hình bảo mật trình duyệt", "Given a scenario, configure relevant security settings in a browser.", "../lessons/0019-huy-du-lieu-soho-trinh-duyet.html"]
+    ]},
+    { name: "3.0 Software Troubleshooting", w: "23%", items: [
+      ["3.1", "Sửa lỗi Windows", "Given a scenario, troubleshoot common Windows OS issues.", "../lessons/0020-xu-ly-su-co-phan-mem.html"],
+      ["3.2", "Sửa lỗi hệ điều hành & ứng dụng di động", "Given a scenario, troubleshoot common mobile OS and application issues.", "../lessons/0020-xu-ly-su-co-phan-mem.html"],
+      ["3.3", "Sửa lỗi bảo mật trên di động", "Given a scenario, troubleshoot common mobile OS and application security issues.", "../lessons/0020-xu-ly-su-co-phan-mem.html"],
+      ["3.4", "Sửa lỗi bảo mật trên PC", "Given a scenario, troubleshoot common personal computer (PC) security issues.", "../lessons/0020-xu-ly-su-co-phan-mem.html"]
+    ]},
+    { name: "4.0 Operational Procedures", w: "21%", items: [
+      ["4.1", "Tài liệu & hệ thống hỗ trợ (ticketing, quản lý tài sản)", "Given a scenario, implement best practices associated with documentation and support systems information management.", "../lessons/0021-ticket-thay-doi-backup-an-toan.html"],
+      ["4.2", "Quy trình quản lý thay đổi", "Given a scenario, apply change management procedures.", "../lessons/0021-ticket-thay-doi-backup-an-toan.html"],
+      ["4.3", "Sao lưu và khôi phục máy trạm", "Given a scenario, implement workstation backup and recovery methods.", "../lessons/0021-ticket-thay-doi-backup-an-toan.html"],
+      ["4.4", "Quy trình an toàn", "Given a scenario, use common safety procedures.", "../lessons/0021-ticket-thay-doi-backup-an-toan.html"],
+      ["4.5", "Tác động môi trường & kiểm soát môi trường", "Summarize environmental impacts and local environment controls.", "../lessons/0021-ticket-thay-doi-backup-an-toan.html"],
+      ["4.6", "Nội dung bị cấm, quyền riêng tư, giấy phép, chính sách", "Explain the importance of prohibited content/activity and privacy, licensing, and policy concepts.", "../lessons/0022-su-co-giao-tiep-script-tu-xa-ai.html"],
+      ["4.7", "Giao tiếp và tác phong chuyên nghiệp", "Given a scenario, use proper communication techniques and professionalism.", "../lessons/0022-su-co-giao-tiep-script-tu-xa-ai.html"],
+      ["4.8", "Cơ bản về scripting", "Explain the basics of scripting.", "../lessons/0022-su-co-giao-tiep-script-tu-xa-ai.html"],
+      ["4.9", "Công nghệ truy cập từ xa", "Given a scenario, use remote access technologies.", "../lessons/0022-su-co-giao-tiep-script-tu-xa-ai.html"],
+      ["4.10", "Khái niệm cơ bản về AI", "Explain basic concepts related to artificial intelligence (AI).", "../lessons/0022-su-co-giao-tiep-script-tu-xa-ai.html"]
+    ]}
+  ]}
+];
+
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+document.getElementById("out").innerHTML = EXAMS.map((ex) => `
+  <h2 class="exam-head">${ex.code} <span class="en" style="font-size:.85rem">· đậu ${ex.pass}</span></h2>
+  ${ex.domains.map((d) => `
+    <div class="dom"><h3>${d.name}</h3><span class="w">${d.w}</span></div>
+    <ul class="checklist" data-store="objectives">
+      ${d.items.map(([n, vi, en, link]) => `
+        <li data-id="${ex.id}-${n}"><div>
+          <span class="n">${n}</span><span class="vi">${link ? `<a href="${link}">${esc(vi)}</a>` : esc(vi)}</span>
+          <span class="en">${esc(en)}</span>
+        </div></li>`).join("")}
+    </ul>`).join("")}
+`).join("");
+
+function updateProgress() {
+  const boxes = document.querySelectorAll(".checklist input");
+  const done = [...boxes].filter((b) => b.checked).length;
+  document.getElementById("progress").textContent = `Đã làm chủ ${done}/${boxes.length} objectives`;
+}
+</script>
+<script src="../assets/checklist.js?v=2"></script>
+<script>
+  updateProgress();
+  document.addEventListener("change", updateProgress);
+</script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

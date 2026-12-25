@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 21 · Ticket, quản lý thay đổi, backup, an toàn — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/scene.css?v=3">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<script src="../assets/lang.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+
+  <p class="kicker">Bài 21 · Core 2 (220-1202) · Objectives 4.1 – 4.5 · Domain 4.0 Operational Procedures (21%) · ~75 phút</p>
+  <h1>Làm việc như một helpdesk thật: ghi ticket, xin phép trước khi đổi, sao lưu, giữ an toàn</h1>
+  <p class="lede">Domain cuối cùng không hỏi lệnh hay cổng, mà hỏi <strong>quy trình</strong>: ghi gì vào ticket, đổi hệ thống phải qua những bước nào, backup kiểu nào khôi phục nhanh,
+    và làm sao để không bị điện giật hay làm hỏng linh kiện vì tĩnh điện. Đây cũng là những việc bạn sẽ làm hằng ngày ở vị trí helpdesk.</p>
+  <div class="meta">
+    <span>Kỹ năng: điền và escalate ticket; phân biệt SOP, SLA, incident report, CMDB; xếp đúng thứ tự quy trình quản lý thay đổi; chọn kiểu backup và bản cần để khôi phục; áp dụng 3-2-1 và GFS; chọn đồ bảo hộ, bình chữa cháy, UPS hay surge suppressor</span>
+    <span><a href="../reference/ticket-thay-doi-backup-an-toan.html">Bảng tra Bài 21</a></span>
+    <span><a href="../reference/lo-trinh-30-ngay.html">Lộ trình</a></span>
+  </div>
+
+  <div class="callout">
+    <p><strong>🧠 Ba câu hỏi gỡ được phần lớn đề 4.1–4.5:</strong> (1) <strong>Đã ghi lại chưa?</strong> Ticket, ghi chú tiến độ, cách giải quyết, bài KB. (2) <strong>Đã được duyệt và có đường lui chưa?</strong> Change board duyệt, có rollback plan, đã thử trong sandbox. (3) <strong>Có an toàn không?</strong> Rút điện, đeo ESD strap, đọc SDS trước khi động vào hoá chất.</p>
+  </div>
+
+  <h2><span class="num">0</span>Khởi động: thẻ đang yếu (5 phút)</h2>
+  <p>12 thẻ trộn, ưu tiên những thẻ bạn đang yếu. Gõ từ trí nhớ, đừng mở lại bài cũ.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="warmup"></div>
+
+  <h2><span class="num">1</span>Ticket và tài liệu (4.1)</h2>
+  <div class="fig-row">
+    <div class="fig" data-fig="ticketflow" data-caption="Một ticket đi từ lúc người dùng báo tới khi thành bài KB"></div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td class="port">Ticket</td><td>Thông tin <strong>người dùng</strong> (tên, liên hệ) · <strong>thiết bị</strong> (asset tag, máy nào) · <strong>mô tả sự cố</strong> · <strong>category</strong> (phần cứng, phần mềm, mạng…) · <strong>severity</strong> (mức ảnh hưởng: một người hay cả công ty).</td></tr>
+      <tr><td class="port">Escalation levels</td><td>Tier 1 (helpdesk, việc thường gặp) → Tier 2 (chuyên sâu hơn) → Tier 3 (chuyên gia, nhà cung cấp). Không sửa được thì <strong>escalate</strong>, đừng giữ ticket.</td></tr>
+      <tr><td class="port">Clear written communication</td><td><strong>Problem description</strong> (người dùng thấy gì) → <strong>progress notes</strong> (đã thử gì, kết quả) → <strong>problem resolution</strong> (cái gì sửa được). Viết sao cho người khác đọc là làm lại được.</td></tr>
+      <tr><td class="port">Asset management</td><td><strong>Inventory list</strong> (danh sách tài sản) · <strong>CMDB</strong> (tài sản + quan hệ giữa chúng) · <strong>asset tag/ID</strong> · <strong>procurement life cycle</strong> (mua → dùng → thanh lý) · warranty, licensing · <strong>assigned users</strong>.</td></tr>
+      <tr><td class="port">Incident report</td><td>Ghi lại một sự cố <strong>sau khi xảy ra</strong>: chuyện gì, lúc nào, ảnh hưởng, đã làm gì.</td></tr>
+      <tr><td class="port">SOP</td><td>Standard operating procedure: các bước chuẩn, ví dụ cài một gói phần mềm tuỳ biến. Kèm <strong>new-user setup checklist</strong> (người mới) và <strong>end-user termination checklist</strong> (người nghỉ: khoá tài khoản, thu thiết bị).</td></tr>
+      <tr><td class="port">SLA</td><td>Service-level agreement: cam kết thời gian phản hồi, xử lý. <strong>Internal</strong> (giữa các phòng), <strong>external</strong> (với khách hàng), <strong>third-party</strong> (với nhà cung cấp).</td></tr>
+      <tr><td class="port">Knowledge base</td><td>Kho bài viết (KB article) cách sửa sự cố đã biết, cho kỹ thuật viên và cả người dùng tự tra.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">2</span>Quản lý thay đổi (4.2)</h2>
+  <div class="fig-row">
+    <div class="fig" data-fig="changeflow" data-caption="7 bước của một thay đổi: duyệt trước, thử trước, có đường lui"></div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td class="port">Rollback plan</td><td>Cách <strong>quay về trạng thái cũ</strong> nếu thay đổi lỗi. Phải có <strong>trước</strong> khi làm.</td></tr>
+      <tr><td class="port">Backup plan</td><td>Sao lưu dữ liệu và cấu hình trước khi đổi.</td></tr>
+      <tr><td class="port">Sandbox testing</td><td>Thử ở môi trường <strong>tách biệt</strong>, giống thật, không ảnh hưởng production.</td></tr>
+      <tr><td class="port">Responsible staff member</td><td>Một người được ghi tên chịu trách nhiệm cho thay đổi.</td></tr>
+      <tr><td class="port">Request form</td><td><strong>Purpose</strong> (vì sao) · <strong>scope</strong> (phạm vi: hệ thống, người dùng nào) · <strong>change type</strong> (standard, normal, emergency) · <strong>date and time</strong> (maintenance window) · affected systems, impact.</td></tr>
+      <tr><td class="port">Risk analysis</td><td>Khả năng lỗi × mức nghiêm trọng → <strong>risk level</strong>.</td></tr>
+      <tr><td class="port">Change board approvals</td><td>Change advisory board (<strong>CAB</strong>) duyệt hoặc từ chối. Chưa duyệt thì không làm, kể cả khi bạn chắc chắn nó đúng.</td></tr>
+      <tr><td class="port">Sau khi làm</td><td><strong>Implementation</strong> → <strong>peer review</strong> (người khác kiểm tra) → <strong>end-user acceptance</strong> (người dùng xác nhận).</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">3</span>Sao lưu và khôi phục (4.3)</h2>
+  <div class="scene wide" data-scene="backup321"></div>
+  <div class="fig-row">
+    <div class="fig" data-fig="backuptypes" data-caption="Incremental: backup nhanh, khôi phục cần nhiều bản · differential: ngược lại"></div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td class="port">Full</td><td>Chép <strong>tất cả</strong> mỗi lần. Backup chậm, chiếm chỗ; khôi phục chỉ cần 1 bản. Xoá archive bit.</td></tr>
+      <tr><td class="port">Incremental</td><td>Chỉ phần đổi <strong>từ lần backup gần nhất</strong>. Backup nhanh nhất; khôi phục cần <strong>full + mọi incremental</strong>. Xoá archive bit.</td></tr>
+      <tr><td class="port">Differential</td><td>Mọi phần đổi <strong>từ lần full gần nhất</strong>. Lớn dần mỗi ngày; khôi phục cần <strong>full + bản differential cuối</strong>. Không xoá archive bit.</td></tr>
+      <tr><td class="port">Synthetic full</td><td>Server backup tự <strong>ghép</strong> bản full cũ với các incremental thành full mới, không đọc lại máy nguồn.</td></tr>
+      <tr><td class="port">Recovery</td><td><strong>In-place/overwrite</strong> (về chỗ cũ, ghi đè) ↔ <strong>alternative location</strong> (ra chỗ khác, giữ bản hiện tại).</td></tr>
+      <tr><td class="port">Backup testing</td><td>Khôi phục thử <strong>định kỳ</strong>. Backup chưa từng thử thì chưa chắc dùng được.</td></tr>
+      <tr><td class="port">3-2-1</td><td><strong>3</strong> bản dữ liệu · trên <strong>2</strong> loại phương tiện · <strong>1</strong> bản offsite.</td></tr>
+      <tr><td class="port">Rotation</td><td><strong>Onsite</strong> (khôi phục nhanh) + <strong>offsite</strong> (sống sót khi cháy, trộm) · <strong>GFS</strong>: grandfather (tháng), father (tuần), son (ngày).</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">4</span>An toàn (4.4)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">ESD</td><td><strong>ESD strap</strong> (cổ tay, nối đất) · <strong>ESD mat</strong> · cầm linh kiện ở mép · cất trong <strong>antistatic bag</strong>.</td></tr>
+      <tr><td class="port">Điện</td><td><strong>Rút điện</strong> trước khi sửa · <strong>equipment grounding</strong> (nối đất) · không mở PSU hay màn hình CRT (tụ vẫn giữ điện).</td></tr>
+      <tr><td class="port">Nhấc vật nặng</td><td><strong>Gập gối, lưng thẳng</strong>, giữ vật sát người; quá nặng thì nhờ người hoặc dùng xe đẩy.</td></tr>
+      <tr><td class="port">Cháy điện</td><td>Ngắt điện nếu an toàn · bình <strong>Class C / CO2</strong> · không bao giờ dùng nước.</td></tr>
+      <tr><td class="port">Bảo hộ</td><td><strong>Safety goggles</strong> (khí nén, mảnh vỡ) · <strong>air filtration mask</strong> (bụi, bột mực).</td></tr>
+      <tr><td class="port">Quy định</td><td>Tuân theo quy định an toàn của nhà nước và nơi làm việc (compliance with government regulations).</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">5</span>Môi trường (4.5)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">SDS / MSDS</td><td>Safety data sheet của nhà sản xuất: thành phần, nguy hiểm, sơ cứu, <strong>cách cất và thải bỏ</strong>.</td></tr>
+      <tr><td class="port">Thải bỏ</td><td>Pin, hộp mực, linh kiện: <strong>tái chế</strong> theo quy định địa phương, không bỏ thùng rác.</td></tr>
+      <tr><td class="port">Nhiệt độ · độ ẩm</td><td>Ẩm <strong>thấp → tĩnh điện</strong> · ẩm <strong>cao → ngưng tụ</strong>, ăn mòn · nóng → máy tự tắt, giảm tuổi thọ.</td></tr>
+      <tr><td class="port">Thông gió · bụi</td><td>Đặt máy chỗ <strong>thoáng</strong>, không bịt khe gió · dọn bụi bằng <strong>khí nén</strong> hoặc máy hút bụi chống tĩnh điện.</td></tr>
+      <tr><td class="port">Nguồn điện</td><td><strong>UPS</strong> (battery backup): giữ máy chạy khi mất điện, đủ để tắt đúng cách · <strong>surge suppressor</strong>: chặn xung điện, <strong>không</strong> giữ máy chạy khi mất điện.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: CompTIA 220-1202 V15 Exam Objectives 4.1–4.5; tài liệu Microsoft về backup; hướng dẫn 3-2-1 của CISA; hướng dẫn safety data sheet của OSHA; <a href="https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/220-1202-training-course/">Professor Messer 220-1202</a>.</p>
+
+  <h2><span class="num">6</span>Luyện nhớ: gõ ra, đừng nhìn</h2>
+  <p>Bốn bộ thẻ: Ticket · tài liệu (13), Change management (10), Backup (12), An toàn · môi trường (14). Mỗi lần làm một bộ cũng được.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="drill"></div>
+
+  <h2><span class="num">7</span>Tình huống kiểu đề thi</h2>
+  <p>Câu quy trình thường có một đáp án "làm luôn cho nhanh" rất hấp dẫn. Đề gần như luôn chọn cách <strong>đúng quy trình</strong>: ghi lại, xin duyệt, có đường lui, an toàn trước.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget quiz">
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">1. A user calls the helpdesk because the whole sales floor cannot print. Which ticket field should show that many users are affected?</span>
+        <span class="vi-t">Một người dùng gọi helpdesk vì cả tầng kinh doanh không in được. Trường nào trong ticket nên thể hiện việc nhiều người bị ảnh hưởng?</span></p>
+      <ol class="opts"><li>Device information</li><li>Category</li><li>Severity</li><li>Problem resolution</li><li>Asset tag</li></ol>
+      <p class="why">Severity = mức ảnh hưởng. Category chỉ là loại sự cố (máy in).</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">2. A Tier 1 technician has tried every step in the knowledge base, but the problem remains. What should the technician do NEXT?</span>
+        <span class="vi-t">Kỹ thuật viên Tier 1 đã thử mọi bước trong knowledge base nhưng lỗi vẫn còn. Kỹ thuật viên nên làm gì TIẾP THEO?</span></p>
+      <ol class="opts"><li>Document the steps tried and escalate the ticket</li><li>Close the ticket as unresolved</li><li>Reimage the user's PC without asking</li><li>Ask the user to call back next week</li><li>Delete the ticket and open a new one</li></ol>
+      <p class="why">Ghi lại đã thử gì (progress notes) rồi escalate, để Tier 2 không phải làm lại từ đầu.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">3. Which ticket entry is the BEST example of clear written communication?</span>
+        <span class="vi-t">Ghi chú nào trong ticket là ví dụ TỐT NHẤT của giao tiếp viết rõ ràng?</span></p>
+      <ol class="opts"><li>"Fixed it."</li><li>"PC broken, did stuff."</li><li>"User angry, problem gone now."</li><li>"Outlook crashed at startup. Disabled the PDF add-in; Outlook now opens normally."</li><li>"See my other tickets for details."</li></ol>
+      <p class="why">Ghi rõ triệu chứng, đã làm gì, kết quả. Người khác đọc là làm lại được.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">4. Before upgrading a server, a technician needs to know which applications and users depend on it. Which resource shows these relationships?</span>
+        <span class="vi-t">Trước khi nâng cấp một server, kỹ thuật viên cần biết ứng dụng và người dùng nào phụ thuộc vào nó. Nguồn nào cho thấy các quan hệ này?</span></p>
+      <ol class="opts"><li>The incident report</li><li>The CMDB</li><li>The SLA</li><li>The SDS</li><li>The end-user termination checklist</li></ol>
+      <p class="why">CMDB lưu tài sản và quan hệ giữa chúng. Inventory list chỉ liệt kê.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">5. An employee leaves the company today. Which document makes sure their accounts are disabled and their laptop is returned?</span>
+        <span class="vi-t">Hôm nay một nhân viên nghỉ việc. Tài liệu nào bảo đảm tài khoản của họ bị khoá và laptop được thu hồi?</span></p>
+      <ol class="opts"><li>New-user setup checklist</li><li>Incident report</li><li>End-user termination checklist</li><li>Change request form</li><li>Safety data sheet</li></ol>
+      <p class="why">Người nghỉ → end-user termination checklist. Người mới → new-user setup checklist.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">6. A contract says the vendor must replace a failed server part within four hours. What type of document is this?</span>
+        <span class="vi-t">Hợp đồng ghi nhà cung cấp phải thay linh kiện server hỏng trong vòng bốn giờ. Đây là loại tài liệu gì?</span></p>
+      <ol class="opts"><li>A third-party SLA</li><li>An SOP</li><li>An incident report</li><li>A knowledge base article</li><li>A safety data sheet</li></ol>
+      <p class="why">Cam kết thời gian với nhà cung cấp bên ngoài = third-party (vendor) SLA.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">7. A technician is sure a firewall rule change is safe and wants to apply it immediately during business hours. What should happen FIRST?</span>
+        <span class="vi-t">Kỹ thuật viên chắc rằng đổi một luật tường lửa là an toàn và muốn áp dụng ngay trong giờ làm việc. Việc gì phải xảy ra TRƯỚC?</span></p>
+      <ol class="opts"><li>Apply it and tell the manager later</li><li>Ask a coworker to apply it instead</li><li>Apply it to half of the users</li><li>Submit a change request for approval</li><li>Ask one user for permission</li></ol>
+      <p class="why">Mọi thay đổi phải qua request form và change board, dù chắc chắn tới đâu.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">8. Which part of a change request describes how to return the system to its original state if the change fails?</span>
+        <span class="vi-t">Phần nào của yêu cầu thay đổi mô tả cách đưa hệ thống về trạng thái ban đầu nếu thay đổi thất bại?</span></p>
+      <ol class="opts"><li>Scope</li><li>Rollback plan</li><li>Risk analysis</li><li>End-user acceptance</li><li>Purpose</li></ol>
+      <p class="why">Rollback plan = đường lui. Scope = phạm vi; risk analysis = ước lượng rủi ro.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">9. A new accounting update must be tried without any chance of affecting the live system. Where should it be tested?</span>
+        <span class="vi-t">Một bản cập nhật kế toán mới phải được thử mà không có khả năng ảnh hưởng hệ thống đang chạy. Nên thử ở đâu?</span></p>
+      <ol class="opts"><li>On the CEO's laptop</li><li>On the production server after hours</li><li>In a sandbox</li><li>On every PC at once</li><li>On the file server that holds the backups</li></ol>
+      <p class="why">Sandbox: môi trường tách biệt. Production ngoài giờ vẫn là hệ thống thật.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">10. A change has been implemented and a second technician has checked it. What is the final step?</span>
+        <span class="vi-t">Thay đổi đã được thực hiện và một kỹ thuật viên thứ hai đã kiểm tra lại. Bước cuối cùng là gì?</span></p>
+      <ol class="opts"><li>End-user acceptance</li><li>Risk analysis</li><li>Change board approval</li><li>Sandbox testing</li><li>Writing the rollback plan</li></ol>
+      <p class="why">Implementation → peer review → end-user acceptance. Duyệt và thử là trước khi làm.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">11. A full backup runs on Sunday and incremental backups run Monday through Friday. The server fails on Saturday. What is needed to restore it?</span>
+        <span class="vi-t">Full chạy Chủ nhật, incremental chạy thứ Hai tới thứ Sáu. Server hỏng thứ Bảy. Cần gì để khôi phục?</span></p>
+      <ol class="opts"><li>Only Friday's incremental</li><li>Sunday's full and Friday's incremental</li><li>Only Sunday's full</li><li>Sunday's full and all five incrementals</li><li>Friday's and Thursday's incrementals only</li></ol>
+      <p class="why">Mỗi incremental chỉ chứa phần đổi trong một ngày → cần đủ cả chuỗi.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">12. A company wants the fastest possible restore while still not running a full backup every night. Which combination should it use?</span>
+        <span class="vi-t">Công ty muốn khôi phục nhanh nhất có thể nhưng không chạy full mỗi đêm. Nên dùng cách kết hợp nào?</span></p>
+      <ol class="opts"><li>Weekly full + daily incremental</li><li>Weekly full + daily differential</li><li>Daily incremental only</li><li>Monthly full only</li><li>Monthly full + daily incremental</li></ol>
+      <p class="why">Differential: khôi phục chỉ cần 2 bản (full + bản cuối). Incremental cần cả chuỗi.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">13. A small business keeps its only backup on an external drive next to the server. Which change follows the 3-2-1 rule?</span>
+        <span class="vi-t">Một doanh nghiệp nhỏ giữ bản backup duy nhất trên ổ ngoài đặt cạnh server. Thay đổi nào theo đúng quy tắc 3-2-1?</span></p>
+      <ol class="opts"><li>Add a cloud backup so one copy is offsite</li><li>Buy a second external drive and keep it beside the first</li><li>Back up more often to the same drive</li><li>Use a larger external drive</li><li>Rename the backup folder every week</li></ol>
+      <p class="why">3 bản, 2 loại phương tiện, 1 bản offsite. Hai ổ cạnh nhau vẫn cháy cùng lúc.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">14. A technician is about to replace RAM in a desktop. Which pair of actions matters MOST for safety and for the component?</span>
+        <span class="vi-t">Kỹ thuật viên chuẩn bị thay RAM cho máy bàn. Cặp việc nào quan trọng NHẤT cho an toàn và cho linh kiện?</span></p>
+      <ol class="opts"><li>Wear safety goggles and an air filtration mask</li><li>Keep the PC plugged in and touch the case often</li><li>Unplug the power and wear an ESD strap</li><li>Open the power supply and check the capacitors</li><li>Stand on a carpet and wear wool gloves</li></ol>
+      <p class="why">Rút điện (an toàn cho người) + ESD strap (an toàn cho RAM). Không bao giờ mở PSU.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">15. A technician needs to know how to safely dispose of a leaking toner cartridge. Where should the technician look?</span>
+        <span class="vi-t">Kỹ thuật viên cần biết cách thải bỏ an toàn một hộp mực bị rò. Nên tra ở đâu?</span></p>
+      <ol class="opts"><li>The SLA</li><li>The safety data sheet</li><li>The CMDB</li><li>The change request form</li><li>The incident report</li></ol>
+      <p class="why">SDS (MSDS) của nhà sản xuất ghi cách xử lý, cất và thải bỏ hoá chất.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">16. Short power outages keep corrupting files on an office file server. Which device should be installed?</span>
+        <span class="vi-t">Những lần mất điện ngắn cứ làm hỏng file trên file server văn phòng. Nên lắp thiết bị nào?</span></p>
+      <ol class="opts"><li>A surge suppressor</li><li>An ESD mat</li><li>A power strip</li><li>A UPS</li><li>A patch panel</li></ol>
+      <p class="why">Mất điện → cần pin: UPS. Surge suppressor chỉ chặn xung, mất điện vẫn tắt.</p>
+    </div>
+  </div>
+
+  <div class="callout ok">
+    <p><strong>Bạn đã thắng khi:</strong> làm hết bốn bộ thẻ, quiz đúng ≥ 14/16.
+    Bước tiếp theo (theo <a href="../reference/lo-trinh-30-ngay.html">lộ trình</a>): <a href="0022-su-co-giao-tiep-script-tu-xa-ai.html">Bài 22</a> (4.6–4.10: ứng phó sự cố, quyền riêng tư và giấy phép, giao tiếp, scripting, truy cập từ xa, AI), rồi kiểm tra chương Operational Procedures.</p>
+  </div>
+
+  <div class="results-export"></div>
+
+  <h2><span class="num">8</span>Nguồn chính nên xem</h2>
+  <p>
+    Professor Messer, các video 4.1 – 4.5 trong <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/220-1202-training-course/">220-1202 Training Course</a></strong>
+    (ticketing, asset management, change management, backup, safety, environmental controls). Xem video trước, rồi làm phần thẻ và quiz.
+  </p>
+
+  <div class="ask">
+    💬 <strong>Có chỗ nào chưa rõ?</strong> Hỏi lại thầy (Claude) ngay trong cuộc trò chuyện. Ví dụ: "archive bit là gì?",
+    "inventory list khác CMDB thế nào?", "vì sao độ ẩm thấp lại sinh tĩnh điện?".
+  </div>
+
+  <nav class="nav-foot">
+    <a href="../tests/c2-3-software-troubleshooting.html">← Kiểm tra chương Software Troubleshooting</a>
+    <a href="../reference/ticket-thay-doi-backup-an-toan.html">Bảng tra Bài 21 →</a>
+    <a href="../lessons/0022-su-co-giao-tiep-script-tu-xa-ai.html">Bài 22 · Sự cố, giao tiếp, scripting, từ xa, AI →</a>
+  </nav>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+
+<script src="../assets/results.js?v=8"></script>
+<script src="../assets/quiz.js?v=7"></script>
+<script src="../assets/data-weak.js?v=34"></script>
+<script src="../assets/data-ops-basics.js?v=2"></script>
+<script src="../assets/drill.js?v=11"></script>
+<script src="../assets/figures.js?v=35"></script>
+<script>
+  const OPEN = WEAK_CARDS.filter((c) => !c.once);
+  Drill.mount(document.getElementById("warmup"), { modes: { "Review · kiểm tra Software Troubleshooting, Bài 20, Security, OS": Drill.mix([
+    [{ swt: OPEN.filter((c) => c.swt) }, 3], [{ w20: OPEN.filter((c) => c.w20) }, 3], [{ sec: OPEN.filter((c) => c.sec) }, 3], [{ os: OPEN.filter((c) => c.os) }, 3]
+  ]) } });
+  Drill.mount(document.getElementById("drill"), { modes: OPS_BASICS_DECKS });
+</script>
+<script src="../assets/data-notebook.js?v=9"></script>
+<script src="../assets/notebook.js?v=2"></script>
+<script src="../assets/data-scenes-2.js?v=1"></script>
+<script src="../assets/scene.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

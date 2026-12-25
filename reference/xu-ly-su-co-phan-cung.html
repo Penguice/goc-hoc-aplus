@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng tra xử lý sự cố phần cứng — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+  <p class="kicker">Tra cứu · Core 1 Objectives 5.1 – 5.2</p>
+  <h1>Triệu chứng → nguyên nhân → xử lý</h1>
+  <p class="lede">Học ở <a href="../lessons/0010-xu-ly-su-co-phan-cung.html">Bài 10</a>. Nguyên tắc: kiểm tra cái đơn giản trước · mỗi lần đổi một thứ · ổ sắp hỏng thì sao lưu trước.</p>
+
+  <h2>Khoanh vùng theo chặng khởi động</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">1 · Nguồn</td><td>Không đèn, không quạt → ổ cắm · dây, công tắc PSU · dây nút nguồn · đo PSU (tester/multimeter)</td></tr>
+      <tr><td class="port">2 · POST</td><td>Quạt quay, màn đen, bíp → tra mã bíp theo hãng · bíp lặp: RAM · dài + ngắn: card màn hình</td></tr>
+      <tr><td class="port">3 · Ổ khởi động</td><td>Bootable device not found → USB còn cắm / boot order · cáp · ổ hỏng</td></tr>
+      <tr><td class="port">4 · Hệ điều hành</td><td>BSOD, tắt ngẫu nhiên, chậm → nhiệt · RAM · driver · PSU yếu</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Bo mạch, RAM, CPU, nguồn (5.1)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Blank screen</td><td>Màn hình bật? đúng input? cáp? → không qua POST: RAM, card màn hình</td></tr>
+      <tr><td class="port">Overheating</td><td>Bụi · quạt hỏng · keo tản nhiệt khô · luồng gió → throttling (chậm), tự tắt</td></tr>
+      <tr><td class="port">Sluggish</td><td>Quá nhiệt · thiếu RAM (paging) · ổ chậm/sắp hỏng → xem Task Manager</td></tr>
+      <tr><td class="port">Random shutdown</td><td>Quá nhiệt · PSU yếu · RAM · tụ phồng</td></tr>
+      <tr><td class="port">Burning smell</td><td>Tắt + rút điện <strong>ngay</strong> · không mở PSU</td></tr>
+      <tr><td class="port">Unusual noise</td><td>Rít theo tải → quạt · lách cách/nghiến → HDD · coil whine thường vô hại</td></tr>
+      <tr><td class="port">Capacitor swelling</td><td>Tụ phồng đỉnh, rỉ → thay bo mạch (hoặc PSU)</td></tr>
+      <tr><td class="port">Crash screens</td><td>BSOD + stop code (Windows) · kernel panic (macOS/Linux) · spinning pinwheel (app treo trên macOS)</td></tr>
+      <tr><td class="port">App crashes</td><td>Nhiều app cùng crash → RAM: mdsched (Windows Memory Diagnostic), MemTest86</td></tr>
+      <tr><td class="port">Sai ngày giờ</td><td>Mất khi rút điện + BIOS về mặc định → pin CMOS CR2032</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Ổ đĩa và RAID (5.2)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Grinding · clicking</td><td>HDD hỏng cơ → sao lưu ngay, thay ổ (SSD không kêu)</td></tr>
+      <tr><td class="port">S.M.A.R.T.</td><td>Ổ báo sắp hỏng → sao lưu + thay, không tắt cảnh báo</td></tr>
+      <tr><td class="port">No boot device</td><td>USB/boot order · cáp SATA/nguồn · ổ không hiện trong UEFI · boot sector</td></tr>
+      <tr><td class="port">Data corruption</td><td>chkdsk /f (lỗi file system) · /r (bad sector) · khôi phục từ backup</td></tr>
+      <tr><td class="port">Chậm đọc/ghi</td><td>HDD phân mảnh → defrag (không defrag SSD) · bad sector · ổ đầy</td></tr>
+      <tr><td class="port">Low IOPS</td><td>HDD vài trăm, NVMe hàng trăm nghìn → chuyển SSD</td></tr>
+      <tr><td class="port">Missing drive</td><td>UEFI thấy → Disk Management (initialize, partition, format) · UEFI không thấy → cáp, nguồn, cổng SATA · cài OS lên RAID → load driver</td></tr>
+      <tr><td class="port">LED</td><td>Xanh: tốt · hổ phách/đỏ: hỏng · nhấp nháy: rebuild/locate (tuỳ hãng)</td></tr>
+      <tr><td class="port">Degraded</td><td>Mảng dự phòng mất 1 ổ → backup → tìm ổ hỏng → thay → rebuild → kiểm tra trạng thái</td></tr>
+      <tr><td class="port">RAID 0 hỏng</td><td>Mất hết → khôi phục từ backup</td></tr>
+      <tr><td class="port">Alarm</td><td>RAID controller kêu bíp khi degraded/failed</td></tr>
+      <tr><td class="port">Array missing</td><td><strong>Không</strong> initialize / tạo mảng mới · import cấu hình, controller cùng loại, hoặc backup</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:2rem 0 0">Nguồn: CompTIA 220-1201 V15 Exam Objectives (5.1–5.2); Professor Messer 220-1201 videos 5.1–5.2.</p>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

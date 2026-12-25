@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng tra xử lý sự cố màn hình, di động, mạng, máy in — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+  <p class="kicker">Tra cứu · Core 1 Objectives 5.3 – 5.6</p>
+  <h1>Màn hình · di động · mạng · máy in</h1>
+  <p class="lede">Học ở <a href="../lessons/0011-xu-ly-su-co-ngoai-vi-mang.html">Bài 11</a>. Bảng tra phần cứng (5.1–5.2): <a href="xu-ly-su-co-phan-cung.html">Bài 10</a>.</p>
+
+  <h2>Màn hình và máy chiếu (5.3)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">No signal</td><td>Incorrect data source → chọn đúng input · Win + P · rồi mới tới cáp</td></tr>
+      <tr><td class="port">Cabling</td><td>Cắm lại hai đầu, chân gãy (VGA/DVI), thử cáp khác</td></tr>
+      <tr><td class="port">Dim · burned-out bulb</td><td>Bóng hết giờ → để nguội, thay bóng, không chạm tay, reset bộ đếm · laptop: đèn nền</td></tr>
+      <tr><td class="port">Projector shutdown</td><td>Quá nhiệt → lọc gió, khe thoát khí, quạt</td></tr>
+      <tr><td class="port">Fuzzy image</td><td>Đặt native resolution · máy chiếu: focus, lau ống kính</td></tr>
+      <tr><td class="port">Dead pixels</td><td>Điểm luôn đen/sáng → bảo hành, thay màn</td></tr>
+      <tr><td class="port">Burn-in</td><td>Bóng hình tĩnh vĩnh viễn (OLED, plasma) → phòng tránh bằng screensaver</td></tr>
+      <tr><td class="port">Flashing</td><td>Cáp, refresh rate, driver · laptop: cáp qua bản lề</td></tr>
+      <tr><td class="port">Wrong color</td><td>Chân cáp gãy, cài đặt màu, calibration</td></tr>
+      <tr><td class="port">Audio</td><td>Chọn đúng output device, mute, âm lượng</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Thiết bị di động (5.4)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Battery health</td><td>Settings → Battery · app nền, độ sáng · pin chai → thay</td></tr>
+      <tr><td class="port">Swollen battery</td><td>Ngừng dùng + ngừng sạc <strong>ngay</strong>, không ấn/chọc · thay, thải bỏ đúng nơi</td></tr>
+      <tr><td class="port">Broken screen</td><td>Sao lưu, thay cụm màn hình</td></tr>
+      <tr><td class="port">Charging · port</td><td>Thử cáp + củ sạc khác · lấy bụi trong cổng · cổng lỏng → thay cổng</td></tr>
+      <tr><td class="port">No connectivity</td><td>Airplane mode · Wi-Fi, Bluetooth, dữ liệu di động có bật? · forget network · restart</td></tr>
+      <tr><td class="port">Liquid damage</td><td>LCI trắng → đỏ · tắt máy, không sạc · thường mất bảo hành</td></tr>
+      <tr><td class="port">Overheating</td><td>Để nguội, tháo ốp, đóng app nặng · kèm phồng → pin</td></tr>
+      <tr><td class="port">Digitizer · drift</td><td>Lau màn, gỡ miếng dán, restart, calibrate → thay digitizer</td></tr>
+      <tr><td class="port">Malware</td><td>Pop-up + hao pin + tốn data → gỡ app lạ, quét, cập nhật OS, factory reset</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Mạng (5.5)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Thang kiểm tra</td><td>ipconfig → ping gateway → ping IP ngoài → ping tên · bước đầu tiên lỗi = chỗ hỏng</td></tr>
+      <tr><td class="port">169.254.x.x</td><td>APIPA = không nhận IP từ DHCP → cáp, DHCP server, ipconfig /release /renew</td></tr>
+      <tr><td class="port">IP được, tên không</td><td>DNS</td></tr>
+      <tr><td class="port">Wireless chập chờn</td><td>Xa AP, vật cản, kênh trùng → Wi-Fi analyzer, dời gần, thêm AP</td></tr>
+      <tr><td class="port">Interference</td><td>Lò vi sóng, điện thoại không dây (2,4 GHz) → đổi kênh, 5/6 GHz · có dây: STP, tránh motor</td></tr>
+      <tr><td class="port">Authentication</td><td>Mật khẩu đổi → forget network · tài khoản khoá · chứng chỉ (RADIUS, 802.1X)</td></tr>
+      <tr><td class="port">Slow speeds</td><td>Cổng 100 Mb/s (cáp cũ), sóng yếu, nghẽn, malware → speed test</td></tr>
+      <tr><td class="port">Latency · jitter</td><td>Latency = độ trễ (ping, ms) · jitter = độ trễ dao động · tracert tìm chặng chậm</td></tr>
+      <tr><td class="port">Poor VoIP</td><td>Jitter, latency, mất gói → QoS, dùng dây</td></tr>
+      <tr><td class="port">Port flapping</td><td>Cổng lên/xuống liên tục → cáp, đầu RJ45, duplex/tốc độ</td></tr>
+      <tr><td class="port">Internet chập chờn</td><td>Gateway ổn, ra ngoài rớt → modem/ONT, nhà mạng</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Máy in (5.6)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Lines down</td><td>Laser: drum trầy/bẩn · inkjet: đầu phun tắc → clean</td></tr>
+      <tr><td class="port">Garbled</td><td>Sai driver (PCL hoặc PostScript) → driver của hãng</td></tr>
+      <tr><td class="port">Not fusing</td><td>Chà là trôi → fuser (nóng!)</td></tr>
+      <tr><td class="port">Faded</td><td>Sắp hết toner/mực, toner save, giấy ẩm</td></tr>
+      <tr><td class="port">Speckling</td><td>Toner vãi → hút bụi toner · drum</td></tr>
+      <tr><td class="port">Echo image</td><td>Ghosting → drum chưa xoá sạch, fuser, giấy</td></tr>
+      <tr><td class="port">Paper jams</td><td>Tắt máy, chờ fuser nguội, rút theo chiều giấy, tìm mảnh rách · kẹt thường xuyên → trục, maintenance kit</td></tr>
+      <tr><td class="port">Not feeding</td><td>Pickup roller mòn, sai khay/cỡ giấy</td></tr>
+      <tr><td class="port">Multipage misfeed</td><td>Giấy ẩm dính → xoè giấy · separation pad</td></tr>
+      <tr><td class="port">Queue kẹt</td><td>Huỷ lệnh lỗi · restart Print Spooler</td></tr>
+      <tr><td class="port">Grinding</td><td>Bánh răng, vật lạ → tắt máy kiểm tra</td></tr>
+      <tr><td class="port">Finishing</td><td>Staple jam → gỡ ghim · hole punch → đổ ngăn giấy vụn</td></tr>
+      <tr><td class="port">Orientation</td><td>Portrait/Landscape trong app + driver</td></tr>
+      <tr><td class="port">Tray not recognized</td><td>Printer properties → Device Settings → khai báo khay</td></tr>
+      <tr><td class="port">Connectivity</td><td>IP đổi → IP tĩnh/DHCP reservation · ping máy in · in configuration page</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:2rem 0 0">Nguồn: CompTIA 220-1201 V15 Exam Objectives (5.3–5.6); Professor Messer 220-1201 videos 5.3–5.6.</p>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

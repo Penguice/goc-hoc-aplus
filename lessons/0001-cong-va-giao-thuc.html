@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 01 · Cổng & giao thức — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/scene.css?v=3">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<script src="../assets/lang.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+
+  <p class="kicker">Bài 01 · Core 1 (220-1201) · Objective 2.1 · ~30 phút</p>
+  <h1>Cổng &amp; giao thức: 14 con số mở khoá cả hai bài thi</h1>
+  <p class="lede">Khi người dùng gọi lên "không RDP được vào máy văn phòng", câu hỏi đầu tiên của helpdesk là: firewall có mở cổng 3389 không?</p>
+  <div class="meta">
+    <span>Kỹ năng: nhìn tình huống → nói ra giao thức, cổng, TCP/UDP</span>
+    <span>Ôn lại: <a href="../reference/cong-giao-thuc.html">Bảng tra cổng</a></span>
+    <span><a href="../reference/lo-trinh-30-ngay.html">Lộ trình ôn thi</a></span>
+  </div>
+
+  <h2><span class="num">1</span>Vì sao học cái này đầu tiên</h2>
+  <p>
+    Objective 2.1 của Core 1 yêu cầu bạn <em>"Compare and contrast TCP and UDP ports, protocols, and their purposes"</em>
+    <span class="side">Nguyên văn đề cương: <a href="https://www.comptia.org/certifications/a">CompTIA A+ 220-1201 V15 Exam Objectives</a>, mục 2.1.</span>
+    — tức là vừa thuộc số cổng, vừa biết nó chạy TCP hay UDP, vừa biết dùng vào việc gì. Các con số này còn quay lại ở
+    Core 2 (cấu hình Windows Firewall, bảo mật mạng SOHO), và ở các câu kéo-thả performance-based.
+    Đây là kiến thức thuần ghi nhớ, nên bắt đầu từ ngày 1 để có <strong>30 ngày ôn giãn cách</strong> — cách duy nhất để nhớ lâu thay vì nhớ đến hôm sau.
+  </p>
+
+  <h2><span class="num">2</span>Cổng là gì, TCP và UDP khác gì</h2>
+  <div class="scene wide" data-scene="ports"></div>
+  <p>
+    Địa chỉ IP đưa gói tin đến đúng <em>máy</em>; số cổng <span class="en">(port)</span> đưa gói tin đến đúng <em>dịch vụ</em> trên máy đó — như số nhà và số phòng.
+    Một máy chủ có thể chạy web ở cổng 443 và mail ở cổng 25 cùng lúc. Firewall thường cho phép hoặc chặn lưu lượng dựa trên chính các số cổng này.
+    <span class="side">Messer nhấn mạnh: cổng quan trọng nhất khi xử lý sự cố kết nối và cấu hình firewall. <a href="https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/common-ports-220-1201/">Common Ports – 220-1201</a></span>
+  </p>
+  <p>Các cổng đi trên một trong hai giao thức vận chuyển:</p>
+  <table>
+    <thead><tr><th></th><th>TCP</th><th>UDP</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Kết nối</strong></td><td>Có thiết lập kết nối trước <span class="en">(connection-oriented)</span></td><td>Không thiết lập <span class="en">(connectionless)</span></td></tr>
+      <tr><td><strong>Độ tin cậy</strong></td><td>Có xác nhận, gửi lại gói bị mất <span class="en">(reliable)</span></td><td>Không xác nhận, mất thì thôi <span class="en">(unreliable)</span></td></tr>
+      <tr><td><strong>Điều khiển luồng</strong></td><td>Có <span class="en">(flow control)</span></td><td>Không</td></tr>
+      <tr><td><strong>Dùng khi</strong></td><td>Dữ liệu phải đủ, đúng: web, mail, file, điều khiển từ xa</td><td>Cần nhanh, nhỏ, hoặc thời gian thực: DNS, DHCP, thoại/video</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/introduction-to-ip-220-1201/">Introduction to IP – 220-1201 (2.1)</a>.</p>
+
+  <div class="callout">
+    <p><strong>Mẹo thi:</strong> trong danh sách 220-1201, gần như mọi thứ là TCP. Chỉ cần nhớ ngoại lệ:
+    <strong>DNS (53)</strong> chủ yếu UDP, <strong>DHCP (67/68)</strong> là UDP, và NetBIOS có 137/138 là UDP.</p>
+  </div>
+
+  <h2><span class="num">3</span>14 cổng, nhóm theo câu chuyện</h2>
+  <p>Đừng học theo thứ tự số. Học theo <em>cặp</em> và <em>nhóm việc</em> — não nhớ quan hệ tốt hơn nhớ danh sách.</p>
+
+  <h3>Cặp "không mã hoá → có mã hoá"</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">23</td><td>Telnet <span class="tag tcp">TCP</span></td><td>Dòng lệnh từ xa, gửi cả mật khẩu dạng chữ thường. Thường bị chặn.</td></tr>
+      <tr><td class="port">22</td><td>SSH <span class="tag tcp">TCP</span></td><td>Thay thế Telnet, có mã hoá. <em>Bảo mật thì lùi một số: 23 → 22.</em></td></tr>
+      <tr><td class="port">80</td><td>HTTP <span class="tag tcp">TCP</span></td><td>Web không mã hoá.</td></tr>
+      <tr><td class="port">443</td><td>HTTPS <span class="tag tcp">TCP</span></td><td>Web có mã hoá — biểu tượng ổ khoá.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Thư điện tử: một cổng gửi, hai cổng nhận</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">25</td><td>SMTP <span class="tag tcp">TCP</span></td><td><strong>Gửi</strong> mail: từ client lên server và giữa các server.</td></tr>
+      <tr><td class="port">110</td><td>POP3 <span class="tag tcp">TCP</span></td><td><strong>Nhận</strong> — tải thư về một máy, kiểu một chiều.</td></tr>
+      <tr><td class="port">143</td><td>IMAP <span class="tag tcp">TCP</span></td><td><strong>Nhận</strong> — thư và thư mục nằm trên server, đồng bộ nhiều thiết bị.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Hạ tầng: hai dịch vụ chạy UDP</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">53</td><td>DNS <span class="tag udp">UDP</span></td><td>Đổi tên miền thành địa chỉ IP.</td></tr>
+      <tr><td class="port">67/68</td><td>DHCP <span class="tag udp">UDP</span></td><td>Tự động cấp IP và cấu hình mạng (67 server, 68 client).</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Thế giới Windows / doanh nghiệp</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">137–139</td><td>NetBIOS/NetBT <span class="tag both">UDP+TCP</span></td><td>Windows đời cũ: 137 phân giải tên, 139 phiên truyền file.</td></tr>
+      <tr><td class="port">445</td><td>SMB/CIFS <span class="tag tcp">TCP</span></td><td>Chia sẻ file &amp; máy in trên Windows hiện đại (<code>\\server\share</code>).</td></tr>
+      <tr><td class="port">389</td><td>LDAP <span class="tag tcp">TCP</span></td><td>Truy vấn dịch vụ thư mục như Active Directory.</td></tr>
+      <tr><td class="port">3389</td><td>RDP <span class="tag tcp">TCP</span></td><td>Điều khiển màn hình Windows từ xa.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Truyền file đời cũ</h3>
+  <table>
+    <tbody>
+      <tr><td class="port">20, 21</td><td>FTP <span class="tag tcp">TCP</span></td><td>21 là kênh điều khiển (lệnh), 20 là kênh dữ liệu (active mode). Không mã hoá.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">4</span>Luyện nhớ: gõ ra, đừng nhìn</h2>
+  <div class="lang-toggle"></div>
+  <p>
+    Gõ câu trả lời từ trí nhớ. Thẻ nào sai sẽ quay lại sau vài thẻ. Làm hết cả 3 chế độ.
+    Việc cố nhớ (và đôi khi sai) chính là thứ tạo ra trí nhớ dài hạn — đừng mở bảng ở trên ra xem.
+  </p>
+  <div class="widget drill" id="drill"></div>
+
+  <h2><span class="num">5</span>Tình huống kiểu đề thi</h2>
+  <p>Đề A+ hiếm khi hỏi "cổng 25 là gì". Nó đưa tình huống bằng tiếng Anh, bạn phải tự suy ra giao thức. Để ý các từ khoá đề hay dùng: <em>BEST</em>, <em>MOST likely</em>, <em>Which of the following</em>.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget quiz">
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">1. A user at a branch office needs to remotely control a Windows workstation located at headquarters. Which of the following ports must be allowed through the headquarters firewall?</span>
+        <span class="vi-t">Nhân viên ở chi nhánh cần điều khiển từ xa một máy Windows đặt tại trụ sở. Firewall trụ sở phải cho phép cổng nào?</span></p>
+      <ol class="opts"><li>TCP 3389</li><li>TCP 3398</li><li>TCP 8080</li><li>TCP 1433</li><li>TCP 25</li></ol>
+      <p class="why">RDP (Remote Desktop Protocol) dùng TCP 3389. Coi chừng bẫy đảo số 3398.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">2. A manager reads email on both a laptop and a smartphone and wants folders and read status to stay synchronized across both devices. Which of the following protocols should be configured to retrieve mail?</span>
+        <span class="vi-t">Một quản lý đọc mail trên cả laptop và điện thoại, muốn thư mục và trạng thái "đã đọc" đồng bộ giữa hai thiết bị. Nên cấu hình giao thức nhận mail nào?</span></p>
+      <ol class="opts"><li>IMAP</li><li>POP3</li><li>SMTP</li><li>LDAP</li><li>SNMP</li></ol>
+      <p class="why">IMAP (143) giữ thư trên server nên mọi thiết bị thấy cùng trạng thái. POP3 (110) tải về một máy. SMTP (25) chỉ để gửi.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">3. A technician manages a network switch using Telnet. A new security policy requires all management sessions to be encrypted. Which of the following ports should the technician use instead?</span>
+        <span class="vi-t">Kỹ thuật viên quản trị switch bằng Telnet. Chính sách mới bắt buộc mọi phiên quản trị phải mã hoá. Nên dùng cổng nào thay thế?</span></p>
+      <ol class="opts"><li>TCP 23</li><li>TCP 22</li><li>TCP 21</li><li>TCP 25</li><li>TCP 80</li></ol>
+      <p class="why">SSH (TCP 22) thay thế Telnet (TCP 23, không mã hoá). 21 là FTP điều khiển, 25 là SMTP.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">4. Users on a modern Windows network cannot access the shared folder <code>\fileserver\accounting</code>. Which of the following ports should be allowed on the file server's firewall?</span>
+        <span class="vi-t">Người dùng trên mạng Windows hiện đại không mở được thư mục chia sẻ <code>\fileserver\accounting</code>. Firewall máy chủ cần cho phép cổng nào?</span></p>
+      <ol class="opts"><li>TCP 443</li><li>TCP 389</li><li>TCP 445</li><li>TCP 110</li><li>TCP 3389</li></ol>
+      <p class="why">SMB/CIFS dùng TCP 445 để chia sẻ file và máy in. 443 là HTTPS, 389 là LDAP, 110 là POP3.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">5. Which of the following services typically sends its queries using UDP?</span>
+        <span class="vi-t">Dịch vụ nào dưới đây thường gửi truy vấn bằng UDP?</span></p>
+      <ol class="opts"><li>SSH</li><li>RDP</li><li>FTP</li><li>DNS</li><li>SMB</li></ol>
+      <p class="why">DNS (53) truy vấn chủ yếu qua UDP vì gói nhỏ và cần nhanh. SSH, RDP, FTP đều là TCP.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">6. Which of the following BEST describes TCP?</span>
+        <span class="vi-t">Câu nào mô tả ĐÚNG NHẤT về TCP?</span></p>
+      <ol class="opts">
+        <li>Establishes a session and acknowledges data</li>
+        <li>Sends data without establishing any session</li>
+        <li>Delivers data with no delivery acknowledgment</li>
+        <li>Is always faster than UDP data transfers</li><li>Sends every packet to all devices on the network</li>
+      </ol>
+      <p class="why">TCP là connection-oriented: thiết lập phiên và xác nhận dữ liệu (reliable). Hai câu giữa mô tả UDP; câu cuối sai.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">7. A company's mail server receives internal messages but cannot deliver messages to external mail servers. Traffic for which of the following protocols is MOST likely being blocked?</span>
+        <span class="vi-t">Mail server công ty nhận được thư nội bộ nhưng không chuyển được thư ra mail server bên ngoài. Lưu lượng của giao thức nào nhiều khả năng bị chặn nhất?</span></p>
+      <ol class="opts"><li>IMAP</li><li>SMTP</li><li>POP3</li><li>LDAP</li><li>DHCP</li></ol>
+      <p class="why">Chuyển thư giữa các mail server dùng SMTP, TCP 25. (DNS cũng cần để tìm bản ghi MX, nhưng triệu chứng "gửi ra không được" chỉ thẳng SMTP.)</p>
+    </div>
+  </div>
+
+  <div class="callout ok">
+    <p><strong>Bạn đã thắng khi:</strong> làm cả 3 chế độ luyện mà không dùng nút "Don't know", và quiz đúng ≥ 6/7.
+    Ngày mai, mở lại phần luyện nhớ <em>trước khi</em> học bài mới — 3 phút là đủ.</p>
+  </div>
+
+  <h2><span class="num">6</span>Nguồn chính nên xem</h2>
+  <p>
+    <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/common-ports-220-1201/">Professor Messer — Common Ports (220-1201, 2.1), 12:52</a></strong>
+    và <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/introduction-to-ip-220-1201/">Introduction to IP (19:04)</a>.
+    Xem <em>sau khi</em> làm phần luyện ở trên: bạn sẽ nghe ra chỗ mình vừa sai.
+  </p>
+
+  <div class="ask">
+    💬 <strong>Có chỗ nào chưa rõ?</strong> Hỏi lại thầy (Claude) ngay trong cuộc trò chuyện — ví dụ: "vì sao DNS dùng cả TCP?",
+    "active vs passive FTP là gì?".
+  </div>
+
+  <nav class="nav-foot">
+    <a href="../reference/lo-trinh-30-ngay.html">← Lộ trình ôn thi</a>
+    <a href="../reference/cong-giao-thuc.html">Bảng tra cổng (in được)</a>
+    <a href="0002-dns-dhcp-vlan-vpn.html">Bài 02 · DNS, DHCP, VLAN, VPN →</a>
+  </nav>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+
+<script src="../assets/results.js?v=8"></script>
+<script src="../assets/quiz.js?v=7"></script>
+<script src="../assets/data-ports.js"></script>
+<script src="../assets/drill.js?v=11"></script>
+<script>Drill.mount(document.getElementById("drill"), { modes: PORT_DECKS });</script>
+<script src="../assets/data-notebook.js?v=9"></script>
+<script src="../assets/notebook.js?v=2"></script>
+<script src="../assets/data-scenes-1.js?v=1"></script>
+<script src="../assets/scene.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

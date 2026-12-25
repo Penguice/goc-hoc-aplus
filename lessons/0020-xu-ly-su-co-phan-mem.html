@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 20 · Xử lý sự cố Windows, di động, bảo mật — CompTIA A+</title>
+<link rel="stylesheet" href="../assets/course.css?v=27">
+<link rel="stylesheet" href="../assets/scene.css?v=3">
+<link rel="stylesheet" href="../assets/app.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/store.js?v=2"></script>
+<script src="../assets/lang.js?v=2"></script>
+</head>
+<body>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">🏠 Trang chủ</a>
+<main class="page">
+  <a class="home-link" href="../index.html">← Trang chủ · Góc học A+</a>
+
+  <p class="kicker">Bài 20 · Core 2 (220-1202) · Objectives 3.1 – 3.4 · Domain 3.0 Software Troubleshooting (23%) · ~75 phút</p>
+  <h1>Đọc triệu chứng, đoán đúng nguyên nhân, sửa đúng chỗ</h1>
+  <p class="lede">Domain 3.0 chỉ có 4 objective, nhưng chiếm 23% đề, và câu nào cũng theo một kiểu: <strong>cho triệu chứng → hỏi nguyên nhân hoặc bước sửa đầu tiên</strong>.
+    Bài này gần như không có kiến thức mới. Nó dùng lại công cụ của Bài 13 (msconfig, Event Viewer, sfc), malware của Bài 17–18 và trình duyệt của Bài 19, chỉ khác là bắt đầu từ triệu chứng.</p>
+  <div class="meta">
+    <span>Kỹ năng: khoanh vùng lỗi khởi động Windows theo chặng; chọn bước sửa đầu tiên cho BSOD, chậm, crash, dịch vụ, bộ nhớ, USB, giờ; xử lý lỗi ứng dụng, pin, kết nối trên điện thoại; nhận ra dấu hiệu bảo mật trên điện thoại và PC</span>
+    <span><a href="../reference/xu-ly-su-co-phan-mem.html">Bảng tra Bài 20</a></span>
+    <span><a href="../reference/lo-trinh-30-ngay.html">Lộ trình</a></span>
+  </div>
+
+  <div class="callout">
+    <p><strong>🧠 Quy tắc chung của mọi câu xử lý sự cố:</strong> (1) <strong>Đơn giản trước</strong>: restart, rút USB, kiểm tra cáp, bật/tắt. (2) <strong>Vừa thay đổi gì?</strong> Thì hoàn tác thay đổi đó (roll back driver, gỡ bản cập nhật, System Restore). (3) <strong>Chỉ một máy hay nhiều máy?</strong> Một máy thì lỗi ở máy đó, nhiều máy thì lỗi ở mạng hoặc server. (4) Cài lại là bước cuối cùng.</p>
+  </div>
+
+  <h2><span class="num">0</span>Khởi động: thẻ đang yếu (5 phút)</h2>
+  <p>12 thẻ trộn, ưu tiên những thẻ bạn đang yếu. Gõ từ trí nhớ, đừng mở lại bài cũ.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="warmup"></div>
+
+  <h2><span class="num">1</span>Sự cố Windows (3.1)</h2>
+  <div class="scene wide" data-scene="winrepair"></div>
+  <div class="fig-row">
+    <div class="fig" data-fig="bootladder" data-caption="Máy dừng ở chặng nào thì sửa ở chặng đó"></div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td class="port">BSOD</td><td>Màn hình xanh có <strong>stop code</strong>. Ghi lại mã. <strong>Vừa thay đổi gì?</strong> Driver mới → roll back (vào Safe Mode nếu cần); bản cập nhật → gỡ; RAM mới → kiểm tra RAM (mdsched). Xem thêm nhiệt độ.</td></tr>
+      <tr><td class="port">Boot issues</td><td>Không vào được Windows: WinRE → <strong>Startup Repair</strong> trước, rồi <strong>Safe Mode</strong>, System Restore, hoặc lệnh <strong>bootrec</strong> (/fixmbr, /fixboot, /rebuildbcd).</td></tr>
+      <tr><td class="port">No OS found</td><td>Đơn giản trước: <strong>rút USB, đĩa</strong>, xem <strong>boot order</strong>. Rồi tới BIOS có thấy ổ không (cáp, ổ hỏng), sau đó bootloader hỏng (bootrec), chế độ UEFI/Legacy không khớp với GPT/MBR (Bài 12).</td></tr>
+      <tr><td class="port">Degraded performance</td><td>Task Manager: app nào ăn CPU, RAM, ổ · tắt bớt <strong>Startup apps</strong> · dọn ổ đầy · quét malware · HDD → SSD, thêm RAM.</td></tr>
+      <tr><td class="port">Frequent shutdowns</td><td>Thường do <strong>quá nhiệt</strong> (bụi, quạt, keo tản nhiệt) hoặc nguồn; xem Event Viewer (Kernel-Power).</td></tr>
+      <tr><td class="port">Services not starting</td><td><strong>services.msc</strong>: Startup type (Automatic?), Log On (tài khoản, mật khẩu đã đổi?), <strong>Dependencies</strong> (dịch vụ phụ thuộc đã chạy chưa?). Chi tiết lỗi trong Event Viewer.</td></tr>
+      <tr><td class="port">Applications crashing</td><td>Cập nhật app → <strong>repair</strong> (Settings → Apps → Modify/Repair) → gỡ và cài lại · xem Event Viewer → Application · app cũ: Compatibility mode.</td></tr>
+      <tr><td class="port">Low memory warnings</td><td>Đóng app, tìm app rò rỉ bộ nhớ trong Task Manager · tăng <strong>virtual memory (page file)</strong> · lắp thêm RAM.</td></tr>
+      <tr><td class="port">USB controller resource warnings</td><td>Quá nhiều thiết bị trên <strong>một USB controller</strong> (hết băng thông, endpoint) → chuyển bớt thiết bị sang cổng của controller khác (cổng sau máy), cập nhật driver chipset.</td></tr>
+      <tr><td class="port">System instability</td><td>Treo, lỗi lặt vặt: <strong>sfc /scannow</strong>, cập nhật driver, quét malware, kiểm tra RAM và ổ, System Restore.</td></tr>
+      <tr><td class="port">Slow profile load</td><td>Chỉ <strong>một tài khoản</strong> đăng nhập chậm: profile hỏng hoặc roaming profile quá lớn → dọn, <strong>rebuild profile</strong>; folder redirection giúp profile nhẹ (Bài 16).</td></tr>
+      <tr><td class="port">Time drift</td><td>Giờ máy lệch: đồng bộ NTP (<code>w32tm /resync</code>). Lệch lại sau mỗi lần tắt máy → <strong>pin CMOS</strong>. Lệch giờ làm Kerberos lỗi, không đăng nhập domain được.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">2</span>Sự cố hệ điều hành và ứng dụng di động (3.2)</h2>
+  <p>🧠 Thứ tự sửa ứng dụng: <strong>force stop → clear cache → update → reinstall → restart máy</strong>. Thứ tự sửa kết nối: <strong>bật/tắt → forget → kết nối lại → restart</strong>.</p>
+  <table>
+    <tbody>
+      <tr><td class="port">Fails to launch · crashes</td><td><strong>Force stop</strong>, mở lại · <strong>clear cache</strong> (xoá file tạm; clear storage xoá cả dữ liệu) · cập nhật · gỡ cài lại.</td></tr>
+      <tr><td class="port">Fails to update · install</td><td><strong>Hết bộ nhớ</strong> · OS quá cũ so với app · mạng · tài khoản store · MDM chặn cài app.</td></tr>
+      <tr><td class="port">Slow to respond</td><td>Đóng app chạy nền, <strong>restart</strong>, dọn bộ nhớ, cập nhật OS.</td></tr>
+      <tr><td class="port">OS fails to update</td><td>Thiếu chỗ · <strong>pin yếu (cần sạc)</strong> · cần Wi-Fi · máy đã hết hỗ trợ.</td></tr>
+      <tr><td class="port">Battery life issues</td><td>Màn hình sáng, <strong>location services</strong>, app chạy nền, sóng yếu (máy liên tục dò sóng) · <strong>battery health</strong> thấp → thay pin.</td></tr>
+      <tr><td class="port">Random reboots</td><td><strong>Quá nhiệt</strong>, pin hỏng/phồng, app lỗi, lỗi OS (cập nhật).</td></tr>
+      <tr><td class="port">Bluetooth</td><td>Bật/tắt, <strong>forget device rồi pair lại</strong>, xem thiết bị kia có đang ghép với máy khác.</td></tr>
+      <tr><td class="port">Wi-Fi</td><td>Bật/tắt, <strong>forget network</strong>, nhập lại mật khẩu; chỉ một máy lỗi → lỗi ở máy (VPN, proxy, chế độ máy bay).</td></tr>
+      <tr><td class="port">NFC</td><td><strong>NFC phải bật</strong>, giữ máy <strong>sát</strong> đầu đọc vài cm, ốp dày có thể chặn.</td></tr>
+      <tr><td class="port">Screen does not autorotate</td><td><strong>Rotation lock</strong> đang bật · app không hỗ trợ xoay · cảm biến cần hiệu chỉnh.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">3</span>Bảo mật di động (3.3)</h2>
+  <table>
+    <tbody>
+      <tr><td class="port">Unofficial app stores</td><td>Cài app ngoài store chính thức (<strong>sideloading</strong>, "unknown sources"): không qua kiểm duyệt → dễ dính malware.</td></tr>
+      <tr><td class="port">Developer mode</td><td>Tuỳ chọn cho lập trình viên (USB debugging). Không cần thì <strong>tắt</strong>.</td></tr>
+      <tr><td class="port">Root · jailbreak</td><td>Gỡ giới hạn của hãng để có toàn quyền: Android là <strong>root</strong>, iPhone là <strong>jailbreak</strong>. Mất lớp bảo vệ; MDM thường chặn máy như vậy.</td></tr>
+      <tr><td class="port">Application spoofing</td><td>App giả <strong>chép tên, biểu tượng</strong> app thật để lấy thông tin. Kiểm tra nhà phát triển trước khi cài.</td></tr>
+      <tr><td class="port">Triệu chứng</td><td>Lưu lượng mạng cao · <strong>báo hết dung lượng data</strong> · máy chậm · mạng chập chờn hoặc mất · quảng cáo dồn dập · <strong>cảnh báo bảo mật giả</strong> · app hành xử lạ · <strong>file riêng bị lộ</strong>.</td></tr>
+      <tr><td class="port">Xử lý</td><td>Gỡ app lạ, xem lại quyền của app, quét bằng anti-malware, cập nhật OS; nặng thì sao lưu rồi <strong>factory reset</strong>; đổi mật khẩu tài khoản, bật MFA.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">4</span>Bảo mật PC (3.4)</h2>
+  <div class="fig-row">
+    <div class="fig" data-fig="secsymptoms" data-caption="Triệu chứng bảo mật trên PC và nguyên nhân hay gặp"></div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td class="port">Unable to access the network</td><td>Malware đổi <strong>proxy, DNS</strong>, tắt card mạng hoặc chặn bằng tường lửa. Các máy khác vẫn bình thường.</td></tr>
+      <tr><td class="port">Desktop alerts</td><td>Cảnh báo lạ trên màn hình: có thể là cảnh báo thật của Defender, hoặc pop-up của malware.</td></tr>
+      <tr><td class="port">False antivirus alerts</td><td>"Antivirus" <strong>không phải của công ty</strong> báo nhiễm và đòi tiền: <strong>rogue antivirus / scareware</strong>.</td></tr>
+      <tr><td class="port">Altered system or personal files</td><td>File bị đổi tên, mất, không mở được → <strong>ransomware</strong> (cách ly ngay). File hệ thống bị sửa → sfc, quét malware.</td></tr>
+      <tr><td class="port">Unwanted notifications</td><td>Thông báo liên tục từ một trang web: người dùng từng bấm <strong>Allow notifications</strong> → thu hồi trong cài đặt trình duyệt.</td></tr>
+      <tr><td class="port">OS update failures</td><td>Update cứ lỗi, nhất là khi kèm <strong>antivirus bị tắt</strong> → dấu hiệu malware chặn bảo vệ.</td></tr>
+      <tr><td class="port">Random/frequent pop-ups</td><td>Adware, extension lạ. Pop-up cả <strong>khi không mở trình duyệt</strong> → malware trên máy.</td></tr>
+      <tr><td class="port">Certificate warnings</td><td>Mọi trang HTTPS đều báo lỗi → kiểm tra <strong>ngày giờ</strong> trước. Giờ đúng mà vẫn lỗi → nghi on-path, proxy giả.</td></tr>
+      <tr><td class="port">Redirection</td><td>Gõ đúng địa chỉ mà vào trang giả: <strong>file hosts</strong> bị sửa, DNS bị đổi, extension độc.</td></tr>
+      <tr><td class="port">Degraded browser performance</td><td>Trình duyệt chậm: <strong>extension, toolbar</strong> lạ → tắt, gỡ; xoá cache; quét malware.</td></tr>
+    </tbody>
+  </table>
+  <p class="side" style="float:none;width:auto;margin:0">Nguồn: CompTIA 220-1202 V15 Exam Objectives 3.1–3.4; tài liệu Microsoft (stop error, WinRE Startup Repair, bootrec, w32tm, Services, virtual memory, user profile); hỗ trợ Apple và Google; <a href="https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/220-1202-training-course/">Professor Messer 220-1202</a>.</p>
+
+  <h2><span class="num">5</span>Luyện nhớ: gõ ra, đừng nhìn</h2>
+  <p>Bốn bộ thẻ: Windows issues (14), Mobile issues (12), Mobile security (8), PC security symptoms (10). Mỗi lần làm một bộ cũng được.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget drill" id="drill"></div>
+
+  <h2><span class="num">6</span>Tình huống kiểu đề thi</h2>
+  <p>Mỗi câu đều có chữ FIRST, NEXT hoặc MOST likely: chọn bước <strong>đơn giản, ít rủi ro nhất</strong> mà vẫn hợp với triệu chứng.</p>
+  <div class="lang-toggle"></div>
+  <div class="widget quiz">
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">1. After installing a new network adapter driver, a PC shows a blue screen on every startup. What should the technician do FIRST?</span>
+        <span class="vi-t">Sau khi cài driver card mạng mới, PC màn hình xanh mỗi lần khởi động. Kỹ thuật viên nên làm gì TRƯỚC?</span></p>
+      <ol class="opts"><li>Replace the RAM</li><li>Boot into Safe Mode and roll back the driver</li><li>Reinstall Windows</li><li>Run Disk Cleanup</li><li>Replace the CMOS battery</li></ol>
+      <p class="why">Lỗi xuất hiện ngay sau một thay đổi → hoàn tác thay đổi đó. Cài lại là bước cuối.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">2. A desktop displays "No operating system found" on Monday morning. The user had plugged in a USB drive on Friday. What should the technician check FIRST?</span>
+        <span class="vi-t">Sáng thứ Hai, một máy bàn báo "No operating system found". Hôm thứ Sáu người dùng đã cắm một USB. Kỹ thuật viên nên kiểm tra gì TRƯỚC?</span></p>
+      <ol class="opts"><li>Run bootrec /rebuildbcd</li><li>Replace the hard drive</li><li>Reinstall the OS</li><li>Remove the USB drive and check the boot order</li><li>Update the video driver</li></ol>
+      <p class="why">Đơn giản trước: máy đang cố khởi động từ USB.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">3. Windows fails to load after a power outage. The technician boots into the Windows Recovery Environment. Which tool should be tried FIRST?</span>
+        <span class="vi-t">Windows không khởi động được sau một lần mất điện. Kỹ thuật viên vào được Windows Recovery Environment. Nên thử công cụ nào TRƯỚC?</span></p>
+      <ol class="opts"><li>Startup Repair</li><li>Reset this PC</li><li>diskpart clean</li><li>format C:</li><li>Disk Cleanup</li></ol>
+      <p class="why">Startup Repair tự sửa, không mất dữ liệu. Reset, diskpart, format đều xoá dữ liệu.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">4. A backup service will not start. Event Viewer says a service it depends on is stopped. Where should the technician look?</span>
+        <span class="vi-t">Dịch vụ sao lưu không khởi động được. Event Viewer báo một dịch vụ mà nó phụ thuộc đang dừng. Kỹ thuật viên nên xem ở đâu?</span></p>
+      <ol class="opts"><li>Disk Management</li><li>System Information</li><li>The Dependencies tab in services.msc</li><li>Device Manager</li><li>Resource Monitor</li></ol>
+      <p class="why">services.msc → Properties → Dependencies cho thấy dịch vụ cần chạy trước.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">5. A user with a webcam, headset, keyboard, mouse, and two external drives on the front USB ports gets a "USB controller resource" warning. What is the BEST fix?</span>
+        <span class="vi-t">Người dùng cắm webcam, tai nghe, bàn phím, chuột và hai ổ ngoài vào các cổng USB phía trước thì nhận cảnh báo "USB controller resource". Cách sửa TỐT NHẤT?</span></p>
+      <ol class="opts"><li>Increase virtual memory</li><li>Move some devices to ports on a different USB controller</li><li>Disable USB selective suspend</li><li>Replace the keyboard</li><li>Increase the size of the page file</li></ol>
+      <p class="why">Một controller hết tài nguyên → chia thiết bị sang controller khác (thường là cổng sau).</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">6. Several users cannot sign in to the domain. Their clocks are 12 minutes behind. After the time is corrected, it drifts again each time the PCs are powered off. What should be replaced?</span>
+        <span class="vi-t">Vài người dùng không đăng nhập được domain. Đồng hồ máy họ chậm 12 phút. Sau khi chỉnh lại, giờ lại lệch mỗi lần tắt máy. Nên thay gì?</span></p>
+      <ol class="opts"><li>The network cable</li><li>The domain controller</li><li>The power supply</li><li>The CMOS battery</li><li>The memory modules</li></ol>
+      <p class="why">Mất giờ khi tắt máy → pin CMOS. Lệch giờ làm Kerberos lỗi.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">7. One user's sign-in takes five minutes on any company PC, while other users sign in quickly. What is the MOST likely cause?</span>
+        <span class="vi-t">Một người dùng đăng nhập mất 5 phút trên bất kỳ PC nào của công ty, người khác thì nhanh. Nguyên nhân MOST likely là gì?</span></p>
+      <ol class="opts"><li>A large or corrupted user profile</li><li>A failing CMOS battery</li><li>A bad network switch</li><li>An outdated BIOS</li><li>A full Recycle Bin on one PC</li></ol>
+      <p class="why">Chỉ một tài khoản chậm, ở mọi máy → profile (roaming) của người đó.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">8. A messaging app on an Android phone closes immediately each time it opens. Restarting the app did not help. What should be tried NEXT?</span>
+        <span class="vi-t">Ứng dụng nhắn tin trên Android tắt ngay mỗi lần mở. Mở lại app không ăn thua. Nên thử gì TIẾP THEO?</span></p>
+      <ol class="opts"><li>Factory reset the phone</li><li>Root the phone</li><li>Clear the app's cache</li><li>Enable developer mode</li><li>Replace the phone's battery</li></ol>
+      <p class="why">Thứ tự: force stop → clear cache → update → reinstall. Factory reset là cuối cùng; root và developer mode là rủi ro bảo mật.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">9. A phone cannot install an OS update. It has 40 GB free and is on Wi-Fi, with 15% battery. What should the user do?</span>
+        <span class="vi-t">Điện thoại không cài được bản cập nhật OS. Còn trống 40 GB, đang dùng Wi-Fi, pin 15%. Người dùng nên làm gì?</span></p>
+      <ol class="opts"><li>Clear the browser cache</li><li>Connect the charger and try again</li><li>Turn on rotation lock</li><li>Enable NFC</li><li>Forget the Wi-Fi network</li></ol>
+      <p class="why">Bản cập nhật OS thường cần pin đủ (khoảng 50%) hoặc đang sạc.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">10. A tablet used for presentations stays in portrait mode when turned sideways, in every app. What should be checked FIRST?</span>
+        <span class="vi-t">Máy tính bảng dùng để trình chiếu vẫn ở chiều dọc khi xoay ngang, trong mọi ứng dụng. Nên kiểm tra gì TRƯỚC?</span></p>
+      <ol class="opts"><li>Battery health</li><li>Developer mode</li><li>The Wi-Fi connection</li><li>Rotation lock</li><li>Location services</li></ol>
+      <p class="why">Mọi app đều không xoay → rotation lock.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">11. An employee's phone reports high data usage and shows ads on the home screen. The employee recently installed a flashlight app from a website link. What is the MOST likely cause?</span>
+        <span class="vi-t">Điện thoại của nhân viên báo dùng nhiều dữ liệu và hiện quảng cáo ngay trên màn hình chính. Nhân viên vừa cài một app đèn pin từ link trên một website. Nguyên nhân MOST likely?</span></p>
+      <ol class="opts"><li>A malicious app installed from an unofficial source</li><li>A failing battery</li><li>Rotation lock</li><li>An expired certificate on the carrier's network</li><li>Low screen brightness</li></ol>
+      <p class="why">Sideloading app lạ + data cao + quảng cáo → app độc.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">12. A company's MDM blocks one employee's iPhone from accessing email, reporting that the device is "compromised". The employee removed Apple's restrictions to install custom themes. What is the cause?</span>
+        <span class="vi-t">MDM của công ty chặn iPhone của một nhân viên vào email, báo thiết bị "compromised". Nhân viên đã gỡ giới hạn của Apple để cài giao diện tuỳ biến. Nguyên nhân là gì?</span></p>
+      <ol class="opts"><li>Developer mode is off</li><li>Rotation lock is on</li><li>The phone is jailbroken</li><li>NFC is disabled</li><li>Location services are turned off</li></ol>
+      <p class="why">Gỡ giới hạn của Apple = jailbreak. MDM chặn máy đã jailbreak/root.</p>
+    </div>
+    <div class="mcq" data-answer="1">
+      <p class="q"><span class="en-t">13. A pop-up from "PC Defender Ultimate" says 47 viruses were found and asks for a credit card to remove them. The company uses Microsoft Defender. What is this?</span>
+        <span class="vi-t">Pop-up từ "PC Defender Ultimate" báo phát hiện 47 virus và đòi thẻ tín dụng để gỡ. Công ty dùng Microsoft Defender. Đây là gì?</span></p>
+      <ol class="opts"><li>A valid Windows Security alert</li><li>A false antivirus alert from rogue software</li><li>A certificate warning</li><li>A Windows Update failure</li><li>A time drift warning</li></ol>
+      <p class="why">Antivirus lạ đòi tiền → rogue antivirus (scareware). Không nhập thẻ, quét bằng AV thật.</p>
+    </div>
+    <div class="mcq" data-answer="3">
+      <p class="q"><span class="en-t">14. On one PC, every HTTPS website shows a certificate error, including well-known sites. Other PCs are fine. What should the technician check FIRST?</span>
+        <span class="vi-t">Trên một PC, mọi trang HTTPS đều báo lỗi chứng chỉ, kể cả trang lớn. PC khác vẫn bình thường. Kỹ thuật viên nên kiểm tra gì TRƯỚC?</span></p>
+      <ol class="opts"><li>Replace the network card</li><li>Reinstall the browser</li><li>Disable the firewall</li><li>The PC's date and time</li><li>Increase the virtual memory</li></ol>
+      <p class="why">Sai ngày giờ → mọi chứng chỉ trông như hết hạn. Đơn giản và hay gặp nhất.</p>
+    </div>
+    <div class="mcq" data-answer="0">
+      <p class="q"><span class="en-t">15. A user types the correct address of their bank but lands on a look-alike site. The same happens in every browser on this PC only. Which should be checked?</span>
+        <span class="vi-t">Người dùng gõ đúng địa chỉ ngân hàng nhưng vào trang giả. Hiện tượng này xảy ra trên mọi trình duyệt, chỉ trên PC này. Nên kiểm tra gì?</span></p>
+      <ol class="opts"><li>The hosts file and DNS settings</li><li>The pop-up blocker</li><li>Battery health</li><li>The screen resolution</li><li>The page file size</li></ol>
+      <p class="why">Mọi trình duyệt cùng bị → không phải extension; do file hosts hoặc DNS trên máy bị sửa.</p>
+    </div>
+    <div class="mcq" data-answer="2">
+      <p class="q"><span class="en-t">16. Files on a user's desktop have been renamed with a ".locked" extension and cannot be opened. What should the technician do FIRST?</span>
+        <span class="vi-t">File trên desktop của người dùng bị đổi tên thêm đuôi ".locked" và không mở được. Kỹ thuật viên nên làm gì TRƯỚC?</span></p>
+      <ol class="opts"><li>Rename the files back</li><li>Run Disk Cleanup</li><li>Disconnect the PC from the network</li><li>Update the browser</li><li>Rebuild the user's profile</li></ol>
+      <p class="why">Ransomware → cách ly ngay (bước 2 của 10 bước) để không lây sang ổ chia sẻ.</p>
+    </div>
+  </div>
+
+  <div class="callout ok">
+    <p><strong>Bạn đã thắng khi:</strong> làm hết bốn bộ thẻ, quiz đúng ≥ 14/16.
+    Đây là bài duy nhất của domain 3.0. Bước tiếp theo (theo <a href="../reference/lo-trinh-30-ngay.html">lộ trình</a>): <a href="../tests/c2-3-software-troubleshooting.html"><strong>kiểm tra chương Software Troubleshooting</strong></a>, rồi sang domain 4.0 Operational Procedures.</p>
+  </div>
+
+  <div class="results-export"></div>
+
+  <h2><span class="num">7</span>Nguồn chính nên xem</h2>
+  <p>
+    Professor Messer, các video 3.1 – 3.4 trong <strong><a href="https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/220-1202-training-course/">220-1202 Training Course</a></strong>
+    (xử lý sự cố Windows, ứng dụng di động, bảo mật di động, bảo mật PC). Xem video trước, rồi làm phần thẻ và quiz.
+  </p>
+
+  <div class="ask">
+    💬 <strong>Có chỗ nào chưa rõ?</strong> Hỏi lại thầy (Claude) ngay trong cuộc trò chuyện. Ví dụ: "khi nào dùng Startup Repair, khi nào dùng bootrec?",
+    "clear cache khác clear storage thế nào?", "vì sao sai giờ lại gây lỗi chứng chỉ?".
+  </div>
+
+  <nav class="nav-foot">
+    <a href="../tests/c2-2-security.html">← Kiểm tra chương Security</a>
+    <a href="../reference/xu-ly-su-co-phan-mem.html">Bảng tra Bài 20 →</a>
+    <a href="../tests/c2-3-software-troubleshooting.html">📝 Kiểm tra chương Software Troubleshooting →</a>
+  </nav>
+</main>
+<script src="../assets/i18n.js?v=2"></script>
+
+<script src="../assets/results.js?v=8"></script>
+<script src="../assets/quiz.js?v=7"></script>
+<script src="../assets/data-weak.js?v=34"></script>
+<script src="../assets/data-sw-troubleshoot.js?v=3"></script>
+<script src="../assets/drill.js?v=11"></script>
+<script src="../assets/figures.js?v=35"></script>
+<script>
+  const OPEN = WEAK_CARDS.filter((c) => !c.once);
+  Drill.mount(document.getElementById("warmup"), { modes: { "Review · kiểm tra Security, OS, Bài 19, Bài 13": Drill.mix([
+    [{ sec: OPEN.filter((c) => c.sec) }, 3], [{ os: OPEN.filter((c) => c.os) }, 3], [{ w19: OPEN.filter((c) => c.w19) }, 3], [{ w13: OPEN.filter((c) => c.w13) }, 3]
+  ]) } });
+  Drill.mount(document.getElementById("drill"), { modes: SW_TROUBLESHOOT_DECKS });
+</script>
+<script src="../assets/data-notebook.js?v=9"></script>
+<script src="../assets/notebook.js?v=2"></script>
+<script src="../assets/data-scenes-2.js?v=1"></script>
+<script src="../assets/scene.js?v=2"></script>
+<script src="../assets/abbr-data.js?v=45"></script>
+<script src="../assets/abbr.js?v=8"></script>
+<script src="../assets/data-site.js?v=2"></script>
+<script src="../assets/review.js?v=2"></script>
+<script src="../assets/m3d.js?v=2"></script>
+<script src="../assets/models-hw.js?v=2"></script>
+<script src="../assets/models-idea.js?v=2"></script>
+<script src="../assets/data-map.js?v=2"></script>
+<script src="../assets/explore.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>
