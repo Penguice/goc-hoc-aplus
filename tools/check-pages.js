@@ -87,3 +87,11 @@ window.sheet = (keys, cols = 3, w = 640, s = 1200 / cols / 640) => {
   o.innerHTML = `<div style="display:grid;grid-template-columns:repeat(${cols},${w}px);gap:14px;zoom:${s};width:max-content">${keys.map(() => '<div style="background:var(--stage);border:1px solid var(--rule);display:flex"><div class="dm"></div></div>').join("")}</div>`; document.body.append(o);
   [...o.querySelectorAll(".dm")].forEach((d, i) => { const x = Demo.mount(d, Demo.find(keys[i], "", "") || Demo.defs[keys[i]]); x.replay(); });
 };
+// tiles whose name is broken in the middle of a word, at a page width
+window.brokenTiles = async (pages, w, n = 6) => {
+  const out = [], q = pages.slice();
+  await Promise.all(Array.from({ length: n }, async () => { while (q.length) { const p = q.shift(), f = document.createElement("iframe"); f.style.cssText = `position:fixed;left:0;top:0;width:${w}px;height:800px;border:0;z-index:9`; document.body.append(f); f.src = "/" + p + "?w=" + Math.random(); await new Promise((r) => { f.onload = r; }); await new Promise((r) => setTimeout(r, 400));
+    const d = f.contentWindow.document, look = () => d.querySelectorAll(".tile b").forEach((b) => { if (b.offsetParent) for (const t of b.childNodes) if (t.nodeType === 3) for (const m of t.data.matchAll(/[^\s\-·/]+/g)) { const r = d.createRange(); r.setStart(t, m.index); r.setEnd(t, m.index + m[0].length); if (new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > 1) { out.push(p.replace(/^.*\//, "").slice(0, 20) + ": " + t.data); break; } } });
+    const st = [...d.querySelectorAll(".track button")]; if (st.length) for (const b of st) { b.click(); await new Promise((r) => setTimeout(r, 60)); look(); } else look(); f.remove(); } }));
+  return [...new Set(out)];
+};

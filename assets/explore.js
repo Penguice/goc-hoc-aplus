@@ -68,7 +68,7 @@ window.Explore = (function () {
     const view = new Proxy({}, { get: (_, k) => { if (!view3) view3 = M3D.view($(".ex-view"), { onPick: (i) => pickPart(i) }); return typeof view3[k] === "function" ? view3[k].bind(view3) : view3[k]; } });   // WebGL only when an item needs it
     items.forEach((it, i) => {
       const b = el(`<button type="button" class="tile${it.ghi ? " ghi" : ""}${it.pic === "3d" ? "" : " txt"}" data-i="${i}">${it.pic === "3d" ? '<canvas width="10" height="10"></canvas>' : ""}<b></b><small></small></button>`);
-      b.querySelector("b").textContent = it.name; b.querySelector("small").textContent = it.sub || ""; if (!it.sub) b.querySelector("small").remove();
+      b.querySelector("b").innerHTML = esc(it.name).replace(/(\S)\/(?=\S)/g, "$1/<wbr>"); b.querySelector("small").textContent = it.sub || ""; if (!it.sub) b.querySelector("small").remove();
       b.dataset.tip = (it.cells ? it.text : it.note ? plain(it.note) : "").slice(0, 150);
       b.dataset.m = it.id; b.dataset.pic = it.pic; tiles.appendChild(b);
       if (it.pic !== "3d") return;

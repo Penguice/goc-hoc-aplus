@@ -3,7 +3,7 @@ Usage: py -I tools/build.py   (raise V after changing app/explore/m3d/models fil
 import glob, html, json, os, re, sys
 sys.stdout.reconfigure(encoding="utf-8")
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/') + '/'
-V = "3"
+V = "4"
 rd = lambda p: open(p, encoding="utf-8", newline="").read()
 def wr(p, s): open(p, "w", encoding="utf-8", newline="").write(s)
 clean = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", x))).strip()

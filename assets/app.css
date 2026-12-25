@@ -67,7 +67,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, canvas:focus-visib
 /* explorer: tiles + stage + one item's content */
 .ex { margin: 1.25rem 0 2rem; border: 1.5px solid var(--edge); border-radius: 18px; background: var(--card); overflow: hidden; box-shadow: 0 4px 0 var(--drop); clear: both; scroll-margin-top: 72px; }
 .ex-head { display: flex; align-items: center; gap: 1rem; padding: .75rem 1rem .1rem; } .ex-head h3 { margin: 0; font-size: 1.08rem; flex: 1; } .ex-head.bare h3 { font-weight: 500; font-size: .92rem; color: var(--ink-soft); } .ex-tools { display: flex; gap: .45rem; margin-left: auto; }
-.ex-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: .5rem; padding: .7rem 1rem 1rem; } .ex-tiles.few { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }
+.ex-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: .5rem; padding: .7rem 1rem 1rem; } .ex-tiles.few { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }
 .tile { position: relative; font: inherit; color: var(--ink); background: var(--paper); border: 1.5px solid var(--rule); border-radius: 13px; padding: .3rem .35rem .55rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; transition: transform .12s, border-color .12s, background .12s; }
 .tile canvas { width: 100%; height: 78px; display: block; pointer-events: none; } .tile b { font-size: .83rem; line-height: 1.25; font-weight: 600; overflow-wrap: anywhere; } .tile small { font-size: .72rem; color: var(--ink-soft); line-height: 1.25; }
 .tile:hover { transform: translateY(-3px); border-color: var(--edge); } .tile[aria-pressed=true] { background: var(--p-y); border-color: var(--edge); box-shadow: 0 3px 0 var(--drop); }
@@ -156,7 +156,7 @@ html[lang=en] .abbr-pop .ap-vi, html[lang=en] .abbr-list td:nth-child(3), html[l
 }
 @media (max-width: 640px) {
   .page { padding: 1rem .8rem 3rem; } .find em, .find kbd { display: none; } .find { flex: 0 0 42px; justify-content: center; padding: 0; } .lh-3d { display: none; }
-  .ex-tiles, .ex-tiles.few { display: flex; overflow-x: auto; scroll-snap-type: x proximity; padding: .6rem .8rem .9rem; gap: .45rem; } .tile { flex: 0 0 104px; scroll-snap-align: center; } .tile canvas { height: 66px; }
+  .ex-tiles, .ex-tiles.few { display: flex; overflow-x: auto; scroll-snap-type: x proximity; padding: .6rem .8rem .9rem; gap: .45rem; } .tile { flex: 0 0 124px; padding-inline: .15rem; scroll-snap-align: center; } .tile canvas { height: 66px; }
   .quizzing .ex-tiles { display: grid; grid-template-columns: repeat(3, 1fr); }
   .ex-view { min-height: 300px; height: 300px; flex: none; } .ex-head { flex-wrap: wrap; gap: .4rem .8rem; } .ex-bar { padding: .5rem .6rem; } .chip { min-height: 40px; } .chip.sq { min-width: 40px; }
   .ex-info { padding: .9rem 1rem 1rem; } .track button { min-width: 5rem; } .bar .btn3:first-child span { display: none; } .bar .btn3 { padding: .5rem .9rem; } .m3-tag { font-size: .74rem; } .track.plain { position: static; }
