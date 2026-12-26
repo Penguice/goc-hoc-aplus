@@ -101,7 +101,7 @@ html[data-lang=en] .sc-q .vi-t { display: none; }
   .sc-dots button { width: 34px; height: 34px; }
   .sc-play button { min-height: 44px; min-width: 44px; }
   .sc-play { grid-row: 1; } .sc-title, .sc-hint { grid-column: 1 / -1; } .sc-title { margin-top: .35rem; }
-  .lb text { font-size: calc(var(--k) * 12.5px); } .lb .l2 { font-size: calc(var(--k) * 11.5px); }
+  .lb text { font-size: calc(var(--k) * 12.5px); } .lb .l2 { font-size: calc(var(--k) * 11.5px); } .low .lb text { font-size: calc(var(--k) * 11.5px); } .low .lb .l2 { font-size: calc(var(--k) * 10.5px); }
 }
 @media (prefers-reduced-motion: reduce) { .scene *, .scene { animation: none !important; transition: none !important; } }
 @media print { .sc-nav, .sc-play, .sc-dots { display: none; } }

@@ -89,9 +89,10 @@
         const done = root.classList.contains("test-done"), one = !all;
         list.classList.toggle("pg", one); nav.hidden = !one;
         qs.forEach((q, k) => { q.classList.toggle("cur", k === i); const b = pal.children[k]; b.className = [k === i && one ? "cur" : "", done ? (q.classList.contains("is-right") ? "ok" : "bad") : q.querySelector("input:checked") ? "got" : "", q.dataset.flag ? "flag" : ""].join(" "); });
+        if (pal.scrollWidth > pal.clientWidth) { const c = pal.children[i]; pal.scrollLeft = c.offsetLeft - pal.offsetLeft - pal.clientWidth / 2 + 16; }
         nav.children[0].disabled = !i; nav.children[2].disabled = i === qs.length - 1; nav.children[1].setAttribute("aria-pressed", !!qs[i].dataset.flag); sw.textContent = all ? "▢ Từng câu một" : "☰ Hiện tất cả câu";
       };
-      const top = () => { if (pal.getBoundingClientRect().top < 60) scrollTo({ top: scrollY + pal.getBoundingClientRect().top - 120 }); };
+      const top = () => { if (window.fitHeight && fitHeight()) { const y = scrollY + pal.getBoundingClientRect().top - 96; if (Math.abs(scrollY - y) > 4) scrollTo({ top: y }); return; } if (pal.getBoundingClientRect().top < 60) scrollTo({ top: scrollY + pal.getBoundingClientRect().top - 120 }); };
       pal.addEventListener("click", (e) => { if (!e.target.dataset.k) return; i = +e.target.dataset.k; paint(); if (all) qs[i].scrollIntoView({ block: "center" }); });
       nav.addEventListener("click", (e) => { const d = e.target.dataset.d; if (d == null) return; if (d === "0") { if (qs[i].dataset.flag) delete qs[i].dataset.flag; else qs[i].dataset.flag = 1; } else { i += +d; top(); } paint(); });
       sw.addEventListener("click", () => { all = !all; paint(); }); list.addEventListener("change", paint);
@@ -176,7 +177,10 @@
       track.querySelectorAll("button").forEach((b, k) => { b.setAttribute("aria-current", k === i ? "step" : "false"); b.classList.toggle("done", rec.seen.includes(k) && k !== i); });
       const c = track.children[i]; track.scrollTo({ left: c.offsetLeft - track.clientWidth / 2 + c.offsetWidth / 2, behavior: first ? "auto" : "smooth" });
       bar.children[0].disabled = !i; bar.children[1].hidden = i === steps.length - 1; if (steps[i + 1]) bar.children[1].firstElementChild.textContent = "Tiếp: " + steps[i + 1].name;
-      if (!keep) { history[first ? "replaceState" : "pushState"](null, "", "#s" + i); if (!first) scrollTo({ top: Math.max(0, track.offsetTop - 70), behavior: "auto" }); }
+      if (!keep) { history[first ? "replaceState" : "pushState"](null, "", "#s" + i); if (!first) {
+        const box = window.fitHeight && fitHeight() ? [...steps[i].el.children].filter((n) => n.tagName !== "H2" && n.offsetParent).slice(0, 3).find((n, k) => n.matches(k ? ".quiz,.drill" : ".scene,.ex,.quiz,.drill")) : null;   // phones: a learning box right after the title fills the screen at once
+        if (box) box.scrollIntoView({ block: "start", behavior: "auto" }); else scrollTo({ top: Math.max(0, track.offsetTop - 70), behavior: "auto" });
+      } }
       if (term) for (const x of steps[i].el.querySelectorAll(".ex")) { const k = x.explorer.find(term); if (k >= 0) { x.explorer.show(k, true); requestAnimationFrame(() => x.scrollIntoView({ block: "start" })); break; } }
     }
     function fromHash(first) {

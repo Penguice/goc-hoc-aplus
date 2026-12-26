@@ -82,11 +82,24 @@ window.Explore = (function () {
     const bApart = btn("chip", "⧉ Tháo rời", "Tách các bộ phận ra", () => { apart = !apart; view.explode(apart); bApart.textContent = apart ? "⧉ Lắp lại" : "⧉ Tháo rời"; bApart.setAttribute("aria-pressed", apart); });
     const bQuiz = btn("chip", "🎯 Đố bộ phận", "Bấm đúng bộ phận theo mô tả", () => partQuiz());
     const bPhoto = btn("chip", "📷 Ảnh thật", "So với ảnh chụp", () => { photo.hidden = !photo.hidden; bPhoto.textContent = photo.hidden ? "📷 Ảnh thật" : "🧊 Mô hình 3D"; });
-    const bPlay = btn("chip", "▶ Xem lại", "Chạy lại từ đầu", () => live && live.replay());
-    const bIn = btn("chip sq", "+", "Phóng to", () => view.zoom(1.25)), bOut = btn("chip sq", "−", "Thu nhỏ", () => view.zoom(.8)), bReset = btn("chip sq", "↻", "Về góc nhìn đầu", () => { view.reset(); pickPart(-1); });
+    const lab = (t) => { const [i, ...r] = (window.I18N ? I18N.tr(t) : t).split(" "); return `${i} <span>${r.join(" ")}</span>`; }, fit = window.fitHeight || (() => 0);   // icon + words: phones hide the words next to a title
+    const bPlay = btn("chip", lab("▶ Xem lại"), "Chạy lại từ đầu", () => live && live.replay());
+    const bIn = btn("chip sq zoom", "+", "Phóng to", () => view.zoom(1.25)), bOut = btn("chip sq zoom", "−", "Thu nhỏ", () => view.zoom(.8)), bReset = btn("chip sq", "↻", "Về góc nhìn đầu", () => { view.reset(); pickPart(-1); });
     bar.append(bPlay, bApart, bQuiz, bPhoto, bIn, bOut, bReset);
-    if (items.length >= 3 && items.filter((x) => x.cells).length >= 3) tools.append(btn("chip", "🎯 Đố tôi", "Đọc mô tả, chọn đúng hình", () => tileQuiz()));
-    if (original) { original.classList.add("ex-orig"); const bT = btn("chip", "☰ Bảng", "Xem dạng bảng chữ", () => { const on = box.classList.toggle("as-table"); bT.textContent = on ? "🧊 Hình" : "☰ Bảng"; }); tools.append(bT); box.append(original); }
+    if (items.length >= 3 && items.filter((x) => x.cells).length >= 3) tools.append(btn("chip", lab("🎯 Đố tôi"), "Đọc mô tả, chọn đúng hình", () => tileQuiz()));
+    if (original) { original.classList.add("ex-orig"); const bT = btn("chip", lab("☰ Bảng"), "Xem dạng bảng chữ", () => { const on = box.classList.toggle("as-table"); bT.innerHTML = lab(on ? "🧊 Hình" : "☰ Bảng"); }); tools.append(bT); box.append(original); }
+    if (fit()) tools.prepend(bPlay);
+    // phones: the picture takes the height that the words leave, so the whole box is on one screen. Too much for that: first a slightly
+    // smaller live picture, then tighter words, at last the words scroll inside their own part while the picture stays in view.
+    function fitBox() {
+      const H = fit(), v = $(".ex-view"), st = $(".ex-stage"), is3 = !v.hidden; dm.style.zoom = v.style.height = info.style.maxHeight = ""; box.classList.remove("tight", "roll"); if (!H || !box.offsetHeight) return;
+      const low = () => bar.hidden ? 0 : bar.offsetHeight, room = () => H - 4 - (box.offsetHeight - st.offsetHeight) - low(), need = () => (is3 ? 175 : dm.hidden ? 0 : dm.offsetHeight * (dm.currentCSSZoom || 1));
+      for (const [z, t] of is3 ? [["", 0], ["", 1]] : [["", 0], [.94, 0], [.94, 1], [.88, 1], [.82, 1]]) { if (t || need() > room()) { box.classList.toggle("tight", !!t); if (!is3) dm.style.zoom = z; } if (need() <= room()) break; }
+      if (is3) v.style.height = Math.max(175, Math.min(300, room())) + "px";
+      if (!is3 && box.offsetHeight - H > info.offsetHeight - 120) dm.style.zoom = .74;
+      const over = Math.round(box.offsetHeight - H); if (over > 0) { const h = info.offsetHeight; box.classList.add("roll"); info.style.maxHeight = Math.max(120, h - over) + "px"; info.scrollTop = 0; }
+    }
+    let wide = 0; new ResizeObserver(() => { if (box.offsetWidth !== wide) { wide = box.offsetWidth; requestAnimationFrame(fitBox); } else if (fit() && box.offsetHeight > fit() + 1 && !box.classList.contains("roll")) requestAnimationFrame(fitBox); }).observe(box);   // also when words grew after a translation
 
     function abbr(name) {
       const D = window.ABBR || {}, keys = [name, ...name.split(/\s*[·/,]\s*/)].filter((k, i, a) => D[k] && a.indexOf(k) === i);
@@ -99,7 +112,7 @@ window.Explore = (function () {
       [bIn, bOut, bReset].forEach((b) => { b.hidden = !is3; }); bPlay.hidden = !it.demo;
       if (is3) { model = view.load(id); apart = !!(M3D.get(id) || {}).open; if (apart) view.explode(true); } else { model = { parts: [] }; apart = false; }
       if (it.demo) { live = Demo.mount(dm, it.demo); if (onScreen) live.replay(); }
-      bApart.hidden = !model.apart; bApart.textContent = apart ? "⧉ Lắp lại" : "⧉ Tháo rời"; bQuiz.hidden = model.parts.length < 3; bPhoto.hidden = !it.photo || it.pic === "photo"; bar.hidden = [...bar.children].every((b) => b.hidden);
+      bApart.hidden = !model.apart; bApart.textContent = apart ? "⧉ Lắp lại" : "⧉ Tháo rời"; bQuiz.hidden = model.parts.length < 3; bPhoto.hidden = !it.photo || it.pic === "photo"; bar.hidden = [...bar.children].every((b) => b.hidden || (fit() && b.matches(".sq")));
       if (it.photo) photo.innerHTML = `<img src="${it.photo.src}" alt="${esc(it.photo.alt)}"><span class="credit">${it.photo.credit}</span>`; if (it.pic === "photo") photo.hidden = false;
       tiles.querySelectorAll(".tile").forEach((b, k) => { b.setAttribute("aria-pressed", k === i); b.classList.toggle("seen", seen.has(k)); b.classList.remove("yes", "no", "out"); });
       if (scroll) { const b = tiles.children[i]; if (b && tiles.scrollWidth > tiles.clientWidth) tiles.scrollTo({ left: b.offsetLeft - tiles.clientWidth / 2 + b.offsetWidth / 2, behavior: "smooth" }); }
@@ -115,6 +128,7 @@ window.Explore = (function () {
       }
       if (items.length > 1) info.append(el(`<div class="ex-step"><button type="button" class="chip" data-go="-1" ${i ? "" : "disabled"} aria-label="Mục trước">←</button><span>${seen.size}/${items.length} đã xem</span><button type="button" class="chip" data-go="1" ${i < items.length - 1 ? "" : "disabled"}>${i < items.length - 1 ? esc(items[i + 1].name) + " →" : "Hết"}</button></div>`));
       if (p && is3) { const pi = M3D.get(id).parts.findIndex((x) => ((x[3] && x[3].vi) || x[0]) === p), q = model.parts.find((x) => x.i === pi); if (q) { part = q.i; view.select(part); info.querySelectorAll(".pchip").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.p === part)); } }
+      fitBox();
     }
     function pickPart(i) {
       if (quiz && quiz.kind === "part") return partAnswer(i);
@@ -139,7 +153,7 @@ window.Explore = (function () {
       const q = quiz; if (q.n >= q.pool.length) { box.classList.remove("quizzing"); tiles.querySelectorAll(".tile").forEach((b) => b.classList.remove("yes", "no", "out")); return endGame(q.pool.length, q.wrong, tileQuiz); }
       q.miss = false; const { it } = q.pool[q.n];
       tiles.querySelectorAll(".tile").forEach((b) => { b.classList.remove("yes", "no"); b.removeAttribute("aria-pressed"); });
-      info.innerHTML = `<div class="ex-ask"><p class="ex-h">🎯 Câu ${q.n + 1}/${q.pool.length} · Bấm vào hình đúng ở hàng trên</p><p class="ask-t">${esc(mask(it.text, it.name)).slice(0, 320)}</p><p class="ask-f"></p><div class="ex-step"><button type="button" class="chip" data-q="skip">Xem đáp án</button><button type="button" class="chip" data-q="exit">Thoát</button></div></div>`;
+      info.innerHTML = `<div class="ex-ask"><p class="ex-h">🎯 Câu ${q.n + 1}/${q.pool.length} · Bấm vào hình đúng ở hàng trên</p><p class="ask-t">${esc(mask(it.text, it.name)).slice(0, 320)}</p><p class="ask-f"></p><div class="ex-step"><button type="button" class="chip" data-q="skip">Xem đáp án</button><button type="button" class="chip" data-q="exit">Thoát</button></div></div>`; fitBox();
     }
     function tileAnswer(i) {
       const q = quiz, r = q.pool[q.n], f = info.querySelector(".ask-f"), t = tiles.children[i]; if (q.lock) return;
@@ -153,7 +167,7 @@ window.Explore = (function () {
     function askPart() {
       const q = quiz; if (q.n >= q.pool.length) { view.quiz(false); return endGame(q.pool.length, q.wrong, partQuiz); }
       q.miss = false; view.select(-1);
-      info.innerHTML = `<div class="ex-ask"><p class="ex-h">🎯 Câu ${q.n + 1}/${q.pool.length} · Bấm vào bộ phận trên mô hình</p><p class="ask-t">${esc(mask(q.pool[q.n].desc, q.pool[q.n].name))}</p><p class="ask-f"></p><div class="ex-step"><button type="button" class="chip" data-q="skip">Xem đáp án</button><button type="button" class="chip" data-q="exit">Thoát</button></div></div>`;
+      info.innerHTML = `<div class="ex-ask"><p class="ex-h">🎯 Câu ${q.n + 1}/${q.pool.length} · Bấm vào bộ phận trên mô hình</p><p class="ask-t">${esc(mask(q.pool[q.n].desc, q.pool[q.n].name))}</p><p class="ask-f"></p><div class="ex-step"><button type="button" class="chip" data-q="skip">Xem đáp án</button><button type="button" class="chip" data-q="exit">Thoát</button></div></div>`; fitBox();
     }
     function partAnswer(i) {
       const q = quiz; if (i < 0 || q.lock) return; const r = q.pool[q.n], f = info.querySelector(".ask-f"), g = model.parts.find((x) => x.i === i); if (!g) return;

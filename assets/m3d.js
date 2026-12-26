@@ -298,7 +298,7 @@ window.M3D = (function () {
     all.forEach((v) => { if (!v.canvas.isConnected) { return; } if (!v.on) return; if (v.step && v.step(dt)) { v.dirty = true; more = true; } if (v.dirty) { v.dirty = false; v.paint(); } });
     if (more) kick();
   }
-  const io = new IntersectionObserver((l) => l.forEach((e) => { const v = e.target.__v; if (!v) return; v.on = e.isIntersecting; if (v.on) { v.dirty = true; kick(); } }), { rootMargin: "80px" });
+  const io = new IntersectionObserver((l) => l.forEach((e) => { const v = e.target.__v; if (!v) return; v.on = e.isIntersecting; if (!v.on && v.leave) v.leave(); if (v.on) { v.dirty = true; kick(); } }), { rootMargin: "80px" });
   const ro = new ResizeObserver((l) => l.forEach((e) => { const v = e.target.__v; if (v) { v.size(); v.dirty = true; kick(); } }));
   let ready = false; const pending = [];
   Promise.race([document.fonts ? document.fonts.load(FONT.replace("46px", "20px"), "Aâ").catch(() => 0) : 0, new Promise((r) => setTimeout(r, 1500))]).then(() => { ready = true; pending.splice(0).forEach((f) => f()); });
@@ -324,7 +324,7 @@ window.M3D = (function () {
   // the big stage: drag to turn, named parts with callouts
   function view(box, opt = {}) {
     box.classList.add("m3-stage");
-    box.innerHTML = '<canvas class="m3-cv" tabindex="0" role="img"></canvas><svg class="m3-ln" aria-hidden="true"></svg><div class="m3-lb"></div>';
+    box.innerHTML = '<canvas class="m3-cv" tabindex="0" role="img"></canvas><svg class="m3-ln" aria-hidden="true"></svg><div class="m3-lb"></div><button type="button" class="m3-free" aria-pressed="false">✋ Xoay tự do</button>';
     const canvas = box.querySelector("canvas"), svg = box.querySelector("svg"), lb = box.querySelector(".m3-lb");
     const v = { yaw: 0, pitch: .4, zoom: 1, ex: 0, exTo: 0, time: 0, hot: -1, sel: -1, idle: true, pos: [], side: [] };
     let id = null, m = null, vp = null, labels = [], base = [0, 0], tz = 1, sway = 0, goal = null;
@@ -381,16 +381,31 @@ window.M3D = (function () {
     const oldSize = v.size; let wasWide = null;
     v.size = () => { oldSize(); if (wasWide !== wide()) { wasWide = wide(); build(); } };
 
-    let drag = null; const ptrs = new Map();
-    canvas.addEventListener("pointerdown", (e) => { ptrs.set(e.pointerId, [e.offsetX, e.offsetY]); canvas.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY, yaw: v.yaw, pitch: v.pitch, moved: 0, z: tz, d: null }; v.idle = false; goal = null; });
-    canvas.addEventListener("pointermove", (e) => {
-      if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, [e.offsetX, e.offsetY]);
-      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (!drag.d) drag.d = d; tz = Math.max(.7, Math.min(3, drag.z * d / drag.d)); drag.moved = 99; return redraw(); }
-      if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved = Math.max(drag.moved, Math.hypot(dx, dy)); v.yaw = drag.yaw + dx * .0095; v.pitch = Math.max(-.6, Math.min(1.5, drag.pitch + dy * .0085)); return redraw(); }
-      if (e.pointerType === "mouse" && m && vp) { const r = canvas.getBoundingClientRect(), h = pick(m, vp, v, (e.clientX - r.left) * v.dpr, (e.clientY - r.top) * v.dpr); if (h !== v.hot) { v.hot = h; canvas.style.cursor = h >= 0 ? "pointer" : "grab"; mark(); redraw(); } }
+    // Fingers: a swipe that starts up or down scrolls the page and never turns the model; one that starts sideways turns it and holds the page.
+    // The "free" button holds the page for every direction. A mouse always turns.
+    let drag = null, free = false; const ptrs = new Map(), bFree = box.querySelector(".m3-free");
+    const setFree = (on) => { free = on; box.classList.toggle("free", on); bFree.setAttribute("aria-pressed", on); bFree.textContent = on ? "✓ Xong" : "✋ Xoay tự do"; };
+    bFree.addEventListener("click", () => setFree(!free)); v.leave = () => { if (free) setFree(false); };
+    box.addEventListener("touchmove", (e) => { if (e.cancelable && drag && (free || drag.turn || ptrs.size > 1)) e.preventDefault(); }, { passive: false });
+    box.addEventListener("pointerdown", (e) => {
+      const touch = e.pointerType === "touch"; if (e.target.closest(".m3-free") || (!touch && e.target !== canvas)) return;
+      ptrs.set(e.pointerId, [e.clientX, e.clientY]); if (e.target === canvas) canvas.setPointerCapture(e.pointerId);
+      drag = { x: e.clientX, y: e.clientY, yaw: v.yaw, pitch: v.pitch, moved: 0, z: tz, d: null, turn: !touch, scroll: false }; if (!touch) { v.idle = false; goal = null; }
     });
-    const up = (e) => { ptrs.delete(e.pointerId); if (drag && drag.moved < 6 && e.type === "pointerup" && m && vp) { const r = canvas.getBoundingClientRect(), h = pick(m, vp, v, (e.clientX - r.left) * v.dpr, (e.clientY - r.top) * v.dpr); if (h >= 0) (opt.onPick || select)(h); else if (!v.quiz) { select(-1); if (opt.onPick) opt.onPick(-1); } } if (!ptrs.size) drag = null; };
-    canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up);
+    box.addEventListener("pointermove", (e) => {
+      if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+      if (drag && !drag.turn && ptrs.size === 1) {
+        const dx = Math.abs(e.clientX - drag.x), dy = Math.abs(e.clientY - drag.y); drag.moved = Math.max(drag.moved, Math.hypot(dx, dy));
+        if (drag.scroll || drag.moved < 6) return;
+        if (!free && dx <= dy) { drag.scroll = true; return; }
+        Object.assign(drag, { turn: true, x: e.clientX, y: e.clientY, yaw: v.yaw, pitch: v.pitch }); v.idle = false; goal = null;
+      }
+      if (drag && ptrs.size === 2) { v.idle = false; const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (!drag.d) drag.d = d; tz = Math.max(.7, Math.min(3, drag.z * d / drag.d)); drag.moved = 99; return redraw(); }
+      if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved = Math.max(drag.moved, Math.hypot(dx, dy)); v.yaw = drag.yaw + dx * .0095; v.pitch = Math.max(-.6, Math.min(1.5, drag.pitch + dy * .0085)); return redraw(); }
+      if (e.pointerType === "mouse" && e.target === canvas && m && vp) { const r = canvas.getBoundingClientRect(), h = pick(m, vp, v, (e.clientX - r.left) * v.dpr, (e.clientY - r.top) * v.dpr); if (h !== v.hot) { v.hot = h; canvas.style.cursor = h >= 0 ? "pointer" : "grab"; mark(); redraw(); } }
+    });
+    const up = (e) => { ptrs.delete(e.pointerId); if (drag && drag.moved < 6 && e.type === "pointerup" && e.target === canvas && m && vp) { const r = canvas.getBoundingClientRect(), h = pick(m, vp, v, (e.clientX - r.left) * v.dpr, (e.clientY - r.top) * v.dpr); if (h >= 0) (opt.onPick || select)(h); else if (!v.quiz) { select(-1); if (opt.onPick) opt.onPick(-1); } } drag = null; };
+    box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
     canvas.addEventListener("pointerleave", () => { if (v.hot >= 0) { v.hot = -1; mark(); redraw(); } });
     canvas.addEventListener("wheel", (e) => { if (!e.ctrlKey) return; e.preventDefault(); tz = Math.max(.7, Math.min(3, tz * (e.deltaY < 0 ? 1.12 : .89))); kick(); }, { passive: false });
     canvas.addEventListener("keydown", (e) => { const k = { ArrowLeft: [-.2, 0], ArrowRight: [.2, 0], ArrowUp: [0, .15], ArrowDown: [0, -.15] }[e.key]; if (!k) return; e.preventDefault(); v.idle = false; goal = [v.yaw + k[0], Math.max(-.6, Math.min(1.5, v.pitch + k[1]))]; kick(); });

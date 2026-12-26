@@ -138,8 +138,18 @@ window.Scene = (function () {
       labels();
     }
 
+    // phones: the drawing takes the height its objects need, or what the words of this step leave; head + drawing + words + buttons = one screen
+    const size = (v) => { const X = ids.map((id) => S.nodes[id][1] * U * 2), Y = ids.map((id) => S.nodes[id][2] * U), rows = Math.max(...Y) - Math.min(...Y), s = Math.min(1.75, (stage.clientWidth || 360) / (Math.max(...X) - Math.min(...X) + 168)); return { s, rows, h: (rows * v + 134) * s + 68 }; };
+    function fitScene() {
+      const H = (window.fitHeight || (() => 0))(), panel = $(".sc-panel"); panel.style.minHeight = textBox.style.maxHeight = ""; panel.classList.remove("roll");
+      if (!H || !el.offsetWidth) { stage.style.height = ""; el.style.removeProperty("--own"); return place(); }
+      const rest = el.offsetHeight - stage.offsetHeight, h = Math.round(Math.max(215, Math.min(size(1.5).h, H - rest)));
+      if (h + rest > H + 1) { textBox.style.maxHeight = Math.max(80, textBox.offsetHeight - (h + rest - H)) + "px"; panel.classList.add("roll"); textBox.scrollTop = 0; }
+      stage.style.height = h + "px"; el.style.setProperty("--own", "1"); panel.style.minHeight = Math.max(0, H - h - rest + panel.offsetHeight) + "px"; place();
+    }
     function place() {
-      const v = (stage.clientWidth || 600) < 520 ? 1.5 : 1;
+      const w = stage.clientWidth || 600, own = parseFloat(stage.style.height); let v = w < 520 ? 1.5 : 1;
+      if (own && w < 520) v = Math.max(1.28, Math.min(1.5, ((own - 66) / size(1).s - 134) / (size(1).rows || 1)));   // a lower stage: rows closer together instead of a smaller drawing
       if (v === vs) return;
       vs = v;
       ids.forEach((id) => { const [x, y] = pos(S.nodes[id]); nodeEl[id].setAttribute("transform", `translate(${x} ${y})`); bgEl[id].setAttribute("transform", `translate(${x + 40} ${y - 42})`); });
@@ -148,6 +158,7 @@ window.Scene = (function () {
     // Labels keep a fixed size on screen: wrap them to the space between two neighbours and keep them inside the stage.
     function labels() {
       const cam = target(), w = stage.clientWidth || 600, k = cam[2] / w, narrow = w < 520, max = Math.max(66, 176 / k - 6);
+      const low = narrow && parseFloat(stage.style.height) < size(1.5).h - 12, f1 = low ? 11.5 : narrow ? 12.5 : 13.5, f2 = low ? 10.5 : narrow ? 11.5 : 12; svg.classList.toggle("low", low);
       const wrap = (t, font) => {
         ruler.font = font;
         const rows = [];
@@ -155,13 +166,13 @@ window.Scene = (function () {
         return rows.map((x) => [x, ruler.measureText(x).width]);
       };
       ids.forEach((id) => {
-        const a = wrap(S.nodes[id][3], `600 ${narrow ? 12.5 : 13.5}px "Be Vietnam Pro", sans-serif`), b = subNow[id] ? wrap(subNow[id], `400 ${narrow ? 11.5 : 12}px "JetBrains Mono", Consolas, monospace`) : [];
+        const a = wrap(S.nodes[id][3], `600 ${f1}px "Be Vietnam Pro", sans-serif`), b = subNow[id] ? wrap(subNow[id], `400 ${f2}px "JetBrains Mono", Consolas, monospace`) : [];
         const [x, y] = pos(S.nodes[id]), half = Math.max(...[...a, ...b].map((r) => r[1])) / 2 * k + 5 * k;
         const nx = Math.max(cam[0] + half, Math.min(cam[0] + cam[2] - half, x));
         lbEl[id].setAttribute("transform", `translate(${(lbEl[id].classList.contains("dim") ? x : nx).toFixed(1)} ${y + 40})`);
         const put = (el, rows, from) => { el.innerHTML = rows.map(([t], i) => `<tspan x="0" y="${from + i * 1.2}em">${esc(t)}</tspan>`).join(""); };
         put(lbEl[id].firstElementChild, a, 1);
-        put(lbEl[id].lastElementChild, b, (1 + a.length * 1.2) * (narrow ? 12.5 / 11.5 : 13.5 / 12));
+        put(lbEl[id].lastElementChild, b, (1 + a.length * 1.2) * f1 / f2);
       });
     }
 
@@ -170,7 +181,7 @@ window.Scene = (function () {
       const f = (S.steps[cur].f || ids.join(" ")).split(" "), w = stage.clientWidth || 600, h = stage.clientHeight || 400;
       let x1 = 1e9, x2 = -1e9, y1 = 1e9, y2 = -1e9;
       f.forEach((id) => { const [x, y] = pos(S.nodes[id]); x1 = Math.min(x1, x - 84); x2 = Math.max(x2, x + 84); y1 = Math.min(y1, y - 88); y2 = Math.max(y2, y + 46); });
-      const label = 40;                                     // px kept free under the lowest object for its two label lines
+      const label = w < 520 ? 52 : 40;                                     // px kept free under the lowest object for its two label lines
       let s = Math.min(w / (x2 - x1), (h - label - 14) / (y2 - y1), 1.75);
       const cx = (x1 + x2) / 2, top = (y1 + y2) / 2 - (h - label + 6) / 2 / s;
       return [cx - w / 2 / s, top, w / s, h / s];
@@ -224,17 +235,21 @@ window.Scene = (function () {
     }
 
     // ---------- text, buttons ----------
-    function write() {
-      const step = S.steps[cur], asking = step.q && !solved.has(cur);
-      textBox.innerHTML = `<p class="sc-step">Bước ${cur + 1}/${last + 1}</p><h4>${step.t}</h4>` +
-        (step.q ? `<p class="sc-q"><span class="en-t">${step.q[0]}</span><span class="vi-t">${step.q[1]}</span></p>` : "") +
+    function words(i, asking) {
+      const step = S.steps[i];
+      return `<p class="sc-step">Bước ${i + 1}/${last + 1}</p><h4>${step.t}</h4>` +
+        (step.q ? `<p class="sc-q${asking ? "" : " did"}"><span class="en-t">${step.q[0]}</span><span class="vi-t">${step.q[1]}</span></p>` : "") +
         (asking ? `<p class="sc-do">👆 Bấm vào vật bạn chọn trong hình. <button type="button" class="sc-show">Xem đáp án</button></p>` : `<div class="sc-body">${step.h}</div>`);
+    }
+    function write() {
+      const asking = S.steps[cur].q && !solved.has(cur); textBox.innerHTML = words(cur, asking); el.classList.toggle("asking", !!asking);
       tip.hidden = true;
       el.querySelectorAll(".sc-dots button").forEach((b, i) => { b.setAttribute("aria-current", i === cur ? "step" : "false"); b.classList.toggle("done", i < cur); });
       $("[data-b=back]").disabled = !cur;
       const nx = $("[data-b=next]");
       nx.innerHTML = cur < last ? `<span>Tiếp: ${S.steps[cur + 1].t}</span><i>→</i>` : `<span>Xem lại từ đầu</span><i>↻</i>`;
-      const au = $("[data-b=auto]"); au.textContent = auto ? "⏸ Dừng" : "▶ Tự chạy"; au.setAttribute("aria-pressed", String(auto));
+      const au = $("[data-b=auto]"); au.textContent = (window.fitHeight || (() => 0))() ? (auto ? "⏸" : "▶") : auto ? "⏸ Dừng" : "▶ Tự chạy"; au.setAttribute("aria-label", auto ? "Dừng" : "Tự chạy"); au.setAttribute("aria-pressed", String(auto));
+      fitScene();
     }
     function say(id, extra) { const n = S.nodes[id]; tip.innerHTML = `${extra || "🔎"} <b>${n[3]}</b>: ${n[5]}`; tip.hidden = false; }
 
@@ -261,7 +276,7 @@ window.Scene = (function () {
       const step = S.steps[cur], id = ++run;
       solved.add(cur); write(); paint(false);
       const d = document.createElement("p"); d.className = "sc-verdict"; d.innerHTML = `${ok ? "✅ Đúng" : "💡 Đáp án"}: <b>${S.nodes[step.a][3]}</b>`;
-      textBox.querySelector(".sc-body").prepend(d);
+      textBox.querySelector(".sc-body").prepend(d); fitScene();
       pulse(step.a); finish(id);
     }
     function pick(id) {
@@ -289,9 +304,11 @@ window.Scene = (function () {
     });
     svg.addEventListener("keydown", (e) => { const n = e.target.closest("[data-n]"); if (n && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(n.dataset.n); } });
 
-    place(); write(); paint(false); setCam(target());
-    new ResizeObserver(() => { place(); setCam(target()); labels(); }).observe(stage);
-    if (document.fonts) document.fonts.ready.then(labels);
+    write(); paint(false); setCam(target());
+    let was = ""; new ResizeObserver(() => { const now = stage.clientWidth + "x" + (el.style.getPropertyValue("--own") || stage.clientHeight); if (now === was) return; was = now; requestAnimationFrame(() => { fitScene(); setCam(target()); labels(); }); }).observe(stage);
+    new ResizeObserver(() => { const H = (window.fitHeight || (() => 0))(); if (H && el.offsetHeight > H + 1 && !$(".roll")) requestAnimationFrame(() => { fitScene(); setCam(target()); labels(); }); }).observe(el);   // words that grew after a translation or an abbreviation mark
+    if (document.fonts) document.fonts.ready.then(() => { fitScene(); setCam(target()); labels(); });
+    tip.addEventListener("click", () => { tip.hidden = true; });
     // the first step starts moving only when the scene is on screen
     new IntersectionObserver((list, ob) => { if (!seen && list.some((x) => x.isIntersecting)) { seen = true; ob.disconnect(); play(); } }, { threshold: .4 }).observe(stage);
     el.scene = { go, answer, steps: S.steps, get cur() { return cur; } };   // used by the layout check

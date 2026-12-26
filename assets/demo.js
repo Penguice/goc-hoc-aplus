@@ -85,7 +85,7 @@ window.Demo = (function () {
       return [box, async (wait, click) => {
         draw(one); const cur = q(".dm-cur"); cur.hidden = true; if (!two) return;
         const h = press(); if (h) h.classList.add("dm-hit");
-        if (h && !calm()) { await wait(900); const a = box.getBoundingClientRect(), b = h.getBoundingClientRect(); cur.hidden = false; cur.style.transform = `translate(${a.width * .8}px,${a.height * .8}px)`; await wait(60); cur.style.transform = `translate(${b.left - a.left + Math.min(b.width * .5, 70)}px,${b.top - a.top + b.height * .55}px)`; await Promise.race([wait(1100), click(h)]); h.classList.add("dn"); await wait(260); }
+        if (h && !calm()) { await wait(900); const z = box.currentCSSZoom || 1, R = (e) => { const r = e.getBoundingClientRect(); return { left: r.left / z, top: r.top / z, width: r.width / z, height: r.height / z }; }, a = R(box), b = R(h); cur.hidden = false; cur.style.transform = `translate(${a.width * .8}px,${a.height * .8}px)`; await wait(60); cur.style.transform = `translate(${b.left - a.left + Math.min(b.width * .5, 70)}px,${b.top - a.top + b.height * .55}px)`; await Promise.race([wait(1100), click(h)]); h.classList.add("dn"); await wait(260); }
         cur.hidden = true; draw(two); box.querySelector(".dm-body").classList.add("in2"); await wait(300); box.querySelector(".dm-body").classList.remove("in2");
       }];
     };
