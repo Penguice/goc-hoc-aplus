@@ -361,7 +361,8 @@ window.M3D = (function () {
           });
         }
       } else {
-        const used = []; labels.forEach((l, n) => { let [x, y] = pt[n]; for (let t = 0; t < 14 && used.some((u) => Math.hypot(u[0] - x, u[1] - y) < 25); t++) { const a = t * 2.4; x = pt[n][0] + Math.cos(a) * (12 + t * 3); y = pt[n][1] + Math.sin(a) * (12 + t * 3); } x = Math.max(14, Math.min(w - 14, x)); y = Math.max(14, Math.min(h - 14, y)); used.push([x, y]); l.el.style.transform = `translate(${(x - 12).toFixed(1)}px,${(y - 12).toFixed(1)}px)`; });
+        const used = []; labels.forEach((l, n) => { let [x, y] = pt[n]; for (let t = 0; t < 14 && used.some((u) => Math.hypot(u[0] - x, u[1] - y) < 25); t++) { const a = t * 2.4; x = pt[n][0] + Math.cos(a) * (12 + t * 3); y = pt[n][1] + Math.sin(a) * (12 + t * 3); } x = Math.max(14, Math.min(w - 14, x)); y = Math.max(14, Math.min(h - 14, y)); used.push([x, y]); const sel = !v.quiz && l.i === v.sel, lw = sel ? l.el.offsetWidth : 24; if (sel) y = Math.max(14, y - 28);   // the chosen number opens into its name, above the part
+          l.el.style.transform = `translate(${Math.max(2, Math.min(w - lw - 2, x - 12)).toFixed(1)}px,${(y - 12).toFixed(1)}px)`; });
       }
       svg.innerHTML = out;
     }

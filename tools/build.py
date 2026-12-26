@@ -3,7 +3,7 @@ Usage: py -I tools/build.py   (raise V after changing app/explore/m3d/models fil
 import glob, html, json, os, re, sys
 sys.stdout.reconfigure(encoding="utf-8")
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/') + '/'
-V = "4"
+V = "5"
 rd = lambda p: open(p, encoding="utf-8", newline="").read()
 def wr(p, s): open(p, "w", encoding="utf-8", newline="").write(s)
 clean = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", x))).strip()
@@ -108,7 +108,7 @@ wr(R + "index.html", f'''<!doctype html>
       <a class="btn3 go" data-continue href="lessons/0001-cong-va-giao-thuc.html"><span>Học tiếp</span> →</a>
       <div class="stat"><span class="pill g">✓ <b data-done>0/22</b> bài đã làm quiz</span><span class="pill y">220-1201 · 220-1202</span></div>
     </div>
-    <div class="hero3d"><div data-hero3d="mb,hdd,laptop,cooler,laser,rj45,gpu,lcd"></div><div class="herobar"><button type="button" class="chip" data-hero="-1" aria-label="Mô hình trước">←</button><b data-herocap></b><button type="button" class="chip" data-hero="apart">⧉ Tháo / lắp</button><button type="button" class="chip" data-hero="1" aria-label="Mô hình tiếp">→</button></div></div>
+    <div class="hero3d"><div data-hero3d="mb,hdd,laptop,cooler,laser,rj45,gpu,lcd"></div><div class="herobar"><button type="button" class="chip" data-hero="-1" aria-label="Mô hình trước">←</button><b data-herocap></b><button type="button" class="chip" data-hero="apart">⧉ Tháo / lắp</button><button type="button" class="chip" data-hero="1" aria-label="Mô hình tiếp">→</button></div><div class="heroparts"><div class="heropart" data-heropart aria-live="polite"></div><div class="ex-chips" data-herochips></div></div></div>
   </section>
 
   <h2>Hôm nay làm gì</h2>

@@ -84,6 +84,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, canvas:focus-visib
 .m3-tag { position: absolute; left: 0; top: 0; pointer-events: auto; font: inherit; font-size: .78rem; font-weight: 600; line-height: 1.2; color: var(--ink); background: var(--card); border: 1.5px solid var(--edge); border-radius: 9px; padding: .26rem .5rem; box-shadow: 0 2px 0 var(--drop); cursor: pointer; max-width: 152px; text-align: left; display: flex; gap: .4rem; align-items: center; }
 .m3-tag i { font-style: normal; font-family: var(--mono); font-size: .7rem; opacity: .6; } .m3-tag.hot { background: var(--p-y); } .m3-tag.on { background: var(--accent); color: var(--card); }
 .m3-stage.small .m3-tag, .m3-stage.quiz .m3-tag { width: 24px; height: 24px; padding: 0; border-radius: 50%; justify-content: center; box-shadow: none; } .m3-stage.small .m3-tag span, .m3-stage.quiz .m3-tag span { display: none; } .m3-stage.small .m3-tag i, .m3-stage.quiz .m3-tag i { opacity: 1; font-size: .74rem; } .m3-stage.quiz .m3-tag { opacity: .85; }
+.m3-stage.small:not(.quiz) .m3-tag.on { width: auto; max-width: none; padding: 0 .55rem 0 .45rem; border-radius: 12px; white-space: nowrap; z-index: 2; } .m3-stage.small:not(.quiz) .m3-tag.on span { display: inline; }
 .m3-stage.self .m3-tag { opacity: 0; pointer-events: none; width: auto; height: auto; padding: .26rem .5rem; border-radius: 9px; } .m3-stage.self .m3-tag i { display: none; } .m3-stage.self .m3-tag span { display: inline; } .m3-stage.self:not(.quiz) .m3-tag.on, .m3-stage.self:not(.quiz) .m3-tag.hot { opacity: 1; }
 html[lang=en] .m3-stage.no-gl::after { content: "This browser cannot draw 3D" !important; } .m3-stage.no-gl::after { content: "Trình duyệt này không vẽ được 3D"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-soft); }
 .ex-info { padding: 1rem 1.15rem 1.1rem; font-size: .95rem; line-height: 1.6; display: flex; flex-direction: column; min-width: 0; }
@@ -143,7 +144,9 @@ html[lang=en] .abbr-pop .ap-vi, html[lang=en] .abbr-list td:nth-child(3), html[l
 
 /* home */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.75rem; align-items: center; margin: .5rem 0 2.5rem; } .hero h1 { font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.1; margin: 0 0 .8rem; } .hero p { font-size: 1.05rem; margin: 0 0 1.3rem; } .hero .btn3 { font-size: 1.02rem; padding: .85rem 1.3rem; }
-.hero3d { border: 1.5px solid var(--edge); border-radius: 20px; overflow: hidden; box-shadow: 0 5px 0 var(--drop); background: var(--card); } .hero3d > div:first-child { height: 420px; } .herobar { display: flex; align-items: center; gap: .5rem; padding: .6rem .9rem; border-top: 1.5px solid var(--rule); } .herobar b { flex: 1; }
+.hero3d { border: 1.5px solid var(--edge); border-radius: 20px; overflow: hidden; box-shadow: 0 5px 0 var(--drop); background: var(--card); } .hero3d > div:first-child { height: 420px; } .herobar { display: flex; align-items: center; gap: .5rem; padding: .6rem .9rem; border-top: 1.5px solid var(--rule); } .herobar b { flex: 1; min-width: 0; line-height: 1.3; } .herobar .chip { white-space: nowrap; flex: none; }
+.heroparts { padding: .75rem .9rem .9rem; border-top: 1.5px solid var(--rule); } .heropart { min-height: 4.6rem; font-size: .95rem; line-height: 1.5; } .heropart b { display: block; } .hero .heropart p { margin: 0; font-size: .95rem; } .hero .heropart .hint { color: var(--ink-soft); } .heroparts .ex-chips { margin-top: .6rem; }
+.m3-stage:not(.small):not(.self) ~ .heroparts .ex-chips { display: none; } .m3-stage:not(.small) ~ .heroparts .heropart { min-height: 3.1rem; }
 .stat { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.3rem; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: .9rem; }
 .card3 { color: var(--ink); text-decoration: none; } .lcard { position: relative; display: flex; flex-direction: column; border: 1.5px solid var(--edge); border-radius: 16px; background: var(--card); overflow: hidden; box-shadow: 0 4px 0 var(--drop); transition: transform .12s; } .lcard:hover { transform: translateY(-4px); }
@@ -159,7 +162,7 @@ html[lang=en] .abbr-pop .ap-vi, html[lang=en] .abbr-list td:nth-child(3), html[l
   .ex-tiles, .ex-tiles.few { display: flex; overflow-x: auto; scroll-snap-type: x proximity; padding: .6rem .8rem .9rem; gap: .45rem; } .tile { flex: 0 0 124px; padding-inline: .15rem; scroll-snap-align: center; } .tile canvas { height: 66px; }
   .quizzing .ex-tiles { display: grid; grid-template-columns: repeat(3, 1fr); }
   .ex-view { min-height: 300px; height: 300px; flex: none; } .ex-head { flex-wrap: wrap; gap: .4rem .8rem; } .ex-bar { padding: .5rem .6rem; } .chip { min-height: 40px; } .chip.sq { min-width: 40px; }
-  .ex-info { padding: .9rem 1rem 1rem; } .track button { min-width: 5rem; } .bar .btn3:first-child span { display: none; } .bar .btn3 { padding: .5rem .9rem; } .m3-tag { font-size: .74rem; } .track.plain { position: static; }
+  .ex-info { padding: .9rem 1rem 1rem; } .track button { min-width: 5rem; } .bar .btn3:first-child span { display: none; } .bar .btn3 { padding: .5rem .9rem; } .herobar { flex-wrap: wrap; } .herobar b { order: -1; flex: 0 0 100%; text-align: center; } .herobar [data-hero=apart] { flex: 1; } .m3-tag { font-size: .74rem; } .track.plain { position: static; }
   .drill input { font-size: 16px; } .quiz.widget { padding: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .tile, .lcard, .btn3 { transition: none; } .tile.no { animation: none; } }

@@ -220,7 +220,24 @@
   }
   function hero() {
     const hv = document.querySelector("[data-hero3d]");
-    if (hv) { const names = hv.dataset.hero3d.split(","), v = M3D.view(hv), cap = document.querySelector("[data-herocap]"); let i = 0; const pick = (k) => { i = (k + names.length) % names.length; v.load(names[i]); if ((M3D.get(names[i]) || {}).open) v.explode(true); const d = M3D.get(names[i]); cap.textContent = d.t; v.state.capId = names[i]; }; pick(0); document.querySelectorAll("[data-hero]").forEach((b) => b.addEventListener("click", () => { if (b.dataset.hero === "apart") v.explode(v.state.exTo ? 0 : 1); else pick(i + +b.dataset.hero); })); }
+    if (!hv) return;
+    const names = hv.dataset.hero3d.split(","), cap = document.querySelector("[data-herocap]"), part = document.querySelector("[data-heropart]"), chips = document.querySelector("[data-herochips]");
+    let i = 0, parts = [];
+    const show = (k) => {   // name and job of the chosen part; -1 = none
+      v.select(k); const p = parts.find((x) => x.i === k);
+      part.innerHTML = p ? `<b>${esc(p.name)}</b><p>${esc(p.desc)}</p>` : '<p class="hint">Bấm vào một bộ phận để xem nó làm gì</p>';
+      chips.querySelectorAll(".pchip").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.p === k));
+    };
+    const v = M3D.view(hv, { onPick: show });
+    const pick = (k) => {
+      i = (k + names.length) % names.length; parts = v.load(names[i]).parts; const d = M3D.get(names[i]); if ((d || {}).open) v.explode(true);
+      cap.textContent = d.t; v.state.capId = names[i];
+      chips.innerHTML = parts.map((p, n) => `<button type="button" class="pchip" data-p="${p.i}"><i>${n + 1}</i>${esc(p.name)}</button>`).join("");
+      part.innerHTML = '<p class="hint">Bấm vào một bộ phận để xem nó làm gì</p>';
+    };
+    pick(0);
+    chips.addEventListener("click", (e) => { const b = e.target.closest(".pchip"); if (b) show(+b.dataset.p); });
+    document.querySelectorAll("[data-hero]").forEach((b) => b.addEventListener("click", () => { if (b.dataset.hero === "apart") v.explode(v.state.exTo ? 0 : 1); else pick(i + +b.dataset.hero); }));
   }
 
   function init() {
