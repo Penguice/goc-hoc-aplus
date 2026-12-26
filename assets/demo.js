@@ -44,7 +44,7 @@ window.Demo = (function () {
   const K = {};
 
   K.term = (f) => {
-    const win = f[0] === "win", ps = win ? "C:\\>" : f[0] === "mac" ? "an@mac ~ %" : "an@ubuntu:~$";
+    const win = f[0] === "win", ps = win ? "C:\\>" : f[0] === "mac" ? "alex@mac ~ %" : "alex@ubuntu:~$";
     const box = el(`<div class="dm-term ${win ? "w" : "n"}"><div class="dm-cap"><i></i><i></i><i></i><b>${win ? "Command Prompt" : "Terminal"}</b></div><div class="dm-scr"></div></div>`), scr = box.querySelector(".dm-scr");
     return [box, async (wait) => {
       scr.innerHTML = "";

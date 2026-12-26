@@ -3,7 +3,7 @@ Usage: py -I tools/build.py   (raise V after changing app/explore/m3d/models fil
 import glob, html, json, os, re, sys
 sys.stdout.reconfigure(encoding="utf-8")
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/') + '/'
-V = "7"
+V = "8"
 rd = lambda p: open(p, encoding="utf-8", newline="").read()
 def wr(p, s): open(p, "w", encoding="utf-8", newline="").write(s)
 clean = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", x))).strip()
@@ -64,7 +64,7 @@ c = rd(R + "assets/scene.css").replace("@media (prefers-color-scheme: dark) {\n 
 assert "prefers-color-scheme" not in c; wr(R + "assets/scene.css", c)
 
 # versions of the older shared files: raise one here after editing it
-SHARED = {"results.js": 8, "drill.js": 11, "checklist.js": 2, "data-weak.js": 34, "data-notebook.js": 9, "notebook.js": 2, "quiz.js": 7, "test.js": 13, "scene.js": 4, "scene.css": 4, "sim.js": 8, "pbq.js": 4, "order.js": 7, "terminal.js": 5, "lang.js": 2, "abbr.js": 8, "abbr-data.js": 46, "figures.js": 35}
+SHARED = {"results.js": 8, "drill.js": 11, "checklist.js": 2, "data-weak.js": 34, "data-notebook.js": 9, "notebook.js": 2, "quiz.js": 7, "test.js": 13, "scene.js": 4, "scene.css": 4, "sim.js": 8, "pbq.js": 4, "order.js": 7, "terminal.js": 6, "lang.js": 2, "abbr.js": 8, "abbr-data.js": 46, "figures.js": 35}
 
 # pages
 for p in glob.glob(R + "lessons/*.html") + glob.glob(R + "reference/*.html") + glob.glob(R + "tests/*.html"):

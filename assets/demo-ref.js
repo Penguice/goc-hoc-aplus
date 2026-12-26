@@ -10,7 +10,7 @@ DEMOS(String.raw`
 0003:mail · web = >Mail=mail server|Web=web server
 0003:print = >print server
 0003:scada/ics = >scada / ics
-0003:embedded = bios|Máy chấm công§Time clock|big:08:57|text:Đưa thẻ vào đây§text:Hold your card here|btn:*Quẹt thẻ§btn:*Tap card|>>|big:Hoa · 08:57|ok:✓|note:Bên trong là một máy tính có hệ điều hành, nhưng người dùng không bao giờ thấy nó§note:Inside is a computer with an operating system that users never see
+0003:embedded = bios|Máy chấm công§Time clock|big:08:57|text:Đưa thẻ vào đây§text:Hold your card here|btn:*Quẹt thẻ§btn:*Tap card|>>|big:Mary · 08:57|ok:✓|note:Bên trong là một máy tính có hệ điều hành, nhưng người dùng không bao giờ thấy nó§note:Inside is a computer with an operating system that users never see
 0003:iot = flow|thief:Hacker,oven:Đồ thông minh,ap:Mạng IoT riêng,pc:Máy của bạn§thief:Hacker,oven:Smart devices,ap:Separate IoT network,pc:Your PC|1>2 admin / admin|2- Mật khẩu yếu nên bị chiếm§2- Weak password: taken over|2>4x Sang máy của bạn :: Mạng tách riêng nên nó kẹt lại với cái loa§2>4x On to your PC :: The networks are separate, so it is stuck with the speaker|4+
 0004:firewall = flow|cloud:Internet,firewall:Firewall,server:Web server|1>2 443|2>3 443|1>2 3389|2- Cổng 3389 không được phép§2- Port 3389 is not allowed|1>2 443 · game|2- Next-generation nhìn cả ứng dụng: đúng cổng nhưng là game thì vẫn chặn§2- Next-generation looks at the app: right port, but a game is still blocked
 0004:ipv4 = part|192=1|168=1|1=1|*23=1 ← 4 số · mỗi số 8 bit · từ 0 đến 255 · tổng 32 bit§*23=1 ← 4 numbers · 8 bits each · 0 to 255 · 32 bits in all

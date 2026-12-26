@@ -48,8 +48,8 @@ window.SCENES = Object.assign(window.SCENES || {}, {
     title: "Workgroup và domain: tài khoản nằm ở đâu?",
     nodes: {
       dc: ["server", 3, 0, "Domain controller", "Active Directory", "Giữ mọi tài khoản và chính sách của công ty."],
-      a: ["pc", 0, 3, "Máy A", "tài khoản: an", "Máy của nhân viên An."],
-      b: ["pc", 3, 4.2, "Máy B", "tài khoản: binh", "Máy của nhân viên Bình."],
+      a: ["pc", 0, 3, "Máy A", "tài khoản: alex", "Máy của nhân viên Alex."],
+      b: ["pc", 3, 4.2, "Máy B", "tài khoản: ben", "Máy của nhân viên Ben."],
       fs: ["nas", 6, 3, "File server", "\\\\fs01\\ketoan", "Chứa thư mục dùng chung của phòng kế toán."]
     },
     links: ["a-b", "a-dc", "b-dc", "fs-dc", "b-fs"],
@@ -57,11 +57,11 @@ window.SCENES = Object.assign(window.SCENES || {}, {
     hud: [["w", "Tài khoản lưu ở", "từng máy"]],
     steps: [
       { t: "Workgroup: mỗi máy một sổ", f: "a b", h: "Mỗi máy tự giữ danh sách tài khoản riêng. Hợp với nhà ở hoặc văn phòng vài máy." },
-      { t: "An sang ngồi máy B", f: "a b", m: [["a>b", "an / mật khẩu", "drop"]], e: { b: "bad|không có “an”" }, h: "Máy B không biết An là ai. Muốn dùng được phải <strong>tạo lại tài khoản</strong> trên máy B. Có 50 máy thì làm 50 lần." },
+      { t: "Alex sang ngồi máy B", f: "a b", m: [["a>b", "alex / mật khẩu", "drop"]], e: { b: "bad|không có “alex”" }, h: "Máy B không biết Alex là ai. Muốn dùng được phải <strong>tạo lại tài khoản</strong> trên máy B. Có 50 máy thì làm 50 lần." },
       { t: "Domain: một sổ chung", s: { dc: "on", fs: "-", b: "-|đã vào domain", a: "|đã vào domain", "a-b": "gone" }, e: { dc: "ok" }, d: { w: "domain controller" }, h: "Mọi tài khoản chuyển về <strong>Active Directory</strong> trên domain controller. Windows Home không vào domain được, phải từ bản Pro." },
-      { t: "An đăng nhập máy B", f: "b dc", m: [["b>dc", "an / mật khẩu"], ["dc>b", "đúng, cho vào", "ok"]], e: { b: "ok|xin chào An" }, h: "Máy B hỏi domain controller thay vì tự kiểm tra. <strong>Một tài khoản dùng được ở mọi máy</strong>." },
+      { t: "Alex đăng nhập máy B", f: "b dc", m: [["b>dc", "alex / mật khẩu"], ["dc>b", "đúng, cho vào", "ok"]], e: { b: "ok|xin chào Alex" }, h: "Máy B hỏi domain controller thay vì tự kiểm tra. <strong>Một tài khoản dùng được ở mọi máy</strong>." },
       { t: "Group Policy: đẩy cài đặt", s: { b: "-|đã vào domain" }, m: [["dc>a", "khoá sau 5 phút"], ["+dc>b", "khoá sau 5 phút"], ["+dc>fs", "khoá sau 5 phút"]], e: { a: "ok", b: "ok", fs: "ok" }, h: "Đặt chính sách một lần, mọi máy nhận. Muốn áp dụng ngay thì gõ <code>gpupdate /force</code> trên máy đó." },
-      { t: "Ổ Z: nằm ở đâu?", s: { a: "-", b: "-", fs: "-" }, q: ["An opens drive Z:, a mapped drive. Where are the files really stored?", "An mở ổ Z:, một ổ đã map. File thật sự nằm ở đâu?"], a: "fs", m: [["b>fs", "Z:"], ["fs>b", "bangluong.xlsx", "ok"]], e: { fs: "ok" }, h: "Trên <strong>file server</strong>. Ổ map chỉ là lối tắt tới đường dẫn mạng <code>\\\\fs01\\ketoan</code>." }
+      { t: "Ổ Z: nằm ở đâu?", s: { a: "-", b: "-", fs: "-" }, q: ["Alex opens drive Z:, a mapped drive. Where are the files really stored?", "Alex mở ổ Z:, một ổ đã map. File thật sự nằm ở đâu?"], a: "fs", m: [["b>fs", "Z:"], ["fs>b", "bangluong.xlsx", "ok"]], e: { fs: "ok" }, h: "Trên <strong>file server</strong>. Ổ map chỉ là lối tắt tới đường dẫn mạng <code>\\\\fs01\\ketoan</code>." }
     ]
   },
 
@@ -114,9 +114,9 @@ window.SCENES = Object.assign(window.SCENES || {}, {
     nodes: {
       th: ["thief", 0, 0, "Kẻ tấn công", "", "Gửi hàng nghìn email giống nhau, chỉ cần một người bấm."],
       ml: ["doc", 2, 0, "Email “Hoá đơn”", "gấp, trả trong hôm nay", "Phishing: giả danh người quen, tạo cảm giác gấp."],
-      pc: ["pc", 2, 4, "Máy của Lan", "", "Máy đầu tiên bị nhiễm."],
-      fs: ["nas", 4, 1.8, "Thư mục chung", "", "Lan có quyền ghi, nên malware trên máy Lan cũng ghi được."],
-      p2: ["pc", 4, 5.8, "Máy của Minh", "", "Cùng mạng với máy của Lan."],
+      pc: ["pc", 2, 4, "Máy của Anna", "", "Máy đầu tiên bị nhiễm."],
+      fs: ["nas", 4, 1.8, "Thư mục chung", "", "Anna có quyền ghi, nên malware trên máy Anna cũng ghi được."],
+      p2: ["pc", 4, 5.8, "Máy của John", "", "Cùng mạng với máy của Anna."],
       bk: ["disk", 6, 3.6, "Backup offline", "đã rút dây", "Không nối mạng, nên malware không chạm tới."]
     },
     links: ["th-ml", "ml-pc", "pc-fs", "pc-p2", "fs-bk"],
@@ -124,9 +124,9 @@ window.SCENES = Object.assign(window.SCENES || {}, {
     hud: [["n", "Nơi bị mã hoá", "0"]],
     steps: [
       { t: "Mồi câu", f: "th ml pc", s: { ml: "on" }, m: [["th>ml>pc", "Hoá đơn.zip"]], h: "Email thúc giục, tên người gửi quen nhưng địa chỉ lạ, file đính kèm nén. Đây là <strong>phishing</strong>." },
-      { t: "Lan mở file", f: "ml pc", s: { ml: "bad" }, m: [["ml>pc", "chạy ngầm", "bad"]], e: { pc: "bad|đang mã hoá…" }, d: { n: "1" }, h: "Trong file có <strong>ransomware</strong>. Nó khoá file bằng mã hoá rồi đòi tiền chuộc." },
-      { t: "Lan sang chỗ khác", f: "pc fs p2", m: [["pc>fs", "mã hoá", "bad"], ["+pc>p2", "mã hoá", "bad"]], e: { fs: "bad|bị mã hoá", p2: "bad|bị mã hoá" }, d: { n: "3" }, h: "Nó đi theo mọi thư mục mà <strong>tài khoản của Lan ghi được</strong>. Quyền càng rộng, thiệt hại càng lớn." },
-      { t: "Bạn vừa nhận cuộc gọi", s: { fs: "-|vừa bắt đầu bị", p2: "-|" }, d: { n: "1" }, q: ["Turn back the clock: only Lan's PC is infected. Which device do you disconnect from the network FIRST?", "Quay lại lúc mới có máy Lan bị nhiễm. Bạn ngắt mạng thiết bị nào TRƯỚC?"], a: "pc", e: { pc: "bad|đã cách ly", "pc-fs": "gone", "pc-p2": "gone", fs: "ok|an toàn", p2: "ok" }, h: "<strong>Máy nguồn</strong>: rút dây mạng, tắt Wi-Fi. Cách ly trước, dọn sau." },
+      { t: "Anna mở file", f: "ml pc", s: { ml: "bad" }, m: [["ml>pc", "chạy ngầm", "bad"]], e: { pc: "bad|đang mã hoá…" }, d: { n: "1" }, h: "Trong file có <strong>ransomware</strong>. Nó khoá file bằng mã hoá rồi đòi tiền chuộc." },
+      { t: "Anna sang chỗ khác", f: "pc fs p2", m: [["pc>fs", "mã hoá", "bad"], ["+pc>p2", "mã hoá", "bad"]], e: { fs: "bad|bị mã hoá", p2: "bad|bị mã hoá" }, d: { n: "3" }, h: "Nó đi theo mọi thư mục mà <strong>tài khoản của Anna ghi được</strong>. Quyền càng rộng, thiệt hại càng lớn." },
+      { t: "Bạn vừa nhận cuộc gọi", s: { fs: "-|vừa bắt đầu bị", p2: "-|" }, d: { n: "1" }, q: ["Turn back the clock: only Anna's PC is infected. Which device do you disconnect from the network FIRST?", "Quay lại lúc mới có máy Anna bị nhiễm. Bạn ngắt mạng thiết bị nào TRƯỚC?"], a: "pc", e: { pc: "bad|đã cách ly", "pc-fs": "gone", "pc-p2": "gone", fs: "ok|an toàn", p2: "ok" }, h: "<strong>Máy nguồn</strong>: rút dây mạng, tắt Wi-Fi. Cách ly trước, dọn sau." },
       { t: "Lấy lại file", s: { "fs-bk": "on", bk: "on" }, q: ["Some shared files were encrypted. Where do you restore them from?", "Một số file chung đã bị mã hoá. Khôi phục từ đâu?"], a: "bk", m: [["bk>fs", "bản hôm qua", "ok"]], e: { bk: "ok", fs: "ok|đã khôi phục" }, d: { n: "0" }, h: "<strong>Backup offline</strong>. Trả tiền chuộc không bảo đảm lấy lại được file. Bản backup luôn cắm vào mạng cũng có thể bị mã hoá theo." }
     ]
   },

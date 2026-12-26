@@ -3,7 +3,7 @@
 //   <div id="win"></div>
 //   <script src="../assets/results.js"></script>  (optional, for the 📤 export)
 //   <script src="../assets/terminal.js"></script>
-//   <script>Terminal.mount(document.getElementById("win"), { key: "win", label: "Windows", shell: "cmd", user: "an", tasks: TERM_WIN });</script>
+//   <script>Terminal.mount(document.getElementById("win"), { key: "win", label: "Windows", shell: "cmd", user: "alex", tasks: TERM_WIN });</script>
 // shell: "cmd" (case-insensitive, C:\ prompt) or "bash" (case-sensitive, user@host:~$ prompt).
 // Task: { obj, title, q, vi, accept: ["regex source", ...], answer: "canonical command", out: "output text", hint, why, cwd: "path after this task" }
 // The first command typed for a task decides right/wrong (like an exam); hints and "show answer" count as wrong.
@@ -28,9 +28,9 @@ window.Terminal = (function () {
     if (window.I18N) I18N.deep(cfg);
     const win = cfg.shell !== "bash";
     const tasks = cfg.tasks;
-    let i = 0, cwd = cfg.start || (win ? "C:\\Users\\" + (cfg.user || "an") : "~");
+    let i = 0, cwd = cfg.start || (win ? "C:\\Users\\" + (cfg.user || "alex") : "~");
     const host = cfg.host || "ubuntu";
-    const prompt = () => (win ? cwd + ">" : `${cfg.user || "an"}@${host}:${cwd}$ `);
+    const prompt = () => (win ? cwd + ">" : `${cfg.user || "alex"}@${host}:${cwd}$ `);
     const state = tasks.map(() => ({ first: null, help: false, done: false }));
     const history = []; let hpos = 0;
 

@@ -67,14 +67,14 @@
   const lines = (a) => a.map((s, i) => `<rect x="71" y="${34 + i * 21}" width="58" height="17" rx="3" fill="#dbe8f7"/><text x="100" y="${45.5 + i * 21}" text-anchor="middle" font-size="7.500" fill="${INK}">${s}</text>`).join("");
   SIMS.push({
     core: "Core 1", obj: "1.3", minutes: 6, title: "Set up a salesperson's phone",
-    q: `<p>Khoa starts a new sales job and brings a personal phone. Complete each screen for the situation described.</p>`,
-    vi: `<p>Khoa vừa nhận việc bán hàng và dùng điện thoại cá nhân. Hoàn thành từng màn hình theo tình huống.</p>`,
+    q: `<p>Kevin starts a new sales job and brings a personal phone. Complete each screen for the situation described.</p>`,
+    vi: `<p>Kevin vừa nhận việc bán hàng và dùng điện thoại cá nhân. Hoàn thành từng màn hình theo tình huống.</p>`,
     tabs: [{ name: "Phone", html: `<div class="sim-cards">
       ${card("Mail account", "Mail must stay on the server and look the same on phone and laptop. The connection must be encrypted.", "Thư phải ở lại trên server, điện thoại và laptop thấy giống nhau. Kết nối phải được mã hoá.", [["Incoming protocol", "p1"], ["Incoming port", "p2"], ["Outgoing port", "p3"]], ph("Mail", lines(["Incoming", "Port", "Outgoing", "Port"])))}
       ${card("Car audio", "Bluetooth is on, pairing is on, and the phone has found “Car 88”.", "Đã bật Bluetooth, đã bật pairing, điện thoại đã tìm thấy “Car 88”.", [["Next step", "p4"]], ph("Bluetooth", lines(["On", "Car 88"])))}
       ${card("At the customer", "There is no Wi-Fi. The laptop needs the internet, and the phone has a good 5G signal.", "Không có Wi-Fi. Laptop cần Internet, còn điện thoại có sóng 5G tốt.", [["Turn on", "p5"]], ph("5G", lines(["Signal: good", "Wi-Fi: none"])))}
-      ${card("Work trip abroad", "Khoa keeps the home number and needs a local data plan today. The only SIM tray is full.", "Khoa giữ số cũ và cần gói dữ liệu ở nước ngoài ngay hôm nay. Khay SIM duy nhất đã có thẻ.", [["Best choice", "p6"]], ph("Mobile plan", lines(["Home: active", "Add plan"])))}
-      ${card("Company apps", "It is Khoa's own phone. The company must control and wipe only its own data.", "Đây là máy của Khoa. Công ty chỉ được quản lý và xoá dữ liệu của công ty.", [["Best choice", "p7"]], ph("Work", lines(["Mail", "Files", "Contacts"])))}
+      ${card("Work trip abroad", "Kevin keeps the home number and needs a local data plan today. The only SIM tray is full.", "Kevin giữ số cũ và cần gói dữ liệu ở nước ngoài ngay hôm nay. Khay SIM duy nhất đã có thẻ.", [["Best choice", "p6"]], ph("Mobile plan", lines(["Home: active", "Add plan"])))}
+      ${card("Company apps", "It is Kevin's own phone. The company must control and wipe only its own data.", "Đây là máy của Kevin. Công ty chỉ được quản lý và xoá dữ liệu của công ty.", [["Best choice", "p7"]], ph("Work", lines(["Mail", "Files", "Contacts"])))}
       ${card("Data limit", "The plan has 5 GB each month. Photos synchronize all day and use it up.", "Gói cước 5 GB mỗi tháng. Ảnh đồng bộ cả ngày làm hết dung lượng.", [["Setting", "p8"]], ph("Data", lines(["Used: 4.9 GB", "Photos: 4.1 GB"])))}</div>` }],
     answers: {
       p1: o("Incoming mail protocol", "IMAP", ["POP3", "SMTP", "SNMP", "FTP"], "IMAP giữ thư trên server và đồng bộ giữa các máy. POP3 tải về một máy."),
@@ -95,17 +95,17 @@
     q: `<p>The folder D:\\Projects on a server is shared as \\\\studio\\Projects. Read the three tables, then select the <b>effective</b> access of each person. Also choose the correct setting for two changes.</p>`,
     vi: `<p>Thư mục D:\\Projects trên server được chia sẻ thành \\\\studio\\Projects. Đọc ba bảng, rồi chọn quyền <b>thực tế</b> của từng người. Sau đó chọn cách làm đúng cho hai thay đổi.</p>`,
     tabs: [
-      { name: "Folder properties", html: `<div class="sim-two"><div>${win("Sharing · Share permissions", grid(["Group", "Allow"], [["Designers", "Change"], ["Managers", "Read"], ["Interns", "Change"]]))}</div><div>${win("Security · NTFS permissions", grid(["Group", "Allow", "Deny"], [["Designers", "Modify", ""], ["Managers", "Full control", ""], ["Interns", "Read", ""], ["Blocked users", "", "Full control"]]))}</div></div>${win("Users and groups", grid(["User", "Groups"], [["An", "Designers"], ["Binh", "Interns"], ["Chi", "Managers"], ["Duy", "Designers, Blocked users"], ["Giang", "Designers, Interns"]]))}` },
-      { name: "Effective access", html: form([["An opens the share from a laptop", "e1"], ["Binh opens the share from a laptop", "e2"], ["Chi opens the share from a laptop", "e3"], ["Chi signs in at the server and opens D:\\Projects", "e4"], ["Duy opens the share from a laptop", "e5"], ["Giang signs in at the server and opens D:\\Projects", "e6"], ["Only Managers may open the new subfolder D:\\Projects\\Salaries", "e7"], ["You copy a file into D:\\Projects. Its permissions will be", "e8"]]) }
+      { name: "Folder properties", html: `<div class="sim-two"><div>${win("Sharing · Share permissions", grid(["Group", "Allow"], [["Designers", "Change"], ["Managers", "Read"], ["Interns", "Change"]]))}</div><div>${win("Security · NTFS permissions", grid(["Group", "Allow", "Deny"], [["Designers", "Modify", ""], ["Managers", "Full control", ""], ["Interns", "Read", ""], ["Blocked users", "", "Full control"]]))}</div></div>${win("Users and groups", grid(["User", "Groups"], [["Alex", "Designers"], ["Ben", "Interns"], ["Carol", "Managers"], ["David", "Designers, Blocked users"], ["Grace", "Designers, Interns"]]))}` },
+      { name: "Effective access", html: form([["Alex opens the share from a laptop", "e1"], ["Ben opens the share from a laptop", "e2"], ["Carol opens the share from a laptop", "e3"], ["Carol signs in at the server and opens D:\\Projects", "e4"], ["David opens the share from a laptop", "e5"], ["Grace signs in at the server and opens D:\\Projects", "e6"], ["Only Managers may open the new subfolder D:\\Projects\\Salaries", "e7"], ["You copy a file into D:\\Projects. Its permissions will be", "e8"]]) }
     ],
     answers: {
-      e1: o("An, network", "Modify", from(pm, "Modify"), "Qua mạng: lấy cái chặt hơn giữa share (Change) và NTFS (Modify). Hai mức này tương đương."),
-      e2: o("Binh, network", "Read", from(pm, "Read"), "Share cho Change nhưng NTFS chỉ Read, lấy cái chặt hơn: Read."),
-      e3: o("Chi, network", "Read", from(pm, "Read"), "NTFS Full control nhưng share chỉ Read, nên qua mạng chỉ còn Read."),
-      e4: o("Chi, at the server", "Full control", from(pm, "Full control"), "Ngồi tại máy thì share không có tác dụng, chỉ tính NTFS. Dễ nhầm: local = chỉ NTFS."),
-      e5: o("Duy, network", "No access", from(pm, "No access"), "Deny thắng Allow, dù Designers có quyền Modify."),
-      e6: o("Giang, at the server", "Modify", from(pm, "Modify"), "Tại máy: chỉ NTFS, và quyền Allow từ nhiều nhóm được cộng dồn: Modify + Read = Modify."),
-      e7: o("Private subfolder", "Disable inheritance, then remove the other groups", ["Hide the folder", "Rename the folder", "Remove Chi from Managers", "Change the share to Full control"], "Thư mục con thừa kế quyền của cha. Muốn riêng thì ngắt thừa kế rồi bỏ các nhóm khác. Ẩn thư mục không phải là bảo mật."),
+      e1: o("Alex, network", "Modify", from(pm, "Modify"), "Qua mạng: lấy cái chặt hơn giữa share (Change) và NTFS (Modify). Hai mức này tương đương."),
+      e2: o("Ben, network", "Read", from(pm, "Read"), "Share cho Change nhưng NTFS chỉ Read, lấy cái chặt hơn: Read."),
+      e3: o("Carol, network", "Read", from(pm, "Read"), "NTFS Full control nhưng share chỉ Read, nên qua mạng chỉ còn Read."),
+      e4: o("Carol, at the server", "Full control", from(pm, "Full control"), "Ngồi tại máy thì share không có tác dụng, chỉ tính NTFS. Dễ nhầm: local = chỉ NTFS."),
+      e5: o("David, network", "No access", from(pm, "No access"), "Deny thắng Allow, dù Designers có quyền Modify."),
+      e6: o("Grace, at the server", "Modify", from(pm, "Modify"), "Tại máy: chỉ NTFS, và quyền Allow từ nhiều nhóm được cộng dồn: Modify + Read = Modify."),
+      e7: o("Private subfolder", "Disable inheritance, then remove the other groups", ["Hide the folder", "Rename the folder", "Remove Carol from Managers", "Change the share to Full control"], "Thư mục con thừa kế quyền của cha. Muốn riêng thì ngắt thừa kế rồi bỏ các nhóm khác. Ẩn thư mục không phải là bảo mật."),
       e8: o("Copied file", "Inherited from D:\\Projects", ["The same as in the old folder", "Full control for everyone", "Read for everyone", "None until you restart"], "File được copy vào thì nhận quyền của thư mục đích. Chỉ khi move trong cùng một volume mới giữ quyền cũ.")
     }
   });
