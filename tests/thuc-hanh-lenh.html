@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thực hành lệnh Windows và Linux — CompTIA A+</title>
 <link rel="stylesheet" href="../assets/course.css?v=27">
-<link rel="stylesheet" href="../assets/app.css?v=6">
-<script src="../assets/theme.js?v=6"></script>
-<script src="../assets/store.js?v=6"></script>
+<link rel="stylesheet" href="../assets/app.css?v=7">
+<script src="../assets/theme.js?v=7"></script>
+<script src="../assets/store.js?v=7"></script>
 <script src="../assets/lang.js?v=2"></script>
 </head>
 <body>
@@ -19,6 +19,7 @@
   <p class="lede">Hai terminal mô phỏng: Windows (cmd) và server Ubuntu. Mỗi tình huống là một việc helpdesk thật. Bạn tự gõ lệnh, terminal in ra kết quả giống máy thật,
     và kết quả đó dẫn sang tình huống tiếp theo. Không có lệnh nào chạy trên máy bạn.</p>
 
+  <details class="more"><summary>📖 Cách làm</summary><div>
   <div class="callout">
     <p><strong>Cách làm:</strong> bấm vào ô đen, gõ lệnh rồi nhấn <kbd>Enter</kbd>. <kbd>↑</kbd> gọi lại lệnh vừa gõ; <code>cls</code> (Windows) hoặc <code>clear</code> (Linux) xoá màn hình.
     Lệnh đầu tiên bạn gõ cho mỗi tình huống quyết định đúng hay sai, giống trong phòng thi. Gõ sai vẫn được thử tiếp để làm cho xong. Bấm 💡 Gợi ý hoặc 👁 Xem đáp án thì tình huống đó tính là sai.</p>
@@ -26,6 +27,7 @@
     Mỗi việc thường có vài cách gõ đúng (ví dụ <code>netstat -ano</code> hay <code>netstat -a -n -o</code>), và terminal chấp nhận các cách phổ biến.</p>
     <p><strong>Thời gian:</strong> khoảng 20 phút cho mỗi terminal. Làm được trên giấy chưa chắc đã gõ được. Phần này luyện đúng chỗ đó, cũng là kỹ năng dùng hằng ngày ở vị trí helpdesk.</p>
   </div>
+  </div></details>
   <div class="lang-toggle"></div>
 
   <h2><span class="num">1</span>Windows: một buổi sáng ở helpdesk (16 tình huống)</h2>
@@ -48,18 +50,18 @@
     <a href="../reference/on-diem-yeu.html">🔁 Ôn điểm yếu →</a>
   </nav>
 </main>
-<script src="../assets/i18n.js?v=6"></script>
+<script src="../assets/i18n.js?v=7"></script>
 
 <script src="../assets/results.js?v=8"></script>
 <script src="../assets/data-term.js?v=1"></script>
-<script src="../assets/terminal.js?v=4"></script>
+<script src="../assets/terminal.js?v=5"></script>
 <script>
   Terminal.mount(document.getElementById("win"), { key: "win", label: "Windows", shell: "cmd", user: "an", tasks: TERM_WIN });
   Terminal.mount(document.getElementById("nix"), { key: "nix", label: "Linux", shell: "bash", user: "an", host: "ubuntu", tasks: TERM_NIX });
 </script>
 <script src="../assets/abbr-data.js?v=46"></script>
 <script src="../assets/abbr.js?v=8"></script>
-<script src="../assets/data-site.js?v=6"></script>
-<script src="../assets/app.js?v=6"></script>
+<script src="../assets/data-site.js?v=7"></script>
+<script src="../assets/app.js?v=7"></script>
 </body>
 </html>

@@ -58,6 +58,7 @@ window.Terminal = (function () {
     const why = el("p", "term-why");
     root.append(head, card, screen, fb, bar, why);
 
+    const bottom = () => { screen.scrollTop = screen.scrollHeight; }; if (window.ResizeObserver) new ResizeObserver(bottom).observe(screen);   // phones: the screen gets lower when the answer or the keyboard appears
     const print = (t) => { out.textContent += t + (t.endsWith("\n") ? "" : "\n"); screen.scrollTop = screen.scrollHeight; };
     const norm = (s) => s.trim().replace(/\s+/g, " ");
     const matches = (t, s) => t.accept.some((a) => new RegExp("^(?:" + a + ")$", win ? "i" : "").test(s));
@@ -119,7 +120,8 @@ window.Terminal = (function () {
     screen.addEventListener("click", () => { if (!input.disabled) input.focus(); });
     bHint.addEventListener("click", () => { state[i].help = true; fb.className = "term-fb"; fb.textContent = "💡 " + tasks[i].hint; input.focus(); });
     bShow.addEventListener("click", () => { state[i].help = true; print(prompt() + tasks[i].answer); finish(false, true); });
-    bNext.addEventListener("click", () => { i++; show(); });
+    bNext.addEventListener("click", () => { i++; show(); if (root.classList.contains("framed")) root.scrollIntoView({ block: "start" }); });
+    if (window.fitHeight && fitHeight()) root.classList.add("framed");
     print(cfg.banner || (win ? "Microsoft Windows [Version 10.0.26100]\n(c) Microsoft Corporation. All rights reserved.\n" : "Welcome to Ubuntu 24.04 LTS\n"));
     show();
   }

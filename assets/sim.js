@@ -45,24 +45,76 @@ window.SIM = (function () {
     });
   }
 
-  function build(item, uid) {
+  // phones: every simulation is one fixed frame (like the exam screen): the question is the first tab, only the open tab scrolls,
+  // the buttons stay at the bottom, the review opens as a last tab
+  const phone = () => !!(window.fitHeight && fitHeight());
+
+  function build(item, uid, question) {
     const ids = Object.keys(item.answers), value = {}, ctl = {}, state = item.state ? item.state() : {};
     let locked = false, selected = null, dragged = false, menu = null;
     ids.forEach((id) => { value[id] = item.answers[id].init || ""; });
     const root = el("div", "sim-stage");
     const bar = el("div", "sim-tabs"); bar.setAttribute("role", "tablist");
-    const panes = item.tabs.map((t, i) => {
+    const addTab = (name, node) => {
+      const i = panes.length, b = button("sim-tab", name), pane = el("div", "sim-pane");
+      b.setAttribute("role", "tab"); b.id = `${uid}-t${i}`; b.setAttribute("aria-controls", `${uid}-p${i}`);
+      pane.setAttribute("role", "tabpanel"); pane.id = `${uid}-p${i}`; pane.setAttribute("aria-labelledby", b.id);
+      pane.append(node); b.addEventListener("click", () => open(i)); bar.appendChild(b); panes.push(pane); root.appendChild(pane); open(i);
+    };
+    const tabs = question ? [{ name: "📋 Đề bài", html: "", node: question }, ...item.tabs.map((t) => (t.name ? t : { ...t, name: "Làm bài" }))] : item.tabs;
+    const panes = tabs.map((t, i) => {
       const b = button("sim-tab", t.name), pane = el("div", "sim-pane");
       b.setAttribute("role", "tab"); b.id = `${uid}-t${i}`; b.setAttribute("aria-controls", `${uid}-p${i}`);
       pane.setAttribute("role", "tabpanel"); pane.id = `${uid}-p${i}`; pane.setAttribute("aria-labelledby", b.id);
       pane.innerHTML = t.html.replace(/<label>(.*?) ?(?=\{\{)/g, "<label><span>$1</span>").replace(/\{\{(\w):([\w-]+)\}\}/g, '<span class="sim-w" data-w="$1" data-id="$2"></span>');
+      if (t.node) pane.append(t.node);
       b.addEventListener("click", () => open(i));
       bar.appendChild(b);
       return pane;
     });
-    if (item.tabs.length > 1) root.appendChild(bar);
+    if (tabs.length > 1) root.appendChild(bar);
     panes.forEach((p) => root.appendChild(p));
-    function open(i) { closeMenu(); panes.forEach((p, j) => { p.hidden = j !== i; bar.children[j].setAttribute("aria-selected", String(j === i)); }); }
+    function open(i) { closeMenu(); panes.forEach((p, j) => { p.hidden = j !== i; bar.children[j].setAttribute("aria-selected", String(j === i)); }); const b = bar.children[i]; if (b && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: b.offsetLeft - bar.clientWidth / 2 + b.offsetWidth / 2, behavior: "smooth" }); paginate(panes[i]); }
+
+    // ---------- phones: a tab longer than the frame becomes pages (cards, tickets, form rows), with numbers under it ----------
+    const pager = el("div", "sim-pager"), books = new Map(); let shown = null;
+    pager.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const B = books.get(shown); turn(shown, b.dataset.k != null ? +b.dataset.k : B.at + +b.dataset.d); });
+    function turn(pane, k) {
+      const B = books.get(pane); B.at = Math.max(0, Math.min(B.pages.length - 1, k)); closeMenu();
+      B.pages.forEach((p, j) => p.forEach((x) => x.classList.toggle("pg-off", j !== B.at)));
+      B.boxes.forEach((x) => x.classList.toggle("pg-off", ![...x.children].some((c) => !c.classList.contains("pg-off"))));
+      pane.scrollTop = 0; numbers();
+    }
+    const full = (p) => { const c = p.flatMap((x) => [...x.querySelectorAll(".sim-drop, .sim-sel, .sim-in")]); return c.length > 0 && c.every((x) => (x.matches(".sim-drop") ? x.classList.contains("filled") : x.value.trim())); };
+    function numbers() {
+      const B = books.get(shown); pager.hidden = !B || B.pages.length < 2; if (pager.hidden) return;
+      pager.innerHTML = `<button type="button" data-d="-1" aria-label="Trang trước"${B.at ? "" : " disabled"}>←</button><span>${B.pages.map((p, j) => `<button type="button" data-k="${j}" class="${j === B.at ? "cur" : ""}${full(p) ? " ok" : ""}" aria-label="Trang ${j + 1}">${j + 1}</button>`).join("")}</span><button type="button" data-d="1" aria-label="Trang sau"${B.at < B.pages.length - 1 ? "" : " disabled"}>→</button>`;
+    }
+    function paginate(pane) {
+      shown = pane; if (!question || !pane.clientHeight) { pager.hidden = true; return; }
+      if (!books.has(pane)) {
+        pane.querySelectorAll(".sim-scroll > .sim-scene").forEach((s) => { const w = s.parentNode.clientWidth, z = Math.max(.64, Math.min(s.matches(".sim-pc") ? .68 : 1, w / s.offsetWidth)); s.style.zoom = z; s.style.setProperty("--back", (.92 / z).toFixed(3)); });
+        const B = { pages: [], boxes: [], at: 0 }, room = pane.clientHeight; books.set(pane, B);
+        if (pane.scrollHeight > room * 1.06 && !pane.querySelector("[data-after], .sim-q, .sim-review")) {
+          const keep = [...pane.children].filter((c) => c.matches(".sim-palbox")), cap = (room - 42 - keep.reduce((n, c) => n + c.offsetHeight, 0) - 10) * 1.05, blocks = [];
+          [...pane.children].forEach((c) => {
+            if (keep.includes(c)) return;
+            if (c.offsetHeight > cap * .55 && c.children.length > 1 && c.matches(".sim-cards, .sim-form, .sim-legend, .sim-shelf")) { B.boxes.push(c); [...c.children].forEach((x) => blocks.push(x)); } else blocks.push(c);
+          });
+          const top = (x) => x.getBoundingClientRect().top, end = (x) => x.getBoundingClientRect().bottom; let page = [];
+          blocks.forEach((x, j) => {
+            const head = page.length && /^H4$/.test(page[page.length - 1].tagName) ? page.pop() : null;
+            if (page.length && end(x) - top(page[0]) > cap * (page.length === 1 && page[0].matches(".sim-ticket, p") ? 1.3 : 1)) { B.pages.push(page); page = []; }
+            if (head) page.push(head); page.push(x);
+          });
+          if (page.length) B.pages.push(page);
+          if (B.pages.length > 1) turn(pane, 0);
+        }
+      }
+      numbers();
+    }
+    root.addEventListener("input", () => numbers()); root.addEventListener("click", () => setTimeout(numbers));
+    if (question) { root.appendChild(pager); new ResizeObserver(() => { if (root.clientHeight > 330 && shown && !books.has(shown)) paginate(shown); }).observe(root); }
     open(0);
 
     // ---------- drop zones ----------
@@ -158,10 +210,10 @@ window.SIM = (function () {
     if (orphan.length) console.error("[sim] no control for", item.title, orphan);
 
     return {
-      root,
+      root, addTab,
       blanks: () => ids.filter((id) => !item.answers[id].done && !String(value[id]).trim()).length,
       submit() {
-        locked = true; closeMenu(); select(null); reveal();
+        locked = true; closeMenu(); select(null); reveal(); setTimeout(numbers);
         return ids.map((id, i) => {
           const a = item.answers[id], v = String(value[id]).trim(), c = ctl[id];
           const ok = a.done ? !!a.done(state) : a.test ? !!(v && a.test(v, (k) => String(value[k]).trim())) : v === a.a;
@@ -181,19 +233,23 @@ window.SIM = (function () {
     const boxes = items.map((item, n) => {
       const box = el("section", "widget sim"); box.id = "sim-" + (n + 1);
       const pick = button("sim-pick"); pick.innerHTML = `<b>${n + 1}. ${item.title}</b><span>${item.core} · ${Object.keys(item.answers).length} ý · ~${item.minutes} phút</span>`;
-      pick.addEventListener("click", () => open(n));
+      pick.addEventListener("click", () => open(n, true));
       menu.appendChild(pick);
 
       box.appendChild(el("p", "pbq-kicker", `Mô phỏng ${n + 1} / ${items.length} · ${item.core} · objective ${item.obj}`));
-      box.appendChild(el("h2", "sim-h", item.title));
+      const small = phone(), h = el("h2", "sim-h", item.title); box.classList.toggle("framed", small);
+      if (small) {
+        const top = el("div", "sim-top"), prev = button("chip sq", "‹"), next = button("chip sq", "›"); prev.setAttribute("aria-label", "Bài trước"); next.setAttribute("aria-label", "Bài tiếp");
+        prev.disabled = !n; next.disabled = n === items.length - 1; prev.addEventListener("click", () => open(n - 1, true)); next.addEventListener("click", () => open(n + 1, true));
+        top.append(prev, h, next); box.appendChild(top);
+      } else box.appendChild(h);
       const q = el("div", "sim-q"); q.innerHTML = `<div class="en-t">${item.q}</div><div class="vi-t">${item.vi}</div>`;
       const slot = el("div"), row = el("div", "sim-actions"), fb = el("div", "pbq-fb"); fb.setAttribute("aria-live", "polite");
       const send = button("btn", "Nộp bài"), reset = button("btn ghost", "Reset All"), hide = button("btn ghost", "Hide Question");
-      row.append(send, reset, hide);
-      box.append(q, slot, row, fb); root.appendChild(box);
+      row.append(send, reset); if (small) box.append(slot, fb, row); else { row.append(hide); box.append(q, slot, row, fb); } root.appendChild(box);
 
       let ctl, sent = false, warned = false, done = false;
-      const start = () => { ctl = build(item, box.id); slot.replaceChildren(ctl.root); fb.replaceChildren(); warned = done = false; send.hidden = false; reset.textContent = "Reset All"; };
+      const start = () => { ctl = build(item, box.id, small && q); slot.replaceChildren(ctl.root); fb.replaceChildren(); warned = done = false; send.hidden = false; reset.textContent = "Reset All"; };
       hide.addEventListener("click", () => { q.hidden = !q.hidden; hide.textContent = q.hidden ? "Show Question" : "Hide Question"; });
       reset.addEventListener("click", start);
       send.addEventListener("click", () => {
@@ -203,7 +259,8 @@ window.SIM = (function () {
         done = true;
         const res = ctl.submit(), right = res.filter((r) => r.ok).length;
         if (!sent) res.forEach((r) => { if (window.Results) Results.quizAnswer("sim", total, { n: `${n + 1}.${r.n}`, obj: `${r.obj} (${item.core})`, q: `${item.title}: ${r.label}`, chosen: r.chosen, correct: r.correct, ok: r.ok }); });
-        fb.replaceChildren(el("p", "sim-score", `Đúng ${right}/${res.length} ý` + (sent ? " (làm lại, không ghi vào kết quả)" : "")));
+        const rv = small ? el("div", "pbq-fb") : fb; fb.replaceChildren();
+        rv.replaceChildren(el("p", "sim-score", `Đúng ${right}/${res.length} ý` + (sent ? " (làm lại, không ghi vào kết quả)" : "")));
         const ol = el("ol", "sim-review");
         res.forEach((r) => {
           const li = el("li", r.ok ? "ok" : "bad");
@@ -213,14 +270,16 @@ window.SIM = (function () {
           if (r.why) li.appendChild(el("div", "sim-why", r.why));
           ol.appendChild(li);
         });
-        fb.appendChild(ol);
+        rv.appendChild(ol); if (small) ctl.addTab("📊 Kết quả", rv);
         if (!sent) { pick.classList.add("done"); pick.lastChild.textContent = `Đúng ${right}/${res.length}`; }
         sent = true; send.hidden = true; reset.textContent = "Làm lại (không ghi điểm)";
       });
       start();
       return box;
     });
-    function open(n) { boxes.forEach((b, i) => { b.hidden = i !== n; menu.children[i].setAttribute("aria-pressed", String(i === n)); }); }
+    function open(n, go) {
+      if (go && phone()) { requestAnimationFrame(() => boxes[n].scrollIntoView({ block: "start" })); const p = menu.children[n]; menu.scrollTo({ left: p.offsetLeft - menu.offsetLeft - 12 }); }
+      boxes.forEach((b, i) => { b.hidden = i !== n; menu.children[i].setAttribute("aria-pressed", String(i === n)); }); }
     open(Math.max(0, items.findIndex((_, i) => location.hash === "#sim-" + (i + 1))));
   }
   return { mount };

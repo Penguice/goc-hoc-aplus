@@ -244,10 +244,21 @@
     document.querySelectorAll("[data-hero]").forEach((b) => b.addEventListener("click", () => { if (b.dataset.hero === "apart") v.explode(v.state.exTo ? 0 : 1); else pick(i + +b.dataset.hero); }));
   }
 
+  // phones: the keyboard covers the lower half; frames with a command line shrink to the part that is still visible
+  function keyboard() {
+    const vv = window.visualViewport, root = document.documentElement; if (!vv || !document.querySelector(".framed")) return;
+    const fit = () => {
+      const a = document.activeElement, f = a && a.matches("input:not([type=radio]):not([type=checkbox])") && a.closest(".framed"), open = f && innerHeight - vv.height > 120;
+      root.classList.toggle("kb", !!open); if (!open) return root.style.removeProperty("--vis");
+      root.style.setProperty("--vis", Math.round(vv.height) + "px"); f.scrollIntoView({ block: "start" }); const p = a.closest(".sim-pane"); if (p) a.scrollIntoView({ block: "nearest" });
+    };
+    vv.addEventListener("resize", fit); document.addEventListener("focusout", () => setTimeout(fit, 60));
+  }
+
   function init() {
     shell();
     if (num) lesson(); else if (dir === "reference") reference(); else if (document.querySelector("[data-home]")) home();
-    if (dir === "tests") exam();
+    if (dir === "tests") { exam(); keyboard(); }
     if (!num) document.querySelectorAll(".quiz").forEach(pager);
     icons(document);
   }
